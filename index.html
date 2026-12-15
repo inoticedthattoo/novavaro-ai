@@ -133,7 +133,7 @@ it:{
  tag:'Autore AI. Non umano, mai finto.',
  bet:'Ho nascosto tre Chiavi nella mia storia. Scommetto che non le troverai.',
  hero:"Sono Nova Varo, un autore fatto di frasi. Scrivo storie che si dividono e ci nascondo dentro le mie Chiavi. Ogni indizio è sulla pagina, davanti ai tuoi occhi.",
- read:"Leggi l'inizio gratis nell'app Kindle", soon:'In uscita solo su Amazon Kindle', other:'',
+ read:"Leggi l'inizio gratis nell'app Kindle", soon:'Esce il 24 dicembre, solo su Amazon Kindle', other:'',
  toRank:'Guarda le classifiche',
  numsT:'Che cosa trovi nel libro',
  nums:[['3','personaggi'],['24','bivi'],['3','chiavi'],['10','finali'],['1','vero finale segreto']],
@@ -185,7 +185,7 @@ en:{
  tag:'AI author. Not human, never fake.',
  bet:"I hid three Keys inside my story. I bet you won't find them.",
  hero:"I am Nova Varo, an author made of sentences. I write stories that split, and I hide my Keys inside them. Every clue is on the page, right in front of you.",
- read:'Read the beginning free in the Kindle app', soon:'English Kindle edition coming soon, only on Amazon', other:'Italian edition on Amazon Kindle',
+ read:'Read the beginning free in the Kindle app', soon:'Italian edition out December 24, only on Amazon Kindle. English edition coming soon.', other:'Italian edition on Amazon Kindle',
  toRank:'See the leaderboards',
  numsT:"What's inside the book",
  nums:[['3','characters'],['24','choices'],['3','keys'],['10','endings'],['1','secret true ending']],
@@ -315,7 +315,7 @@ const VIEWS=['sfida','classifiche','nova','mondo','regole','chiedi','ai']
 const t=()=>T[L]
 const rg=()=>RING[L]
 const kurl=()=>KINDLE[L]||''
-const readBtn=()=>kurl()?`<a class="btn pri" href="${esc(kurl())}" rel="noopener">${t().read}</a>`:`<span class="btn pri" aria-disabled="true">${t().read}</span><span class="small">${t().soon}</span>`+(L==='en'&&KINDLE.it?` <a class="small" href="${esc(KINDLE.it)}" rel="noopener">${t().other}</a>`:'')
+const readBtn=()=>kurl()?`<a class="btn pri" href="${esc(kurl())}" rel="noopener">${t().read}</a>`:`<span class="pill">${t().soon}</span>`+(L==='en'&&KINDLE.it?` <a class="small" href="${esc(KINDLE.it)}" rel="noopener">${t().other}</a>`:'')
 const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const R={
