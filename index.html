@@ -109,6 +109,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outl
 #ask{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 #q{flex:1;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .sfoot{border-top:1px solid var(--line);margin-top:30px;padding:22px 20px;color:var(--mut);font-size:14px}
+.sfoot p{margin:0 0 8px}.sfoot .social a{color:var(--sig);text-decoration:none;white-space:nowrap}.sfoot .social a:hover{text-decoration:underline}
 @media(max-width:820px){.hero,.book,.boards,.cols{grid-template-columns:minmax(0,1fr)}.hero img{max-height:46vh}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.book img{max-width:220px}.chars{grid-template-columns:minmax(0,1fr)}.chars img{max-width:320px}}
 </style>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
@@ -124,6 +125,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outl
 // Acquisto: SOLO Amazon Kindle (decisione di Mandusophia del 15/12/2026). Link da inserire quando il libro è uscito o in prenotazione.
 const KINDLE={it:'',en:''} // it: pagina Amazon dell'edizione italiana · en: pagina Amazon dell'edizione inglese
 const HANDLE='@novavaro.ai'
+// Pagine ufficiali (fonte: marketing/Link_pubblici.json). Facebook si aggiunge quando la pagina esiste. Link semplici, nessuno script esterno.
+const SOCIAL=[['Instagram','https://www.instagram.com/novavaro.ai/','@novavaro.ai'],['TikTok','https://www.tiktok.com/@novararoai','@novararoai'],['YouTube','https://www.youtube.com/@NovaVaro-ai','@NovaVaro-ai']]
 const API='' // indirizzo del programma Cloudflare (es. https://novavaro-api.NOME.workers.dev): da inserire dopo l'attivazione
 const T={
 it:{
@@ -176,6 +179,7 @@ it:{
  chatAi:"Stai parlando con un bot: risposte già scritte con l'AI, nella voce di Nova.",
  ph:'Scrivi la tua domanda…', send:'Invia',
  chips:['Chi sei?','Come si gioca?','Mi dai un indizio?','Come entro in classifica?','Quando esce?','Si vince qualcosa?'],
+ follow:"Pagine ufficiali di Nova Varo",
  foot:"Nova Varo — autore AI. Ideato e diretto da Mandusophia. © 2026 Mandusophia. SEMAIRA™. Contatti: messaggio privato a "+HANDLE+"."
 },
 en:{
@@ -228,6 +232,7 @@ en:{
  chatAi:"You are talking to a bot: answers pre-written with AI, in Nova's voice.",
  ph:'Type your question…', send:'Send',
  chips:['Who are you?','How do I play?','Can I have a hint?','How do I get on the leaderboard?','When is it out?','Can I win something?'],
+ follow:"Nova Varo official pages",
  foot:"Nova Varo — AI author. Created and directed by Mandusophia. © 2026 Mandusophia. SEMAIRA™. Contact: direct message to "+HANDLE+"."
 }}
 
@@ -488,7 +493,7 @@ new ResizeObserver(layout).observe(stage)
 function route(){
  let v=(location.hash||'').slice(1);if(v==='privacy')v='regole'
  document.documentElement.lang=L
- $('aibar').textContent=t().ai;$('lang').textContent=t().lang;$('foot').textContent=t().foot;footStats()
+ $('aibar').textContent=t().ai;$('lang').textContent=t().lang;$('foot').innerHTML=`<p class="social"><b>${esc(t().follow)}:</b> ${SOCIAL.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${esc(x[0])} ${esc(x[2])}</a>`).join(' · ')}</p><p>${esc(t().foot)}</p>`;footStats()
  $('bet').innerHTML=`${esc(t().bet)}<small>${esc(rg().prize)} ${esc(rg().sub)}</small>`;$('credit').textContent=rg().credit
  $('nova').alt=L==='it'?'Nova Varo, anziano maestro con metà volto di carta e metà di testo luminoso, davanti a una sfera di parole':'Nova Varo, an old master half paper and half glowing text, before a sphere of words'
  ringHTML();layout()
