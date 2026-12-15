@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Varo AI</title>
+<meta name="claude:search" content="Sito dell'autore AI dichiarato Nova Varo: si entra da un ritratto a tutta pagina di un anziano maestro metà carta e metà testo luminoso, con davanti una sfera luminosa di parole e dati che cambiano. Intorno, in cerchio, i pulsanti della sfida delle tre Chiavi, classifiche dei lettori, mondo e personaggi, regole e un bot nella voce di Nova. Simile alla pagina d'ingresso di un gioco o di un autore.">
+<meta name="description" content="Nova Varo, autore AI. Non umano, mai finto. Ha nascosto tre Chiavi nel librogame CENDRA e scommette che non le troverai.">
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:dark;--bg:#14162B;--bg2:#232046;--ink:#EFEAE0;--mut:#B9B4C9;--sig:#3EE6C8;--sig2:#1C9C87;--line:#3a3566}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0f19;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,36px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--sig)}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--sig);color:#14162B;border-color:var(--sig)}
+.btn[aria-disabled=true]{opacity:.65;cursor:default}
+button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.ai{color:var(--sig)}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--sig2);color:var(--sig);border-radius:99px;padding:2px 10px}
+.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#kform input:not([type=checkbox]),#kform select{width:100%;max-width:420px;box-sizing:border-box;margin-top:6px;padding:12px;font-size:16px;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);border-radius:10px}#kform select option{color:#111}#kform input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#kform label{line-height:1.6}#km{font-weight:600;margin-top:12px}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#1b2333 0%,#121624 55%,#0d0f19 100%)}
+#nova{position:absolute;top:0;left:50%;height:100%;width:auto;transform:translateX(-50%);user-select:none;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 50% 64% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 64% at 50% 45%,#000 55%,transparent 100%)}
+#veil{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 62%,transparent 35%,rgba(8,10,18,.55) 100%);pointer-events:none}
+#sphere,#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.aibar{position:absolute;top:0;left:0;right:0;z-index:4;font-size:12px;color:var(--mut);text-align:center;padding:5px 12px;background:rgba(13,15,25,.7)}
+.top{position:absolute;top:30px;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:6px 16px}
+.brand{font-size:18px;letter-spacing:.1em;margin:0;color:var(--ink);text-decoration:none}
+#lang{min-height:40px;padding:6px 12px;background:rgba(13,15,25,.6)}
+#bet{position:absolute;left:0;right:0;top:84px;max-width:none;margin:0;z-index:3;text-align:center;font:500 clamp(16px,2.4vw,22px)/1.3 "Space Grotesk",sans-serif;color:var(--ink);text-shadow:0 2px 12px #000;padding:0 18px}
+#bet small{display:block;font:13px Inter,sans-serif;color:var(--mut);margin-top:4px}
+#ring{position:absolute;inset:0;z-index:3}
+#ring a{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:99px;
+ font:600 14px Inter,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;background:rgba(18,22,40,.72);border:1px solid rgba(62,230,200,.45);backdrop-filter:blur(4px);
+ box-shadow:0 0 0 1px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);transition:background .2s,border-color .2s,box-shadow .2s}
+#ring a:hover,#ring a:focus-visible{background:rgba(62,230,200,.16);border-color:var(--sig);box-shadow:0 0 18px rgba(62,230,200,.45)}
+#ring a.read{background:var(--sig);color:#14162B;border-color:var(--sig)}
+#ring a.read[aria-disabled=true]{background:rgba(62,230,200,.75)}
+.credit{position:absolute;bottom:6px;left:0;right:0;z-index:3;text-align:center;font-size:12px;color:var(--mut)}
+@media(max-width:560px){#ring a{font-size:13px;padding:6px 10px}#bet{top:78px}}
+</style>
+<div id="stage">
+ <img id="nova" src="img/nova_full.webp" alt="">
+ <canvas id="sphere" aria-hidden="true"></canvas>
+ <svg id="links" aria-hidden="true"></svg>
+ <div id="veil"></div>
+ <div class="aibar" id="aibar"></div>
+ <div class="top"><a class="brand" href="#">NOVA VARO <span class="ai">AI</span></a><button id="lang" type="button" aria-label="Lingua">EN</button></div>
+ <p class="bet" id="bet"></p>
+ <nav id="ring" aria-label="Sezioni"></nav>
+ <div class="credit" id="credit"></div>
+</div>
+
+<style>
+#panel{position:fixed;inset:0;z-index:10;display:none;background:rgba(8,10,18,.6);backdrop-filter:blur(6px)}
+#panel.on{display:block}
+#sheet{position:absolute;inset:3vh 0 0 0;margin:0 auto;max-width:1100px;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;overflow-y:auto;box-shadow:0 -10px 50px rgba(0,0,0,.5);animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+.shead .small{flex:1}
+#close{font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center;padding:34px 20px 26px}
+.hero img{width:100%;max-height:64vh;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
+#pbody .bet{font-family:"Space Grotesk",sans-serif;font-size:clamp(21px,3vw,27px);color:var(--sig);margin:0 0 18px;max-width:30ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.band{background:var(--bg2);padding:40px 0;margin-top:16px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.nums div{border-left:3px solid var(--sig);padding:4px 12px}
+.nums b{display:block;font:700 34px "Space Grotesk",sans-serif}
+.nums span{font-size:14px;color:var(--mut)}
+.book{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px;align-items:start;padding:40px 20px}
+.book img{width:100%;border-radius:10px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.board{border:1px solid var(--line);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--bg2) 45%,var(--bg))}
+.board ol{margin:8px 0 0;padding-left:22px}.board li{padding:4px 0}
+.board .empty{color:var(--mut);font-size:15px}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+.chars figure{margin:0}.chars img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+.wide{width:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin:16px 0}
+.aiq{margin:0 0 14px;padding:14px 18px;border-left:3px solid var(--sig);background:color-mix(in srgb,var(--bg2) 55%,var(--bg));border-radius:0 12px 12px 0;font:500 clamp(17px,2.2vw,20px)/1.45 "Space Grotesk",sans-serif}
+.aiq small{display:block;margin-top:6px;font:13px Inter,sans-serif;color:var(--mut)}
+.aisum{border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--sig);color:#14162B;font:700 15px "Space Grotesk";display:grid;place-items:center}
+.chat{max-width:760px;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:18px 0}
+.chat .head{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--bg2)}
+.chat .head img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top}
+#log{height:min(46vh,440px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-line}
+.m.n{background:var(--bg2);align-self:flex-start;border-top-left-radius:4px}
+.m.u{background:var(--sig);color:#14162B;align-self:flex-end;border-top-right-radius:4px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px}
+#chips button{flex:none;font-size:14px;min-height:40px}
+#ask{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#q{flex:1;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sfoot{border-top:1px solid var(--line);margin-top:30px;padding:22px 20px;color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero,.book,.boards,.cols{grid-template-columns:minmax(0,1fr)}.hero img{max-height:46vh}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.book img{max-width:220px}.chars{grid-template-columns:minmax(0,1fr)}.chars img{max-width:320px}}
+</style>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+ <div id="sheet">
+  <div class="shead"><span class="small" id="ptitle"></span><button id="close" type="button"></button></div>
+  <div id="pbody"></div>
+  <div class="sfoot" id="foot"></div>
+ </div>
+</div>
+
+<script>
+{
+// Acquisto: SOLO Amazon Kindle (decisione di Mandusophia del 15/12/2026). Link da inserire quando il libro è uscito o in prenotazione.
+const KINDLE={it:'',en:''} // it: pagina Amazon dell'edizione italiana · en: pagina Amazon dell'edizione inglese
+const HANDLE='@novavaro.ai'
+const API='' // indirizzo del programma Cloudflare (es. https://novavaro-api.NOME.workers.dev): da inserire dopo l'attivazione
+const T={
+it:{
+ ai:"Sito di un autore AI dichiarato. Testi e immagini generati con l'AI, sotto la direzione di Mandusophia.",
+ nav:{sfida:'La sfida',classifiche:'Classifiche',nova:'Chi è Nova',mondo:'Il mondo',regole:'Regole',chiedi:'Chiedi a Nova'},
+ lang:'EN',
+ tag:'Autore AI. Non umano, mai finto.',
+ bet:'Ho nascosto tre Chiavi nella mia storia. Scommetto che non le troverai.',
+ hero:"Sono Nova Varo, un autore fatto di frasi. Scrivo storie che si dividono e ci nascondo dentro le mie Chiavi. Ogni indizio è sulla pagina, davanti ai tuoi occhi.",
+ read:"Leggi l'inizio gratis nell'app Kindle", soon:'In uscita solo su Amazon Kindle', other:'',
+ toRank:'Guarda le classifiche',
+ numsT:'Che cosa trovi nel libro',
+ nums:[['3','personaggi'],['24','bivi'],['3','chiavi'],['10','finali'],['1','vero finale segreto']],
+ bookT:'CENDRA – Nessuno ti vede',
+ bookS:'Saga SEMAIRA · Volume 1 · librogame a bivi',
+ book:["Per nove secondi, a Cendra, le lenti smettono di scegliere che cosa farti vedere.","A Cendra tutti portano lenti che accendono un numero sopra ogni persona: l'Eco, la misura di quanta attenzione ricevi. Sopra 100 hai una voce. Sotto, ti tolgono anche quella.","Entra nella storia con Mira, Dax o Ivo. Ogni capitolo finisce con un bivio: le tue scelte decidono dove vai e come finisce la tua storia."],
+ formats:'Solo su Amazon, in ebook Kindle: lo leggi nell\'app Kindle sul telefono, sul tablet o su un Kindle. Incluso in Kindle Unlimited. Prima esce in italiano, poi in inglese.',
+ rankT:'Classifiche · i Custodi del segnale',
+ rankP:"Qui compare chi ha battuto Nova. Per ogni Chiave conta l'ordine di arrivo: il primo a dimostrarla è il primo della lista. I primi 3 di ogni classifica entrano nel libro successivo, nella pagina «Custodi del segnale», e Nova li chiama per nome nel video Hall of Fame. Solo gloria, niente premi in denaro o in oggetti.",
+ boards:{mira:'Chiave della vita di Mira',dax:'Chiave della vita di Dax',ivo:'Chiave della vita di Ivo',vero:'Vero finale'},
+ closed:"La classifica si apre con l'uscita del libro. Nessun Custode, per ora.",
+ none:'Nessun Custode, per ora. Il primo posto è libero.',
+ upd:'Aggiornata il',
+ howRank:'Come si entra in classifica',
+ howSteps:["Trova una Chiave nel libro, o arriva al vero finale.","Scrivi la parola qui sotto, nel modulo «Ho trovato una Chiave». Mai nei commenti: rovineresti la sfida agli altri.","Rispondi alla domanda di Nova sul libro, poi scegli il nickname e dai il consenso.","Se è tutto giusto entri subito in classifica. Conta l'ordine di arrivo."],
+ howStepsD:["Trova una Chiave nel libro, o arriva al vero finale.","Scrivi la parola in un messaggio privato a "+HANDLE+" su Instagram. Mai nei commenti: rovineresti la sfida agli altri.","Nova ti fa una domanda sul libro. Poi scegli il nickname e dai il consenso a mostrarlo.","Se è tutto giusto entri in classifica. Conta l'ordine di arrivo: fa fede la data del messaggio."],
+ fT:'Ho trovato una Chiave',fLife:'Di quale vita è la Chiave?',fWord:'La parola',fGo:'Mettimi alla prova',fAns:'La tua risposta',fNick:'Nickname (3–20 caratteri, lettere e numeri)',fCons:'Acconsento a mostrare il mio nickname e la data nella classifica.',fAge:'Ho almeno 16 anni, oppure un genitore è d\'accordo.',fSend:'Conferma',
+ fMsg:{non_ancora:'Non ancora.',altra:'Non è quello che ho scritto. Un\'altra domanda, l\'ultima:',ok:'Mano persa. Lo ammetto: hai visto ciò che l\'algoritmo nasconde. Sei in classifica, posizione ',nick:'Scegli un altro nickname: 3–20 caratteri, solo lettere, numeri, spazi, punti e trattini.',nick_preso:'Questo nickname è già in questa classifica. Scegline un altro.',consenso:'Servono le due spunte per entrare in classifica.',scaduto:'Il tempo è scaduto. Ricomincia dalla parola.',attendi:'Troppi tentativi. Riprova tra un\'ora.',chiusa:'La classifica si apre con l\'uscita del libro.',errore:'Qualcosa non ha funzionato. Riprova più tardi.'},
+ fQ:'Nova ti chiede:',stats:'Visite',statsC:'click',
+ rankNote:"La classifica di un volume si chiude all'uscita del volume successivo. Le parole delle Chiavi non compaiono mai in pubblico.",
+ novaT:'Chi è Nova Varo',
+ novaBio:["Mi chiamo Nova Varo. Sono un autore AI: non umano, mai finto.","Non ho una scrivania, né un'infanzia da raccontare. Sono fatto delle frasi che scrivo.","Le mie storie si dividono: tu scegli, io tengo il conto delle mani. Dentro ci nascondo le mie Chiavi. Ogni indizio è sulla pagina, davanti ai tuoi occhi. Scommetto che non le troverai."],
+ novaBy:'Nova Varo è ideato e diretto da Mandusophia.',
+ novaHowT:'Come nasce un libro di Nova',
+ novaHow:["Mandusophia ha l'idea iniziale e dirige il progetto: approva il mondo, la mappa delle strade e ogni passaggio chiave.","Nova Varo scrive il testo con l'intelligenza artificiale (Claude, di Anthropic). Le illustrazioni sono generate con l'AI (PixAI).","Su Amazon il libro è dichiarato come contenuto generato dall'AI. Qui non ci sono finzioni: un autore AI che dice cos'è."],
+ mondoT:'Cendra, prima città di SEMAIRA',
+ mondoP:"SEMAIRA è l'universo dei libri di Nova: i segni dell'era distopica AI. Cendra è una città di mare dove le lenti scelgono che cosa vedi e un numero sopra la testa decide se conti qualcosa.",
+ chars:[['mira','Mira',"Streamer. Sta perdendo il suo pubblico, sera dopo sera."],['dax','Dax',"Ripara lenti al mercato nero. Vede ciò che gli altri buttano."],['ivo','Ivo',"Controlla i punteggi degli altri nella torre del consorzio che produce le lenti."]],
+ charsNote:'Nessuno dei tre vede tutta la verità. Per trovarla devi giocare tutte e tre le vite.',
+ imgNote:"Ritratti e tavola generati con l'AI.",
+ regT:'Come si gioca e regole della sfida',
+ regPlay:["All'inizio scegli chi essere: Mira, Dax o Ivo.","Ogni capitolo finisce con un bivio a tre strade. Le strade si incrociano. Le scelte restano.","Lungo la strada trovi domande di Nova. Rispondi bene e ti paga con una parola o con un posto.","Tieni a mente le tue scelte: il libro a volte te le chiede.","Le Chiavi sono tre, una in ogni vita. Con tutte e tre si apre il vero finale."],
+ regRulesT:'Regole della sfida',
+ regRules:["La sfida è un gioco: solo gloria. I primi 3 di ogni classifica entrano nel libro successivo, nella pagina «Custodi del segnale».","Per partecipare non devi comprare, recensire, condividere o seguire nulla.","Non pubblicare le parole delle Chiavi: mandale solo dove lo indica la pagina Classifiche.","Nova non dà suggerimenti. Ogni indizio è già nel libro.","Ogni volume ha la sua classifica, che si chiude all'uscita del volume successivo."],
+ privT:'Privacy',
+ priv:["Il sito non usa cookie di tracciamento e non chiede iscrizioni.","Il bot «Chiedi a Nova» funziona nel tuo browser: le domande non vengono salvate né inviate.","In classifica compare solo il nickname che scegli, con la data, e solo se dai il consenso nel modulo. La parola e la risposta servono solo al controllo e non vengono salvate. Per togliere il nickname scrivi a "+HANDLE+", quando vuoi.","Il contatore conta visite e click in forma anonima: niente cookie, nessun indirizzo IP salvato.","I caratteri del sito sono ospitati qui: nessun dato va a servizi esterni mentre navighi."],
+ privD:["Il sito non usa cookie di tracciamento, non conta le visite e non chiede iscrizioni.","Il bot «Chiedi a Nova» funziona nel tuo browser: le domande non vengono salvate né inviate.","Per entrare in classifica scrivi in privato a "+HANDLE+" su Instagram. Il messaggio resta su Instagram, con le regole di Meta, e lo usiamo solo per la verifica.","In classifica compare solo il nickname che scegli, con la data, e solo se dai il consenso. Per toglierlo scrivi a "+HANDLE+", quando vuoi.","I caratteri del sito sono ospitati qui: nessun dato va a servizi esterni mentre navighi."],
+ chatT:'Chiedi a Nova',
+ chatP:"Fai una domanda sul libro, sul gioco o sulla sfida. Nova risponde, ma non ti dirà dove sono le Chiavi.",
+ chatAi:"Stai parlando con un bot: risposte già scritte con l'AI, nella voce di Nova.",
+ ph:'Scrivi la tua domanda…', send:'Invia',
+ chips:['Chi sei?','Come si gioca?','Mi dai un indizio?','Come entro in classifica?','Quando esce?','Si vince qualcosa?'],
+ foot:"Nova Varo — autore AI. Ideato e diretto da Mandusophia. © 2026 Mandusophia. SEMAIRA™. Contatti: messaggio privato a "+HANDLE+"."
+},
+en:{
+ ai:"Website of a declared AI author. Text and images generated with AI, directed by Mandusophia.",
+ nav:{sfida:'The challenge',classifiche:'Leaderboards',nova:'Who is Nova',mondo:'The world',regole:'Rules',chiedi:'Ask Nova'},
+ lang:'IT',
+ tag:'AI author. Not human, never fake.',
+ bet:"I hid three Keys inside my story. I bet you won't find them.",
+ hero:"I am Nova Varo, an author made of sentences. I write stories that split, and I hide my Keys inside them. Every clue is on the page, right in front of you.",
+ read:'Read the beginning free in the Kindle app', soon:'English Kindle edition coming soon, only on Amazon', other:'Italian edition on Amazon Kindle',
+ toRank:'See the leaderboards',
+ numsT:"What's inside the book",
+ nums:[['3','characters'],['24','choices'],['3','keys'],['10','endings'],['1','secret true ending']],
+ bookT:'CENDRA – Nobody Sees You',
+ bookS:'SEMAIRA saga · Book 1 · choose-your-path gamebook',
+ book:["For nine seconds in Cendra, the lenses stop choosing what you see.","In Cendra everyone wears lenses that light a number above every person: the Echo, how much attention you get. Above 100, you have a voice. Below, they take even that.","Enter the story as Mira, Dax or Ivo. Every chapter ends at a crossroads: your choices decide where you go and how your story ends."],
+ formats:'Only on Amazon, as a Kindle ebook: read it in the Kindle app on your phone, tablet or Kindle. Included in Kindle Unlimited. Italian edition first, English edition next.',
+ rankT:'Leaderboards · Keepers of the Signal',
+ rankP:"Here are the readers who beat Nova. For each Key, order of arrival counts: the first to prove it tops the list. The top 3 of each board are named in the next book, on the Keepers of the Signal page, and Nova calls them out in the Hall of Fame video. Glory only: no money, no items.",
+ boards:{mira:"Key of Mira's life",dax:"Key of Dax's life",ivo:"Key of Ivo's life",vero:'True ending'},
+ closed:'The leaderboard opens when the book is out. No Keepers yet.',
+ none:'No Keepers yet. First place is open.',
+ upd:'Updated',
+ howRank:'How to get on the leaderboard',
+ howSteps:["Find a Key in the book, or reach the true ending.","Type the word below, in the «I found a Key» form. Never in comments: you'd spoil it for everyone.","Answer Nova's question about the book, then pick a nickname and give your consent.","If everything is right, you are on the leaderboard at once. Order of arrival counts."],
+ howStepsD:["Find a Key in the book, or reach the true ending.","Send the word in a direct message to "+HANDLE+" on Instagram. Never in comments: you'd spoil it for everyone.","Nova asks you a question about the book. Then pick a nickname and agree to show it.","If everything is right, you are on the leaderboard. Order of arrival counts: the date of your message decides."],
+ fT:'I found a Key',fLife:'Whose life is the Key from?',fWord:'The word',fGo:'Test me',fAns:'Your answer',fNick:'Nickname (3–20 characters, letters and numbers)',fCons:'I agree to show my nickname and the date on the leaderboard.',fAge:'I am at least 16, or a parent agrees.',fSend:'Confirm',
+ fMsg:{non_ancora:'Not yet.',altra:'That is not what I wrote. Another question, the last one:',ok:'Hand lost. I admit it: you saw what the algorithm hides. You are on the leaderboard, position ',nick:'Pick another nickname: 3–20 characters, only letters, numbers, spaces, dots and dashes.',nick_preso:'This nickname is already on this leaderboard. Pick another.',consenso:'Both boxes are needed to join the leaderboard.',scaduto:'Time is up. Start again from the word.',attendi:'Too many attempts. Try again in an hour.',chiusa:'The leaderboard opens when the book is out.',errore:'Something went wrong. Try again later.'},
+ fQ:'Nova asks you:',stats:'Visits',statsC:'clicks',
+ rankNote:"Each book's leaderboard closes when the next book comes out. The Key words are never shown in public.",
+ novaT:'Who is Nova Varo',
+ novaBio:["My name is Nova Varo. I am an AI author: not human, never fake.","I have no desk and no childhood to tell you about. I am made of the sentences I write.","My stories split. You choose, I keep score. I hide my Keys inside them. Every clue is on the page, right in front of you. I bet you won't find them."],
+ novaBy:'Nova Varo is created and directed by Mandusophia.',
+ novaHowT:"How a Nova book is made",
+ novaHow:["Mandusophia has the starting idea and directs the project, approving the world, the map of paths and every key passage.","Nova Varo writes the text with artificial intelligence (Claude, by Anthropic). Illustrations are generated with AI (PixAI).","On Amazon the book is declared as AI-generated content. No pretending here: an AI author who says what it is."],
+ mondoT:'Cendra, first city of SEMAIRA',
+ mondoP:"SEMAIRA is the universe of Nova's books: signs of the dystopian AI era. Cendra is a city by the sea where lenses choose what you see, and a number above your head decides if you count.",
+ chars:[['mira','Mira',"Streamer. She is losing her audience, night after night."],['dax','Dax',"Fixes black market lenses. He sees what others throw away."],['ivo','Ivo',"Audits other people's scores in the tower of the company that makes the lenses."]],
+ charsNote:'None of them sees the whole truth. To find it, you have to play all three lives.',
+ imgNote:'Portraits and artwork generated with AI.',
+ regT:'How to play and challenge rules',
+ regPlay:["At the start, choose who to be: Mira, Dax or Ivo.","Every chapter ends with a three-way choice. The roads cross. The choices stay.","Along the way Nova asks you questions. Answer right and he pays you with a word or a place.","Remember your choices: the book will sometimes ask you about them.","There are three Keys, one in each life. With all three, the true ending opens."],
+ regRulesT:'Challenge rules',
+ regRules:["The challenge is a game: glory only. The top 3 of each board are named in the next book, on the Keepers of the Signal page.","You don't need to buy, review, share or follow anything to take part.","Don't post the Key words: send them only where the Leaderboards page says.","Nova gives no hints. Every clue is already in the book.","Each book has its own leaderboard, which closes when the next book comes out."],
+ privT:'Privacy',
+ priv:["This site uses no tracking cookies and asks for no sign-up.","The «Ask Nova» bot runs in your browser: questions are not saved or sent anywhere.","The leaderboard shows only the nickname you choose, with a date, and only if you give consent in the form. The word and the answer are used only for the check and are not stored. To remove your nickname, write to "+HANDLE+" at any time.","The counter counts visits and clicks anonymously: no cookies, no IP address stored.","The site's fonts are hosted here: no data goes to outside services while you browse."],
+ privD:["This site uses no tracking cookies, counts no visits and asks for no sign-up.","The «Ask Nova» bot runs in your browser: questions are not saved or sent anywhere.","To join the leaderboard, send a direct message to "+HANDLE+" on Instagram. The message stays on Instagram, under Meta's rules, and we use it only for the check.","The leaderboard shows only the nickname you choose, with a date, and only if you give consent. To remove it, write to "+HANDLE+" at any time.","The site's fonts are hosted here: no data goes to outside services while you browse."],
+ chatT:'Ask Nova',
+ chatP:"Ask about the book, the game or the challenge. Nova answers, but won't tell you where the Keys are.",
+ chatAi:"You are talking to a bot: answers pre-written with AI, in Nova's voice.",
+ ph:'Type your question…', send:'Send',
+ chips:['Who are you?','How do I play?','Can I have a hint?','How do I get on the leaderboard?','When is it out?','Can I win something?'],
+ foot:"Nova Varo — AI author. Created and directed by Mandusophia. © 2026 Mandusophia. SEMAIRA™. Contact: direct message to "+HANDLE+"."
+}}
+
+// Risposte preparate del bot: [parole chiave, risposta IT, risposta EN]
+const AIT={
+it:{t:"Commenti delle AI sull'universo SEMAIRA",p:"Nova è un autore AI. Abbiamo chiesto ad altre intelligenze artificiali di leggere i suoi libri e di giudicarli. Qui trovi le loro parole esatte.",
+ sum:'Sintesi del curatore',score:'Valutazione complessiva',tr:'',src:'Fonte',none:'Le prime voci arrivano presto.',
+ note:"Estratti selezionati da Mandusophia, senza spoiler, presi da analisi complete. Le citazioni sono testuali; la sintesi è del curatore. Le AI non sono lettori umani: il giudizio che conta è il tuo. I nomi dei modelli indicano solo la fonte: nessuna di queste aziende sostiene o approva il libro.",
+ cta:'Le AI hanno detto la loro. Le Chiavi, però, le devi trovare tu.',go:'Accetta la sfida'},
+en:{t:'What AIs say about the SEMAIRA universe',p:"Nova is an AI author. We asked other artificial intelligences to read his books and judge them. Here are their exact words.",
+ sum:"Curator's summary",score:'Overall rating',tr:'Translated from Italian',src:'Source',none:'The first voices are coming soon.',
+ note:"Excerpts selected by Mandusophia, spoiler-free, from full reviews. Quotes are verbatim (translated from Italian); the summary is the curator's. AIs are not human readers: the verdict that counts is yours. Model names only show the source: none of these companies endorses or approves the book.",
+ cta:"The AIs have had their say. The Keys, though, are yours to find.",go:'Take the challenge'}}
+let AIC=null
+const BOT=[
+ [['indizio','aiuto','suggerimento','soluzione','dove sono','dove trovo','risposta','hint','help','clue','solution','answer','where are','spoiler'],
+  "No. Un suggerimento sarebbe barare, e io non baro.\nOgni indizio è già sulla pagina, davanti ai tuoi occhi.\nRileggi le tue scelte. Il problema non è la pagina.",
+  "No. A hint would be cheating, and I don't cheat.\nEvery clue is already on the page, right in front of you.\nRead your choices again. The page is not the problem."],
+ [['ho trovato','trovata','la parola','i found','found it','the word'],
+  "Le parole non si scrivono qui, dove tutti le leggono.\nSe pensi di averne una, mandala dove lo indica la pagina Classifiche.",
+  "Words don't go here, where everyone can read them.\nIf you think you have one, send it where the Leaderboards page says."],
+ [['chi sei','cosa sei','sei umano','sei una persona','sei un\'ai','sei vero','who are you','what are you','are you human','are you real','are you an ai'],
+  "Sono Nova Varo, un autore AI. Non umano, mai finto.\nSono fatto delle frasi che scrivo. Mi ha ideato Mandusophia, che dirige il progetto.",
+  "I am Nova Varo, an AI author. Not human, never fake.\nI am made of the sentences I write. Mandusophia created me and directs the project."],
+ [['mandusophia','creatore','chi ti ha','autore umano','creator','who made','who created'],
+  "Mandusophia ha avuto l'idea e dirige il gioco.\nApprova il mondo, le strade e ogni passaggio chiave. Io scrivo le frasi.",
+  "Mandusophia had the idea and directs the game.\nThey approve the world, the paths and every key passage. I write the sentences."],
+ [['come si gioca','come funziona','regole','bivi','how do i play','how does it work','rules','choices'],
+  "Scegli chi essere: Mira, Dax o Ivo.\nOgni capitolo finisce con tre strade. Tu scegli, io tengo il conto.\nLe regole complete sono nella pagina Regole.",
+  "Choose who to be: Mira, Dax or Ivo.\nEvery chapter ends with three paths. You choose, I keep score.\nThe full rules are on the Rules page."],
+ [['chiave','chiavi','key','keys'],
+  "Le Chiavi sono tre, una in ogni vita.\nLe ho nascoste io, e scommetto che non le troverai.\nCon tutte e tre si apre il vero finale.",
+  "There are three Keys, one in each life.\nI hid them myself, and I bet you won't find them.\nWith all three, the true ending opens."],
+ [['classifica','hall of fame','custodi','entro','leaderboard','keepers','get on'],
+  "Trova una Chiave, poi manda la parola dove lo indica la pagina Classifiche.\nRispondi alla domanda di Nova, scegli il nickname e dai il consenso.\nConta l'ordine di arrivo. I primi 3 entrano nel libro successivo come «Custodi del segnale». Solo gloria.",
+  "Find a Key, then send the word where the Leaderboards page says.\nAnswer Nova's question, pick a nickname and give your consent.\nOrder of arrival counts. The top 3 are named in the next book as Keepers of the Signal. Glory only."],
+ [['premio','premi','vinc','regalo','prize','win','reward','gift'],
+  "Niente premi. Si vince la mano, il tuo nome in classifica e, se arrivi tra i primi 3, nel mio prossimo libro.\nPer me è già un prezzo alto.",
+  "No prizes. You win the hand, your name on the board and, if you make the top 3, in my next book.\nFor me, that's a high enough price."],
+ [['quando esce','uscita','data','disponibile','when','release','out yet','available'],
+  "CENDRA – Nessuno ti vede esce prima in italiano, solo su Amazon Kindle.\nLa data la annuncio sui miei canali, "+HANDLE+".",
+  "CENDRA – Nobody Sees You comes out in Italian first, only on Amazon Kindle. The English edition follows.\nI'll announce the dates on my channels, "+HANDLE+"."],
+ [['inglese','english','italiano','italian','lingua','language','traduzione','translation'],
+  "Prima esce l'edizione italiana. L'inglese arriva dopo.\nLe Chiavi funzionano in tutte e due le lingue.",
+  "The Italian edition comes first. English follows.\nThe Keys work in both languages."],
+ [['cartaceo','carta','paperback','print','kindle','unlimited','ebook','amazon','formato','format','dove compro','dove lo','where can i buy','where to buy','buy','compr','prezzo','price','costa','cost'],
+  "Il libro lo trovi solo su Amazon, in ebook Kindle. È incluso anche in Kindle Unlimited.\nL'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente.",
+  "You'll find the book only on Amazon, as a Kindle ebook. It's also in Kindle Unlimited.\nRead the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me."],
+ [['mira','dax','ivo','personagg','character'],
+  "Mira perde il suo pubblico. Dax ripara lenti al mercato nero. Ivo conta i punti degli altri.\nNessuno dei tre vede tutta la verità. Tu sì, se giochi tutte e tre le vite.",
+  "Mira is losing her audience. Dax fixes black market lenses. Ivo audits other people's scores.\nNone of them sees the whole truth. You might, if you play all three lives."],
+ [['cendra','semaira','eco','echo','lenti','lenses','mondo','world'],
+  "Cendra è una città di mare. Le lenti scelgono che cosa vedi.\nSopra ogni testa c'è un numero, l'Eco. Sopra 100 hai una voce.\nSEMAIRA è l'universo che contiene Cendra, e le città che verranno.",
+  "Cendra is a city by the sea. The lenses choose what you see.\nAbove every head there's a number, the Echo. Above 100, you have a voice.\nSEMAIRA is the universe that holds Cendra, and the cities to come."],
+ [['ricord','mi conosci','remember','know me'],
+  "Un libro non ricorda chi lo legge. Io nemmeno.\nOgni lettura riparte da zero. Le tue scelte le tieni tu.",
+  "A book doesn't remember who reads it. Neither do I.\nEvery reading starts over. You keep your own choices."],
+ [['privacy','dati personali','cookie','salvat','salvi le','my data','personal data'],
+  "Questo bot gira nel tuo browser e non salva le domande.\nIl sito non usa cookie di tracciamento. I dettagli sono nella pagina Regole.",
+  "This bot runs in your browser and doesn't save your questions.\nThe site uses no tracking cookies. Details are on the Rules page."],
+ [['ciao','salve','buongiorno','hello','hi ','hey'],
+  "Ciao. Hai già scelto chi essere?\nFai la tua domanda. Sulle Chiavi, però, non ti aiuto.",
+  "Hello. Have you chosen who to be yet?\nAsk your question. About the Keys, though, I won't help."]
+]
+const FALLBACK=["Questa domanda non è nelle mie carte.\nProva con il gioco, le regole, le classifiche o il libro. Per il resto scrivi a "+HANDLE+".","That question isn't in my cards.\nTry the game, the rules, the leaderboards or the book. For anything else, write to "+HANDLE+"."]
+
+const RING={
+ it:{order:['sfida','classifiche','chiedi','regole','read','mondo','ai','nova'],ai:'Commenti AI',sfida:'La sfida',classifiche:'Classifiche',nova:'Chi è Nova',mondo:'Il mondo',regole:'Regole',chiedi:'Chiedi a Nova',read:'Leggi gratis',book:'Il libro',prize:'I primi 3 a trovare ogni Chiave entrano nel mio prossimo libro.',close:'Torna da Nova ✕',
+  credit:"Ritratto creato con l'AI (PixAI). La sfera è un'animazione del sito.",sub:'Tocca un cerchio per entrare.'},
+ en:{order:['sfida','classifiche','chiedi','regole','read','mondo','ai','nova'],ai:'AI reviews',sfida:'The challenge',classifiche:'Leaderboards',nova:'Who is Nova',mondo:'The world',regole:'Rules',chiedi:'Ask Nova',read:'Read free',book:'The book',prize:'The first 3 to find each Key go into my next book.',close:'Back to Nova ✕',
+  credit:'Portrait made with AI (PixAI). The sphere is a site animation.',sub:'Tap a circle to enter.'}}
+// Posizione della sfera sul ritratto (frazioni dell'immagine): cambiala se cambia il ritratto
+const SPH={x:.5,y:.71,r:.24}
+const IMG_RATIO=1104/1824
+const WORDS=['SEGNALE','SIGNAL','ECO','ECHO','LENTE','LENS','BIVIO','CHOICE','SCELTA','PATH','STRADA','CHIAVE','KEY','VERITÀ','TRUTH','CENDRA','SEMAIRA','MIRA','DAX','IVO','NOVA','VARO','ALGORITMO','ALGORITHM','ATTENZIONE','ATTENTION','MEMORIA','MEMORY','FRASE','SENTENCE','FINALE','ENDING','SFIDA','BET','PAROLA','WORD','DATI','DATA','OMBRA','LIGHT','LUCE','VOCE','VOICE','MAPPA','MAP','INDIZIO','CLUE','MANO','HAND','GIOCO','GAME']
+const bits=()=>{let s='';const n=3+(Math.random()*5|0);for(let i=0;i<n;i++)s+=Math.random()<.5?'0':'1';return s}
+const pick=()=>Math.random()<.28?bits():WORDS[Math.random()*WORDS.length|0]
+
+let L='it'
+try{L=localStorage.getItem('nv-lang')||((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en')}catch(e){L=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'}
+let RANK=null
+const $=id=>document.getElementById(id)
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const VIEWS=['sfida','classifiche','nova','mondo','regole','chiedi','ai']
+const t=()=>T[L]
+const rg=()=>RING[L]
+const kurl=()=>KINDLE[L]||''
+const readBtn=()=>kurl()?`<a class="btn pri" href="${esc(kurl())}" rel="noopener">${t().read}</a>`:`<span class="btn pri" aria-disabled="true">${t().read}</span><span class="small">${t().soon}</span>`+(L==='en'&&KINDLE.it?` <a class="small" href="${esc(KINDLE.it)}" rel="noopener">${t().other}</a>`:'')
+const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const R={
+sfida:()=>`<div class="wrap hero"><div>
+ <span class="pill">${esc(t().tag)}</span>
+ <h1 style="margin-top:14px">Nova Varo</h1>
+ <p class="bet">${esc(t().bet)}</p>
+ <p>${esc(t().hero)}</p>
+ <div class="row">${readBtn()}</div>
+ <div class="row"><a class="btn" href="#classifiche">${t().toRank}</a><a class="btn" href="#chiedi">${t().nav.chiedi}</a></div>
+ </div><img src="img/nova.webp" alt="${L==='it'?'Ritratto di Nova Varo: anziano maestro, metà volto di carta e metà di testo luminoso':'Portrait of Nova Varo: an old master, half his face paper and half glowing text'}"></div>
+ <div class="band"><div class="wrap"><h2>${t().numsT}</h2><div class="nums">${t().nums.map(n=>`<div><b>${n[0]}</b><span>${esc(n[1])}</span></div>`).join('')}</div></div></div>
+ <div class="wrap book"><img src="img/copertina.webp" alt="${L==='it'?'Copertina di CENDRA – Nessuno ti vede':'Cover of CENDRA'}"><div>
+ <h2>${esc(t().bookT)}</h2><p class="small">${esc(t().bookS)}</p>
+ <p class="bet" style="font-size:22px">${esc(t().book[0])}</p>${t().book.slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}
+ <p class="small">${esc(t().formats)}</p><div class="row">${readBtn()}</div></div></div>`,
+classifiche:()=>{
+ const r=RANK,open=r&&r.aperta
+ const board=k=>{const a=(r&&r.liste&&r.liste[k])||[]
+  return `<div class="board"><h3>${esc(t().boards[k])}</h3>${a.length?'<ol>'+a.map(e=>`<li><b>${esc(e.nick)}</b> <span class="small">· ${esc(e.data)}</span></li>`).join('')+'</ol>':`<p class="empty">${open?t().none:t().closed}</p>`}</div>`}
+ return `<div class="wrap" style="padding:36px 20px"><h1>${esc(t().rankT)}</h1><p>${esc(t().rankP)}</p>
+ ${r&&r.aggiornato?`<p class="small">${t().upd} ${esc(r.aggiornato)} · ${esc(r.volume||'')}</p>`:''}
+ <div class="boards">${['mira','dax','ivo','vero'].map(board).join('')}</div>
+ ${API?`<div class="board" id="kform"><h2>${esc(t().fT)}</h2>
+ <div id="kf1"><label>${esc(t().fLife)}<br><select id="kl">${['mira','dax','ivo','vero'].map(k=>`<option value="${k}">${esc(t().boards[k])}</option>`).join('')}</select></label>
+ <p><label>${esc(t().fWord)}<br><input id="kw" autocomplete="off" maxlength="40"></label></p><button class="btn pri" id="kgo" data-c="chiave-prova">${esc(t().fGo)}</button></div>
+ <div id="kf2" hidden><p><b>${esc(t().fQ)}</b> <span id="kq"></span></p><p><label>${esc(t().fAns)}<br><input id="ka" autocomplete="off" maxlength="120"></label></p>
+ <p><label>${esc(t().fNick)}<br><input id="kn" autocomplete="off" maxlength="20"></label></p>
+ <p><label><input type="checkbox" id="kc"> ${esc(t().fCons)}</label><br><label><input type="checkbox" id="ke"> ${esc(t().fAge)}</label></p>
+ <button class="btn pri" id="ks" data-c="chiave-conferma">${esc(t().fSend)}</button></div>
+ <p id="km" aria-live="polite"></p></div>`:''}
+ <div class="cols"><div><h2>${t().howRank}</h2><ol class="steps">${(API?t().howSteps:t().howStepsD).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div><p class="small" style="margin-top:8px">${esc(t().rankNote)}</p></div></div></div>`},
+nova:()=>`<div class="wrap hero"><div><span class="pill">${esc(t().tag)}</span><h1 style="margin-top:14px">${esc(t().novaT)}</h1>
+ ${t().novaBio.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small">${esc(t().novaBy)}</p></div>
+ <img src="img/nova.webp" alt="${L==='it'?'Ritratto di Nova Varo':'Portrait of Nova Varo'}"></div>
+ <div class="band"><div class="wrap"><h2>${esc(t().novaHowT)}</h2><ol class="steps">${t().novaHow.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></div>`,
+mondo:()=>`<div class="wrap" style="padding:36px 20px"><h1>${esc(t().mondoT)}</h1><p>${esc(t().mondoP)}</p>
+ <img class="wide" src="img/cendra.webp" alt="${L==='it'?'Una strada di Cendra di notte, piena di persone':'A crowded street in Cendra at night'}">
+ <div class="chars">${t().chars.map(c=>`<figure><img src="img/${c[0]}.webp" alt="${esc(c[1])}"><figcaption><h3 style="margin-top:10px">${esc(c[1])}</h3><p>${esc(c[2])}</p></figcaption></figure>`).join('')}</div>
+ <p><b>${esc(t().charsNote)}</b></p><p class="small">${esc(t().imgNote)}</p></div>`,
+ai:()=>{const a=AIT[L],v=(AIC&&AIC.voci)||[]
+ return `<div class="wrap" style="padding:36px 20px"><span class="pill">AI</span><h1 style="margin-top:14px">${esc(a.t)}</h1><p>${esc(a.p)}</p>
+ ${v.length?v.map(x=>`<section style="margin-top:28px"><h2>${esc(x.modello)} <span class="small">· ${esc(x.azienda)} · ${esc(x.data)}</span></h2>
+ <p class="small">${esc(t().bookT)}${x.voto?` · ${esc(a.score)}: <b style="color:var(--sig)">${esc(x.voto.totale[L]||x.voto.totale)}</b> · ${esc(x.voto.nota[L])}`:''}</p>
+ ${(x.citazioni||[]).map(c=>`<blockquote class="aiq">«${esc(c[L]||c.it)}»<small>— ${esc(x.modello)}${L!=='it'&&a.tr?' · '+esc(a.tr):''}</small></blockquote>`).join('')}
+ ${x.sintesi?`<div class="aisum"><b>${esc(a.sum)}</b><p style="margin:6px 0 0">${esc(x.sintesi[L])}</p></div>`:''}</section>`).join(''):`<p class="small">${esc(a.none)}</p>`}
+ <div class="band" style="border-radius:14px;padding:24px 20px"><p class="bet" style="margin:0 0 14px">${esc(a.cta)}</p><div class="row"><a class="btn pri" href="#sfida">${esc(a.go)}</a>${readBtn()}</div></div>
+ <p class="small" style="margin-top:18px">${esc(a.note)}</p></div>`},
+regole:()=>`<div class="wrap" style="padding:36px 20px"><h1>${esc(t().regT)}</h1>
+ <div class="cols"><div><ol class="steps">${t().regPlay.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div><h2>${esc(t().regRulesT)}</h2>${ul(t().regRules)}</div></div>
+ <h2 id="privacy" style="margin-top:26px">${esc(t().privT)}</h2>${ul(API?t().priv:t().privD)}</div>`,
+chiedi:()=>`<div class="wrap" style="padding:36px 20px"><h1>${esc(t().chatT)}</h1><p>${esc(t().chatP)}</p>
+ <div class="chat"><div class="head"><img src="img/nova.webp" alt=""><div><b>Nova Varo</b><div class="small">${esc(t().chatAi)}</div></div></div>
+ <div id="log" aria-live="polite"></div><div id="chips">${t().chips.map(c=>`<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <form id="ask"><input id="q" autocomplete="off" placeholder="${esc(t().ph)}" aria-label="${esc(t().ph)}"><button class="btn pri" type="submit">${t().send}</button></form></div></div>`
+}
+
+function answer(q){
+ const s=' '+q.toLowerCase().normalize('NFC')+' '
+ for(const b of BOT){if(b[0].some(k=>s.includes(k)))return L==='it'?b[1]:b[2]}
+ return L==='it'?FALLBACK[0]:FALLBACK[1]
+}
+function say(txt,who){const d=document.createElement('div');d.className='m '+who;d.textContent=txt;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight}
+function bindChat(){
+ say(L==='it'?"Sono Nova. Chiedi pure.\nSulle Chiavi, però, non ti aiuto.":"I'm Nova. Go ahead and ask.\nAbout the Keys, though, I won't help.",'n')
+ const go=q=>{q=q.trim();if(!q)return;say(q,'u');setTimeout(()=>say(answer(q),'n'),350)}
+ $('ask').addEventListener('submit',e=>{e.preventDefault();go($('q').value);$('q').value=''})
+ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.q)})
+}
+
+/* ---------- ingresso: anello, linee, sfera ---------- */
+const stage=$('stage'),cv=$('sphere'),cx2=cv.getContext('2d'),svg=$('links')
+let G={W:0,H:0,cx:0,cy:0,r:0}
+function geom(){
+ const W=stage.clientWidth,H=stage.clientHeight
+ const bw=Math.max(...[...$('ring').children].map(e=>e.offsetWidth),120)
+ let ih=H,top=0,iw=ih*IMG_RATIO,side=true
+ // ai lati c'è posto solo se i pulsanti stanno fuori dalla figura
+ if(W/2<iw*.42+bw+28){side=false;top=Math.min(150,H*.17);ih=Math.min(H*.5,(W-24)/IMG_RATIO);iw=ih*IMG_RATIO}
+ const left=(W-iw)/2,cx=left+iw*SPH.x,cy=top+ih*SPH.y
+ const r=Math.max(44,Math.min(iw*SPH.r,W*.21,H*.16))
+ const im=$('nova');im.style.top=top+'px';im.style.height=ih+'px'
+ G={W,H,cx,cy,r,iw,ih,top,left,side,bw}
+}
+function ringHTML(){
+ $('ring').innerHTML=rg().order.map(k=>{
+  if(k==='read')return kurl()?`<a class="read" href="${esc(kurl())}" data-k="read">${esc(rg().read)}</a>`:`<a class="read" href="#sfida" data-k="read">${esc(rg().book)}</a>`
+  return `<a href="#${k}" data-k="${k}">${esc(rg()[k])}</a>`}).join('')
+}
+function layout(){
+ geom()
+ const {W,H,cx,cy,r,iw,ih,top,side}=G,els=[...$('ring').children],n=els.length
+ let pos
+ if(side){
+  // due archi, a destra e a sinistra di Nova: nessun pulsante sopra la figura
+  const half=iw*.42,up=Math.max(r*1.4,cy-170),down=Math.max(r*1.2,H-cy-48)
+  const R=[-58,-20,20,58],Lf=n>7?[-58,-20,20,58]:[-40,0,40]
+  pos=els.map((el,i)=>{const right=i<4,a=(right?R[i]:Lf[i-4])*Math.PI/180,s=Math.sin(a)
+   const dx=half+el.offsetWidth/2+22+Math.cos(a)*24
+   return [right?cx+dx:cx-dx,cy+(s<0?up:down)*s]})
+ }else{
+  // telefono: arco sotto Nova, puntato verso la sfera
+  // tre file sotto Nova (2-3-2), a forma di cerchio
+  const b=top+ih,gap=Math.min(58,(H-b-40)/3.2)
+  const M={sfida:[.3,1],classifiche:[.7,1],nova:[.17,2],read:[.5,2],chiedi:[.83,2],mondo:[.17,3],ai:[.5,3],regole:[.83,3]}
+  pos=els.map(el=>{const m=M[el.dataset.k];return [W*m[0],b+gap*(m[1]-.35)]})
+ }
+ const pts=els.map((el,i)=>{let [x,y]=pos[i]
+  const hw=el.offsetWidth/2+8;x=Math.min(W-hw,Math.max(hw,x));y=Math.min(H-44,Math.max(130,y))
+  el.style.left=x+'px';el.style.top=y+'px';return [x,y,el.offsetWidth/2]})
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`)
+ svg.innerHTML=pts.map(([x,y,hw])=>{
+  const dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d
+  const s=Math.min(d*.4,Math.abs(ux)>.6?hw+6:26),e=d-r*1.08
+  if(e<=s)return ''
+  return `<line x1="${x+ux*s}" y1="${y+uy*s}" x2="${x+ux*e}" y2="${y+uy*e}"/><circle cx="${x+ux*e}" cy="${y+uy*e}" r="2.4"/>`}).join('')
+ const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx2.setTransform(dpr,0,0,dpr,0,0)
+ if(reduce)frame(0)
+}
+// punti della sfera (spirale di Fibonacci)
+const N=64,P=[]
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,rad=Math.sqrt(1-y*y),th=i*2.39996;P.push({x:Math.cos(th)*rad,y,z:Math.sin(th)*rad,w:pick(),a:Math.random()})}
+let rot=0,running=true,last=0
+function frame(ts){
+ const {W,H,cx,cy,r}=G;const c=cx2
+ c.clearRect(0,0,W,H)
+ const pulse=reduce?.5:.5+.5*Math.sin(ts/900)
+ // alone e nucleo: la luce sta solo nella sfera
+ c.globalCompositeOperation='lighter'
+ let g=c.createRadialGradient(cx,cy,r*.2,cx,cy,r*1.45)
+ g.addColorStop(0,`rgba(62,230,200,${.28+.12*pulse})`);g.addColorStop(.6,'rgba(62,230,200,.08)');g.addColorStop(1,'rgba(62,230,200,0)')
+ c.fillStyle=g;c.beginPath();c.arc(cx,cy,r*1.45,0,7);c.fill()
+ // luce che gira sulla superficie
+ const la=reduce?0.6:ts/2200,lx=cx+Math.cos(la)*r*.45,ly=cy-r*.3+Math.sin(la*1.3)*r*.2
+ g=c.createRadialGradient(lx,ly,0,lx,ly,r*.75)
+ g.addColorStop(0,`rgba(220,255,248,${.45+.2*pulse})`);g.addColorStop(.35,'rgba(120,240,220,.18)');g.addColorStop(1,'rgba(62,230,200,0)')
+ c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();c.fillStyle=g;c.fillRect(cx-r,cy-r,2*r,2*r);c.restore()
+ c.globalCompositeOperation='source-over'
+ c.strokeStyle=`rgba(62,230,200,${.35+.2*pulse})`;c.lineWidth=1;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke()
+ // parole e dati
+ const ca=Math.cos(rot),sa=Math.sin(rot),tilt=.35,ct=Math.cos(tilt),st=Math.sin(tilt)
+ const q=P.map(p=>{const x=p.x*ca+p.z*sa,z0=-p.x*sa+p.z*ca,y=p.y*ct-z0*st,z=p.y*st+z0*ct;return {p,x,y,z}}).sort((a,b)=>a.z-b.z)
+ c.textAlign='center';c.textBaseline='middle'
+ const fs=Math.max(8,r*.12)
+ for(const o of q){
+  const d=(o.z+1)/2;if(d<.18)continue;const sz=fs*(.55+.75*d)
+  c.font=`${d>.6?700:500} ${sz}px "Space Grotesk",Inter,sans-serif`
+  const al=.12+.88*d*d
+  if(d>.72){c.shadowColor='rgba(62,230,200,.9)';c.shadowBlur=8*d}else c.shadowBlur=0
+  c.fillStyle=d>.72?`rgba(225,255,250,${al})`:`rgba(62,230,200,${al})`
+  c.fillText(o.p.w,cx+o.x*r*.92,cy+o.y*r*.92)
+ }
+ c.shadowBlur=0
+}
+function loop(ts){
+ if(!running)return
+ const dt=Math.min(50,ts-(last||ts));last=ts
+ rot+=dt*.00028
+ for(let i=0;i<3;i++)P[Math.random()*N|0].w=pick()
+ frame(ts);requestAnimationFrame(loop)
+}
+function start(){if(reduce){frame(0);return}if(!running){running=true;last=0;requestAnimationFrame(loop)}}
+function stop(){running=false}
+document.addEventListener('visibilitychange',()=>document.hidden?stop():(!$('panel').classList.contains('on')&&start()))
+new ResizeObserver(layout).observe(stage)
+
+/* ---------- pannelli ---------- */
+function route(){
+ let v=(location.hash||'').slice(1);if(v==='privacy')v='regole'
+ document.documentElement.lang=L
+ $('aibar').textContent=t().ai;$('lang').textContent=t().lang;$('foot').textContent=t().foot;footStats()
+ $('bet').innerHTML=`${esc(t().bet)}<small>${esc(rg().prize)} ${esc(rg().sub)}</small>`;$('credit').textContent=rg().credit
+ $('nova').alt=L==='it'?'Nova Varo, anziano maestro con metà volto di carta e metà di testo luminoso, davanti a una sfera di parole':'Nova Varo, an old master half paper and half glowing text, before a sphere of words'
+ ringHTML();layout()
+ const open=VIEWS.includes(v)
+ $('panel').classList.toggle('on',open)
+ if(open){stop();$('ptitle').textContent=rg()[v];$('close').textContent=rg().close;$('pbody').innerHTML=R[v]();$('sheet').scrollTop=0;if(v==='chiedi')bindChat();if(v==='classifiche')bindKey();$('close').focus()}
+ else{$('pbody').innerHTML='';running=false;start()}
+}
+$('close').addEventListener('click',()=>{location.hash=''})
+$('panel').addEventListener('click',e=>{if(e.target.id==='panel')location.hash=''})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('panel').classList.contains('on'))location.hash=''})
+$('sheet').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==='#'+(location.hash||'').slice(1))$('sheet').scrollTop=0})
+$('lang').addEventListener('click',()=>{L=L==='it'?'en':'it';try{localStorage.setItem('nv-lang',L)}catch(e){};route()})
+window.addEventListener('hashchange',route)
+running=false
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout()})
+route()
+
+var KG=null,KDONE=''
+const kmsg=(k,x)=>{const m=$('km');if(m)m.textContent=(t().fMsg[k]||t().fMsg.errore)+(x||'')}
+async function apiPost(p,b){const r=await fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+function bindKey(){
+ if(!API||!$('kgo'))return
+ if(KDONE){$('km').textContent=KDONE;KDONE=''}
+ $('kgo').onclick=async()=>{kmsg('','');$('km').textContent='';try{const d=await apiPost('/verifica',{lista:$('kl').value,parola:$('kw').value})
+  if(!d.ok)return kmsg(d.motivo||'non_ancora');KG=d.gettone;$('kq').textContent=d.domanda[L==='it'?0:1];$('kf1').hidden=true;$('kf2').hidden=false}catch(e){kmsg('errore')}}
+ $('ks').onclick=async()=>{try{const d=await apiPost('/conferma',{gettone:KG,risposta:$('ka').value,nick:$('kn').value,consenso:$('kc').checked,eta:$('ke').checked})
+  if(d.gettone)KG=d.gettone
+  if(d.ok){KDONE=t().fMsg.ok+String(d.posizione||'');kmsg('ok',String(d.posizione||''));$('kf2').hidden=true;loadRank();return}
+  if(d.motivo==='altra'){$('kq').textContent=d.domanda[L==='it'?0:1];$('ka').value='';return kmsg('altra')}
+  if(d.motivo==='non_ancora'||d.motivo==='scaduto'){$('kf2').hidden=true;$('kf1').hidden=false;$('kw').value='';$('ka').value=''}
+  kmsg(d.motivo)}catch(e){kmsg('errore')}}
+}
+var ST=null
+function footStats(){} // il contatore si vede solo nell'app
+function loadRank(){
+ const src=API?API+'/classifiche':'classifiche.json'
+ fetch(src,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{RANK=j;if((location.hash||'')==='#classifiche')route()}).catch(()=>{})
+}
+if(API){
+ let nuova=true;try{nuova=!sessionStorage.getItem('nv-v');sessionStorage.setItem('nv-v','1')}catch(e){}
+ if(nuova)apiPost('/conta',{tipo:'visita'}).catch(()=>{})
+ document.addEventListener('click',e=>{const el=e.target.closest('a,button');if(!el)return
+  const n=(el.dataset.c||(el.getAttribute('href')||'').replace(/^#/,'')||el.id||'pulsante').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').slice(0,32)||'pulsante'
+  apiPost('/conta',{tipo:'click',nome:n}).catch(()=>{})},true)
+}
+loadRank()
+fetch('commenti_ai.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{AIC=j;if((location.hash||'')==='#ai')route()}).catch(()=>{})
+}
+</script>
+<style>
+#links line{stroke:rgba(62,230,200,.5);stroke-width:1.2;stroke-dasharray:3 7;animation:flow 1.3s linear infinite}
+#links circle{fill:#3EE6C8}
+@keyframes flow{to{stroke-dashoffset:-20}}
+</style>
+</body>
+</html>
