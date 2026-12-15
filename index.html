@@ -49,7 +49,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outl
 #ring a:hover,#ring a:focus-visible{background:rgba(62,230,200,.16);border-color:var(--sig);box-shadow:0 0 18px rgba(62,230,200,.45)}
 #ring a.read{background:var(--sig);color:#14162B;border-color:var(--sig)}
 #ring a.read[aria-disabled=true]{background:rgba(62,230,200,.75)}
-.credit{position:absolute;bottom:6px;left:0;right:0;z-index:3;text-align:center;font-size:12px;color:var(--mut)}
+.soc{position:absolute;bottom:10px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;font:600 14px Inter,sans-serif;color:var(--ink);text-decoration:none;background:rgba(18,22,40,.72);border:1px solid rgba(62,230,200,.45);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.soc a:hover,.soc a:focus-visible{background:rgba(62,230,200,.16);border-color:var(--sig)}
+.soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){#ring a{font-size:13px;padding:6px 10px}#bet{top:78px}}
 </style>
 <div id="stage">
@@ -61,7 +64,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outl
  <div class="top"><a class="brand" href="#">NOVA VARO <span class="ai">AI</span></a><button id="lang" type="button" aria-label="Lingua">EN</button></div>
  <p class="bet" id="bet"></p>
  <nav id="ring" aria-label="Sezioni"></nav>
- <div class="credit" id="credit"></div>
+ <nav class="soc" id="soc" aria-label="Social"></nav>
 </div>
 
 <style>
@@ -126,7 +129,9 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outl
 const KINDLE={it:'',en:''} // it: pagina Amazon dell'edizione italiana · en: pagina Amazon dell'edizione inglese
 const HANDLE='@novavaro.ai'
 // Pagine ufficiali (fonte: marketing/Link_pubblici.json). Facebook si aggiunge quando la pagina esiste. Link semplici, nessuno script esterno.
-const SOCIAL=[['Instagram','https://www.instagram.com/novavaro.ai/','@novavaro.ai'],['TikTok','https://www.tiktok.com/@novararoai','@novararoai'],['YouTube','https://www.youtube.com/@NovaVaro-ai','@NovaVaro-ai']]
+// Pulsanti social (decisione di Mandusophia del 15/12/2026): Instagram, Facebook, YouTube. Un link vuoto = pulsante nascosto.
+const ICON={Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',Facebook:'<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>',YouTube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>'}
+const SOCIAL=[['Instagram','https://www.instagram.com/novavaro.ai/','@novavaro.ai'],['Facebook','',''],['YouTube','https://www.youtube.com/@NovaVaro-ai','@NovaVaro-ai']].filter(x=>x[1])
 const API='' // indirizzo del programma Cloudflare (es. https://novavaro-api.NOME.workers.dev): da inserire dopo l'attivazione
 const T={
 it:{
@@ -301,9 +306,9 @@ const FALLBACK=["Questa domanda non è nelle mie carte.\nProva con il gioco, le 
 
 const RING={
  it:{order:['sfida','classifiche','chiedi','regole','read','mondo','ai','nova'],ai:'Commenti AI',sfida:'La sfida',classifiche:'Classifiche',nova:'Chi è Nova',mondo:'Il mondo',regole:'Regole',chiedi:'Chiedi a Nova',read:'Leggi gratis',book:'Il libro',prize:'I primi 3 a trovare ogni Chiave entrano nel mio prossimo libro.',close:'Torna da Nova ✕',
-  credit:"Ritratto creato con l'AI (PixAI). La sfera è un'animazione del sito.",sub:'Tocca un cerchio per entrare.'},
+  sub:'Tocca un cerchio per entrare.'},
  en:{order:['sfida','classifiche','chiedi','regole','read','mondo','ai','nova'],ai:'AI reviews',sfida:'The challenge',classifiche:'Leaderboards',nova:'Who is Nova',mondo:'The world',regole:'Rules',chiedi:'Ask Nova',read:'Read free',book:'The book',prize:'The first 3 to find each Key go into my next book.',close:'Back to Nova ✕',
-  credit:'Portrait made with AI (PixAI). The sphere is a site animation.',sub:'Tap a circle to enter.'}}
+  sub:'Tap a circle to enter.'}}
 // Posizione della sfera sul ritratto (frazioni dell'immagine): cambiala se cambia il ritratto
 const SPH={x:.5,y:.71,r:.24}
 const IMG_RATIO=1104/1824
@@ -494,7 +499,7 @@ function route(){
  let v=(location.hash||'').slice(1);if(v==='privacy')v='regole'
  document.documentElement.lang=L
  $('aibar').textContent=t().ai;$('lang').textContent=t().lang;$('foot').innerHTML=`<p class="social"><b>${esc(t().follow)}:</b> ${SOCIAL.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${esc(x[0])} ${esc(x[2])}</a>`).join(' · ')}</p><p>${esc(t().foot)}</p>`;footStats()
- $('bet').innerHTML=`${esc(t().bet)}<small>${esc(rg().prize)} ${esc(rg().sub)}</small>`;$('credit').textContent=rg().credit
+ $('bet').innerHTML=`${esc(t().bet)}<small>${esc(rg().prize)} ${esc(rg().sub)}</small>`;$('soc').innerHTML=SOCIAL.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x[0])} ${esc(x[2])}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[x[0]]}</svg>${esc(x[0])}</a>`).join('')
  $('nova').alt=L==='it'?'Nova Varo, anziano maestro con metà volto di carta e metà di testo luminoso, davanti a una sfera di parole':'Nova Varo, an old master half paper and half glowing text, before a sphere of words'
  ringHTML();layout()
  const open=VIEWS.includes(v)
