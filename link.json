@@ -1,11 +1,16 @@
 {
   "_nota": "UNICO punto dei link pubblici di Nova Varo. Lo leggono il sito (a ogni apertura) e gli agenti (https://raw.githubusercontent.com/inoticedthattoo/novavaro-ai/main/link.json). Se il link Amazon cambia (per esempio dopo il 24/12, o quando esce la pagina dell'edizione inglese), si cambia SOLO qui, con l'ok di Mandusophia: sito e reel successivi si aggiornano da soli. Campo vuoto = link non disponibile: non va usato.",
-  "aggiornato": "2026-12-17",
+  "aggiornato": "2026-12-18",
   "amazon": {
     "it": "https://www.amazon.it/dp/B0HWFPL4F7",
-    "en": ""
+    "en": "https://www.amazon.com/dp/B0HWPLRW2V"
   },
   "amazon_principale": "https://www.amazon.it/dp/B0HWFPL4F7",
+  "prezzo": {
+    "it": "2,99 €",
+    "en": "$2.99",
+    "_nota": "Prezzo dell'ebook sulla pagina Amazon di ogni edizione (it = amazon.it, en = amazon.com). Se cambia su KDP, si cambia qui e nelle bio lo stesso giorno."
+  },
   "uscita": "2026-12-24",
   "autore_amazon": "",
   "sito": "https://inoticedthattoo.github.io/novavaro-ai/",
