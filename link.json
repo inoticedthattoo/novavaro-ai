@@ -1,6 +1,6 @@
 {
   "_nota": "UNICO punto dei link pubblici di Nova Varo. Lo leggono il sito (a ogni apertura) e gli agenti (https://raw.githubusercontent.com/inoticedthattoo/novavaro-ai/main/link.json). Se il link Amazon cambia (per esempio dopo il 24/12, o quando esce la pagina dell'edizione inglese), si cambia SOLO qui, con l'ok di Mandusophia: sito e reel successivi si aggiornano da soli. Campo vuoto = link non disponibile: non va usato.",
-  "aggiornato": "2026-12-18",
+  "aggiornato": "2026-12-21",
   "amazon": {
     "it": "https://www.amazon.it/dp/B0HWFPL4F7",
     "en": "https://www.amazon.com/dp/B0HWPLRW2V"
@@ -18,6 +18,11 @@
     "instagram": "https://www.instagram.com/novavaro.ai/",
     "facebook": "https://www.facebook.com/1413833658489719",
     "youtube": "https://www.youtube.com/@novavaroai",
-    "tiktok": "https://www.tiktok.com/@novararoai"
+    "tiktok": "https://www.tiktok.com/@novararoai",
+    "threads": "https://www.threads.net/@novavaro.ai",
+    "bluesky": "https://bsky.app/profile/did:plc:7ronpkhztrcdah5e5dvpwrmm",
+    "pinterest": "https://www.pinterest.com/NovaVaroAI/",
+    "wattpad": "https://www.wattpad.com/user/NovaVaroAI",
+    "goodreads": "https://www.goodreads.com/novavaroai"
   }
 }
