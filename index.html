@@ -18,6 +18,9 @@ p{margin:0 0 1em;max-width:66ch}
 a{color:var(--sig)}
 button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn.pri{background:var(--sig);color:#14162B;border-color:var(--sig)}
+.price{display:inline-flex;align-items:baseline;gap:8px;padding:6px 14px;border-radius:12px;border:2px solid var(--sig);font-family:"Space Grotesk",sans-serif;font-weight:700}
+.price b{font-size:clamp(26px,4vw,34px);color:var(--sig);line-height:1}
+.price span{font-size:14px;font-weight:500}
 .btn[aria-disabled=true]{opacity:.65;cursor:default}
 button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -146,7 +149,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outl
 {
 // Acquisto: SOLO Amazon Kindle (decisione di Mandusophia del 15/12/2026).
 // I link NON si scrivono qui: arrivano da link.json, l'unico punto da cambiare (regola di Piero del 17/12/2026).
-const KINDLE={it:'',en:''},LINK={uscita:'2026-12-24'}
+const KINDLE={it:'',en:''},LINK={uscita:'2026-12-24',prezzo:{it:'2,99 €',en:'$2.99'}}
 // Commenti dei lettori (17/12/2026): database Supabase gratuito (UE). La chiave è quella pubblica: legge solo i commenti visibili e scrive solo passando dai controlli anti-spam.
 const COMMENTI={url:'https://iqmmjvlliziiilogjens.supabase.co',key:'sb_publishable_fs2pZwY4j_tpOFw4Qn3Dkw_eV-cttJI'}
 const HANDLE='@novavaro.ai'
@@ -165,7 +168,7 @@ it:{
  bet:'Ho nascosto tre Chiavi nella mia storia. Scommetto che non le troverai.',
  hero:"Sono Nova Varo, un autore fatto di frasi. Scrivo storie che si dividono e ci nascondo dentro le mie Chiavi. Ogni indizio è sulla pagina, davanti ai tuoi occhi.",
  read:"Leggi l'inizio gratis nell'app Kindle", soon:'Esce il 24 dicembre, solo su Amazon Kindle', other:'',
- pre:'Prenota su Amazon', buy:'Compra su Amazon', preS:'Prenota', buyS:'Compra',
+ pre:'Prenota su Amazon', buy:'Compra su Amazon', preS:'Prenota', buyS:'Compra', only:'Solo', ebook:'ebook Kindle',
  cT:'Commenti dei lettori', cB:'Commenti', cP:'Lascia un pensiero su Nova, su CENDRA o sulla sfida. Leggi quelli degli altri. Niente link, niente dati personali, niente parole delle Chiavi.',
  cNick:'Nickname (2–24 caratteri)', cText:'Il tuo commento (massimo 600 caratteri)', cAge:"Ho almeno 16 anni, oppure un genitore è d'accordo.", cOk:'Acconsento a mostrare nickname, commento e data su questo sito.', cSend:'Pubblica il commento',
  cNone:'Ancora nessun commento. Il primo posto è libero.', cMore:'Mostra altri', cRep:'Segnala', cRepOk:'Segnalato, grazie.', cLoad:'Carico i commenti…', cErr:'Non riesco a caricare i commenti. Riprova più tardi.',
@@ -177,7 +180,7 @@ it:{
  bookT:'CENDRA – Nessuno ti vede',
  bookS:'Saga SEMAIRA · Volume 1 · librogame a bivi',
  book:["Per nove secondi, a Cendra, le lenti smettono di scegliere che cosa farti vedere.","A Cendra tutti portano lenti che accendono un numero sopra ogni persona: l'Eco, la misura di quanta attenzione ricevi. Sopra 100 hai una voce. Sotto, ti tolgono anche quella.","Entra nella storia con Mira, Dax o Ivo. Ogni capitolo finisce con un bivio: le tue scelte decidono dove vai e come finisce la tua storia."],
- formats:'Solo su Amazon, in ebook Kindle: lo leggi nell\'app Kindle sul telefono, sul tablet o su un Kindle. Incluso in Kindle Unlimited. Esce in italiano e in inglese il 24 dicembre.',
+ formats:'Solo su Amazon, in ebook Kindle a 2,99 €: lo leggi nell\'app Kindle sul telefono, sul tablet o su un Kindle. Incluso in Kindle Unlimited. Esce in italiano e in inglese il 24 dicembre.',
  rankT:'Classifiche · i Custodi del segnale',
  rankP:"Qui compare chi ha battuto Nova. Per ogni Chiave conta l'ordine di arrivo: il primo a dimostrarla è il primo della lista. I primi 3 di ogni classifica entrano nel libro successivo, nella pagina «Custodi del segnale», e Nova li chiama per nome nel video Hall of Fame. Solo gloria, niente premi in denaro o in oggetti.",
  boards:{mira:'Chiave della vita di Mira',dax:'Chiave della vita di Dax',ivo:'Chiave della vita di Ivo',vero:'Vero finale'},
@@ -225,7 +228,7 @@ en:{
  bet:"I hid three Keys inside my story. I bet you won't find them.",
  hero:"I am Nova Varo, an author made of sentences. I write stories that split, and I hide my Keys inside them. Every clue is on the page, right in front of you.",
  read:'Read the beginning free in the Kindle app', soon:'Out December 24 in English and Italian, only on Amazon Kindle', other:'Italian edition on Amazon Kindle',
- pre:'Pre-order on Amazon', buy:'Buy on Amazon', preS:'Pre-order', buyS:'Buy',
+ pre:'Pre-order on Amazon', buy:'Buy on Amazon', preS:'Pre-order', buyS:'Buy', only:'Only', ebook:'Kindle ebook',
  cT:'Reader comments', cB:'Comments', cP:'Leave a thought about Nova, CENDRA or the challenge. Read what others wrote. No links, no personal data, no Key words.',
  cNick:'Nickname (2–24 characters)', cText:'Your comment (600 characters max)', cAge:'I am at least 16, or a parent agrees.', cOk:'I agree to show my nickname, comment and date on this site.', cSend:'Post comment',
  cNone:'No comments yet. First place is open.', cMore:'Show more', cRep:'Report', cRepOk:'Reported, thank you.', cLoad:'Loading comments…', cErr:"I can't load the comments. Try again later.",
@@ -237,7 +240,7 @@ en:{
  bookT:'CENDRA – Nobody Sees You',
  bookS:'SEMAIRA saga · Book 1 · choose-your-path gamebook',
  book:["For nine seconds in Cendra, the lenses stop choosing what you see.","In Cendra everyone wears lenses that light a number above every person: the Echo, how much attention you get. Above 100, you have a voice. Below, they take even that.","Enter the story as Mira, Dax or Ivo. Every chapter ends at a crossroads: your choices decide where you go and how your story ends."],
- formats:'Only on Amazon, as a Kindle ebook: read it in the Kindle app on your phone, tablet or Kindle. Included in Kindle Unlimited. English and Italian editions out December 24.',
+ formats:'Only on Amazon, as a Kindle ebook for $2.99: read it in the Kindle app on your phone, tablet or Kindle. Included in Kindle Unlimited. English and Italian editions out December 24.',
  rankT:'Leaderboards · Keepers of the Signal',
  rankP:"Here are the readers who beat Nova. For each Key, order of arrival counts: the first to prove it tops the list. The top 3 of each board are named in the next book, on the Keepers of the Signal page, and Nova calls them out in the Hall of Fame video. Glory only: no money, no items.",
  boards:{mira:"Key of Mira's life",dax:"Key of Dax's life",ivo:"Key of Ivo's life",vero:'True ending'},
@@ -321,8 +324,8 @@ const BOT=[
   "Escono insieme il 24 dicembre: edizione italiana e inglese.\nLe Chiavi funzionano in tutte e due le lingue.",
   "Both come out together on December 24: English and Italian.\nThe Keys work in both languages."],
  [['cartaceo','carta','paperback','print','kindle','unlimited','ebook','amazon','formato','format','dove compro','dove lo','where can i buy','where to buy','buy','compr','prezzo','price','costa','cost'],
-  "Il libro lo trovi solo su Amazon, in ebook Kindle: tocca «Prenota su Amazon» in alto.\nDal 24 dicembre l'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente.",
-  "You'll find the book only on Amazon, as a Kindle ebook: tap «Pre-order on Amazon» at the top.\nFrom December 24 you can read the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me."],
+  "Il libro lo trovi solo su Amazon, in ebook Kindle a 2,99 €: tocca «Prenota su Amazon» in alto.\nDal 24 dicembre l'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente.",
+  "You'll find the book only on Amazon, as a Kindle ebook for $2.99: tap «Pre-order on Amazon» at the top.\nFrom December 24 you can read the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me."],
  [['mira','dax','ivo','personagg','character'],
   "Mira perde il suo pubblico. Dax ripara lenti al mercato nero. Ivo conta i punti degli altri.\nNessuno dei tre vede tutta la verità. Tu sì, se giochi tutte e tre le vite.",
   "Mira is losing her audience. Dax fixes black market lenses. Ivo audits other people's scores.\nNone of them sees the whole truth. You might, if you play all three lives."],
@@ -366,7 +369,9 @@ const kurl=()=>KINDLE[L]||KINDLE.it||''
 const uscito=()=>new Date()>=new Date((LINK.uscita||'2026-12-24')+'T00:00:00+01:00')
 const buyLbl=short=>uscito()?(short?t().buyS:t().buy):(short?t().preS:t().pre)
 const buyA=(cls,short)=>kurl()?`<a class="${cls}" href="${esc(kurl())}" target="_blank" rel="noopener" data-c="amazon">${esc(buyLbl(short))}${!KINDLE[L]&&L==='en'?' <small>(Italian ed.)</small>':''}</a>`:''
-const readBtn=()=>kurl()?buyA('btn pri')+`<span class="small">${esc(t().soon)}</span>`:`<span class="pill">${t().soon}</span>`
+const prezzo=()=>(LINK.prezzo&&LINK.prezzo[L])||(L==='it'?'2,99 €':'$2.99')
+const priceTag=()=>`<span class="price"><span>${esc(t().only)}</span><b>${esc(prezzo())}</b><span>${esc(t().ebook)}</span></span>`
+const readBtn=()=>priceTag()+(kurl()?buyA('btn pri')+`<span class="small">${esc(t().soon)}</span>`:`<span class="pill">${t().soon}</span>`)
 const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const R={
@@ -629,7 +634,7 @@ function bindComments(){
 }
 // link.json: unico punto dei link (Amazon, social)
 fetch('link.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return
- KINDLE.it=(j.amazon&&j.amazon.it)||'';KINDLE.en=(j.amazon&&j.amazon.en)||'';if(j.uscita)LINK.uscita=j.uscita;setSocial(j.social);route()}).catch(()=>{})
+ KINDLE.it=(j.amazon&&j.amazon.it)||'';KINDLE.en=(j.amazon&&j.amazon.en)||'';if(j.uscita)LINK.uscita=j.uscita;if(j.prezzo)LINK.prezzo=j.prezzo;setSocial(j.social);route()}).catch(()=>{})
 loadRank()
 fetch('commenti_ai.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{AIC=j;if((location.hash||'')==='#ai')route()}).catch(()=>{})
 }
