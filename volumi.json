@@ -1,0 +1,235 @@
+{
+ "_nota": "Una scheda per ogni volume. Il sito mostra in primo piano l'ultimo volume uscito e cambia da solo il giorno dell'uscita (ora di Roma). I link Amazon e i prezzi NON si scrivono qui: stanno solo in link.json (con più volumi: campo «volumi», una voce per id). Ogni scheda nuova va online solo con l'ok di Mandusophia. Mai parole delle Chiavi, risposte dei cancelli o numeri di sezione.",
+ "volumi": [
+  {
+   "id": "cendra",
+   "numero": 1,
+   "uscita": "2026-12-24",
+   "copertina": {
+    "it": "img/copertina.webp",
+    "en": "img/cover_en.webp"
+   },
+   "immagine_mondo": "img/folla.webp",
+   "personaggi": [
+    {
+     "id": "mira",
+     "nome": "Mira",
+     "immagine": "img/mira.webp",
+     "it": "Streamer. Sta perdendo il suo pubblico, sera dopo sera.",
+     "en": "Streamer. She is losing her audience, night after night."
+    },
+    {
+     "id": "dax",
+     "nome": "Dax",
+     "immagine": "img/dax.webp",
+     "it": "Ripara lenti al mercato nero. Vede ciò che gli altri buttano.",
+     "en": "Fixes black market lenses. He sees what others throw away."
+    },
+    {
+     "id": "ivo",
+     "nome": "Ivo",
+     "immagine": "img/ivo.webp",
+     "it": "Controlla i punteggi degli altri nella torre del consorzio che produce le lenti.",
+     "en": "Audits other people's scores in the tower of the company that makes the lenses."
+    }
+   ],
+   "it": {
+    "titolo": "CENDRA – Nessuno ti vede",
+    "sottotitolo": "Saga SEMAIRA · Volume 1 · librogame a bivi",
+    "presentazione": "CENDRA è un librogame distopico: scegli chi essere e decidi la strada a ogni capitolo.",
+    "trama": [
+     "Per nove secondi, a Cendra, le lenti smettono di scegliere che cosa farti vedere.",
+     "Entra nella storia con Mira, Dax o Ivo. Ogni capitolo finisce con un bivio: le tue scelte decidono dove vai e come finisce la tua storia."
+    ],
+    "numeri": [
+     [
+      "3",
+      "personaggi"
+     ],
+     [
+      "24",
+      "bivi"
+     ],
+     [
+      "3",
+      "chiavi"
+     ],
+     [
+      "10",
+      "finali"
+     ],
+     [
+      "1",
+      "vero finale segreto"
+     ]
+    ],
+    "mondo_titolo": "Cendra, prima città di SEMAIRA",
+    "mondo": [
+     "SEMAIRA è l'universo dei libri di Nova: i segni dell'era distopica AI. Cendra è una città di mare dove le lenti scelgono che cosa vedi e un numero sopra la testa decide se conti qualcosa.",
+     "A Cendra tutti portano lenti che accendono un numero sopra ogni persona: l'Eco, la misura di quanta attenzione ricevi. Sopra 100 hai una voce. Sotto, ti tolgono anche quella."
+    ],
+    "mondo_immagine": "Una figura di spalle tra la folla di Cendra, sotto una torre",
+    "bot_personaggi": "Mira perde il suo pubblico. Dax ripara lenti al mercato nero. Ivo conta i punti degli altri.\nNessuno dei tre vede tutta la verità. Tu sì, se giochi tutte e tre le vite.",
+    "bot_mondo": "Cendra è una città di mare. Le lenti scelgono che cosa vedi.\nSopra ogni testa c'è un numero, l'Eco. Sopra 100 hai una voce.\nSEMAIRA è l'universo che contiene Cendra, e le città che verranno."
+   },
+   "en": {
+    "titolo": "CENDRA – Nobody Sees You",
+    "sottotitolo": "SEMAIRA saga · Book 1 · choose-your-path gamebook",
+    "presentazione": "CENDRA is a dystopian gamebook: choose who to be and pick your path in every chapter.",
+    "trama": [
+     "For nine seconds in Cendra, the lenses stop choosing what you see.",
+     "Enter the story as Mira, Dax or Ivo. Every chapter ends at a crossroads: your choices decide where you go and how your story ends."
+    ],
+    "numeri": [
+     [
+      "3",
+      "characters"
+     ],
+     [
+      "24",
+      "choices"
+     ],
+     [
+      "3",
+      "keys"
+     ],
+     [
+      "10",
+      "endings"
+     ],
+     [
+      "1",
+      "secret true ending"
+     ]
+    ],
+    "mondo_titolo": "Cendra, first city of SEMAIRA",
+    "mondo": [
+     "SEMAIRA is the universe of Nova's books: signs of the dystopian AI era. Cendra is a city by the sea where lenses choose what you see, and a number above your head decides if you count.",
+     "In Cendra everyone wears lenses that light a number above every person: the Echo, how much attention you get. Above 100, you have a voice. Below, they take even that."
+    ],
+    "mondo_immagine": "A figure seen from behind in the crowd of Cendra, below a tower",
+    "bot_personaggi": "Mira is losing her audience. Dax fixes black market lenses. Ivo audits other people's scores.\nNone of them sees the whole truth. You might, if you play all three lives.",
+    "bot_mondo": "Cendra is a city by the sea. The lenses choose what you see.\nAbove every head there's a number, the Echo. Above 100, you have a voice.\nSEMAIRA is the universe that holds Cendra, and the cities to come."
+   },
+   "bot_parole": {
+    "personaggi": [
+     "mira",
+     "dax",
+     "ivo"
+    ],
+    "mondo": [
+     "cendra",
+     "eco",
+     "echo",
+     "lenti",
+     "lenses"
+    ]
+   }
+  },
+  {
+   "id": "lucerna",
+   "numero": 2,
+   "annunciato": true,
+   "colore": "#F0B45A",
+   "segno": "M70 190V52L100 22L130 52V190M70 82H130M70 118H130M70 154H130M92 94H108V108H92Z",
+   "it": {
+    "titolo": "LUCERNA – Ogni punto ha un nome",
+    "frase": "Una ragazza guadagna 280 punti. Accanto a lei, un uomo scompare."
+   },
+   "en": {
+    "titolo": "LUCERNA – Every Point Has a Name",
+    "frase": "A girl gains 280 points. Right beside her, a man disappears."
+   }
+  },
+  {
+   "id": "orvena",
+   "numero": 3,
+   "annunciato": true,
+   "colore": "#7FD6A2",
+   "segno": "M85 46a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M140 86a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M119 151a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M51 151a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M30 86a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M113 56L142 76M150 102L139 135M118 151L82 151M61 135L50 102M58 76L87 56",
+   "it": {
+    "titolo": "ORVENA – Il quinto a tavola",
+    "frase": "A Orvena si apparecchia sempre per cinque. Stasera siete in sei."
+   },
+   "en": {
+    "titolo": "ORVENA – The Fifth at the Table",
+    "frase": "In Orvena, every table is set for five. Tonight there are six of you."
+   }
+  },
+  {
+   "id": "ponte-alto",
+   "numero": 4,
+   "annunciato": true,
+   "colore": "#6FB4F2",
+   "segno": "M4 92H82M118 92H196M4 164Q16 112 82 108M196 164Q184 112 118 108M22 92V126M46 92V114M178 92V126M154 92V114M4 76H78M122 76H196M100 30V60M100 78V92M100 110V124M100 142V156",
+   "it": {
+    "titolo": "PONTE ALTO – L’ora che manca",
+    "frase": "Tre amici, un ponte. Dalle undici a mezzanotte, il buio."
+   },
+   "en": {
+    "titolo": "HIGH BRIDGE – The Missing Hour",
+    "frase": "Three friends, one bridge. From eleven to midnight, darkness."
+   }
+  },
+  {
+   "id": "oblia",
+   "numero": 5,
+   "annunciato": true,
+   "colore": "#B79BF0",
+   "segno": "M22 184V40H58V184M82 184V40H118V184M142 184V40H178V184M12 184H188M49 114V120M109 114V120M169 114V120M142 40L160 54V198L142 184",
+   "it": {
+    "titolo": "OBLIA – Una porta di troppo",
+    "frase": "Conosci ogni stanza di casa tua. Stamattina ce n’è una nuova."
+   },
+   "en": {
+    "titolo": "OBLIA – One Door Too Many",
+    "frase": "You know every room in your house. This morning there is a new one."
+   }
+  },
+  {
+   "id": "specula",
+   "numero": 6,
+   "annunciato": true,
+   "colore": "#F08A7A",
+   "segno": "M100 14V46M100 62V94M100 110V142M100 158V186M46 66a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M118 66a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M34 150C34 114 46 98 64 98C74 98 82 104 86 114M166 150C166 114 154 98 136 98C126 98 118 104 114 114",
+   "it": {
+    "titolo": "SPECULA – Il gemello di vetro",
+    "frase": "Squilla il telefono. Dall’altra parte c’è la tua voce, e chiede di entrare."
+   },
+   "en": {
+    "titolo": "SPECULA – The Glass Twin",
+    "frase": "The phone rings. Your own voice is on the line, asking to come in."
+   }
+  },
+  {
+   "id": "presaga",
+   "numero": 7,
+   "annunciato": true,
+   "colore": "#E58FC4",
+   "segno": "M30 46H170V172H30ZM30 78H170M62 32V58M138 32V58M65 78V172M100 78V172M135 78V172M30 109H170M30 140H170M71 84L94 103M94 84L71 103",
+   "it": {
+    "titolo": "PRESAGA – Martedì è già successo",
+    "frase": "Il giornale di Presaga esce il giorno prima. Oggi in prima pagina ci sei tu."
+   },
+   "en": {
+    "titolo": "PRESAGA – Tuesday Already Happened",
+    "frase": "Presaga’s newspaper comes out a day early. Today, you are on the front page."
+   }
+  },
+  {
+   "id": "zero",
+   "numero": 8,
+   "annunciato": true,
+   "colore": "#3EE6C8",
+   "segno": "M20 78H180M20 96H128M146 96H180M100 176C66 176 60 150 74 132C80 140 86 138 86 130C84 114 96 106 104 98C104 114 132 122 132 148C132 166 120 176 100 176ZM100 176C90 168 92 156 102 148C110 156 112 168 100 176",
+   "it": {
+    "titolo": "ZERO – La brace sotto la città",
+    "frase": "Sotto le strade di Cendra qualcosa è rimasto acceso."
+   },
+   "en": {
+    "titolo": "ZERO – The Ember Under the City",
+    "frase": "Under the streets of Cendra, something is still burning."
+   }
+  }
+ ]
+}
