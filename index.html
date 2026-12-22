@@ -857,8 +857,8 @@ let READY=false,RANK=null,AIC=null,SOCIAL={},VOL=[],V=null
 const $=id=>document.getElementById(id)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const t=()=>T[L],n=()=>N[L]
-const ul=(a,c)=>`<ul class="${c||''}">`+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'
-const ol=a=>'<ol class="steps">'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>'
+const ul=(a,c)=>`<ul class="${c||''}">`+a.map(x=>`<li>${igLink(esc(x))}</li>`).join('')+'</ul>'
+const ol=a=>'<ol class="steps">'+a.map(x=>`<li>${igLink(esc(x))}</li>`).join('')+'</ol>'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Volumi: in primo piano l'ultimo uscito (o il primo in arrivo); con #id nell'indirizzo se ne apre un altro
@@ -877,7 +877,7 @@ const buy=(v=V)=>{if(!v)return '';const o=(L==='it'?['it','en']:['en','it']).fil
  return o.length?`<div class="buy">${o.map(k=>`<a class="btn" lang="${k}" href="${esc(v.amazon[k])}" target="_blank" rel="noopener" data-c="amazon-${v.id}-${k}">${BUY[k]}<span>${NEG[k]} · ${esc(v.prezzo[k]||'')}</span></a>`).join('')}</div>`:`<p class="small">${fuori(v)?'':esc(fill(t().soon,v))}</p>`}
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[k][1]}"/></svg>`
 // @novavaro.ai diventa un link al profilo Instagram (indirizzo da link.json; se manca resta testo)
-const igLink=h=>/^https:/.test(SOCIAL.instagram||'')?h.replace(HANDLE,()=>`<a href="${esc(SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" data-c="instagram">${HANDLE}</a>`):h
+const igLink=h=>/^https:/.test(SOCIAL.instagram||'')?h.replaceAll(HANDLE,()=>`<a href="${esc(SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" data-c="instagram">${HANDLE}</a>`):h
 const socs=big=>Object.keys(ICONE).filter(k=>/^https:/.test(SOCIAL[k]||'')).map(k=>`<a href="${esc(SOCIAL[k])}" target="_blank" rel="noopener noreferrer" data-c="${k}" ${big?'':`aria-label="${ICONE[k][0]}" title="${ICONE[k][0]}"`}>${icon(k)}${big?ICONE[k][0]:''}</a>`).join('')
 
 const rank=v=>{const r=RANK||{};return (r.volumi&&r.volumi[v.id])||(v===VOL[0]&&r.liste?r:{})}
