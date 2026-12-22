@@ -139,7 +139,9 @@
    "en": {
     "titolo": "LUCERNA – Every Point Has a Name",
     "frase": "A girl gains 280 points. Right beside her, a man disappears."
-   }
+   },
+   "immagine": "img/lucerna.webp",
+   "immagine_mondo": "img/lucerna_mondo.webp"
   },
   {
    "id": "orvena",
@@ -154,7 +156,8 @@
    "en": {
     "titolo": "ORVENA – The Fifth at the Table",
     "frase": "In Orvena, every table is set for five. Tonight there are six of you."
-   }
+   },
+   "immagine": "img/orvena.webp"
   },
   {
    "id": "ponte-alto",
@@ -169,7 +172,8 @@
    "en": {
     "titolo": "HIGH BRIDGE – The Missing Hour",
     "frase": "Three friends, one bridge. From eleven to midnight, darkness."
-   }
+   },
+   "immagine": "img/pontealto.webp"
   },
   {
    "id": "oblia",
