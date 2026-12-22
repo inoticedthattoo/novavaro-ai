@@ -876,6 +876,8 @@ const NEG={it:'amazon.it',en:'amazon.com'}
 const buy=(v=V)=>{if(!v)return '';const o=(L==='it'?['it','en']:['en','it']).filter(k=>v.amazon[k])
  return o.length?`<div class="buy">${o.map(k=>`<a class="btn" lang="${k}" href="${esc(v.amazon[k])}" target="_blank" rel="noopener" data-c="amazon-${v.id}-${k}">${BUY[k]}<span>${NEG[k]} · ${esc(v.prezzo[k]||'')}</span></a>`).join('')}</div>`:`<p class="small">${fuori(v)?'':esc(fill(t().soon,v))}</p>`}
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[k][1]}"/></svg>`
+// @novavaro.ai diventa un link al profilo Instagram (indirizzo da link.json; se manca resta testo)
+const igLink=h=>/^https:/.test(SOCIAL.instagram||'')?h.replace(HANDLE,()=>`<a href="${esc(SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" data-c="instagram">${HANDLE}</a>`):h
 const socs=big=>Object.keys(ICONE).filter(k=>/^https:/.test(SOCIAL[k]||'')).map(k=>`<a href="${esc(SOCIAL[k])}" target="_blank" rel="noopener noreferrer" data-c="${k}" ${big?'':`aria-label="${ICONE[k][0]}" title="${ICONE[k][0]}"`}>${icon(k)}${big?ICONE[k][0]:''}</a>`).join('')
 
 const rank=v=>{const r=RANK||{};return (r.volumi&&r.volumi[v.id])||(v===VOL[0]&&r.liste?r:{})}
@@ -1037,7 +1039,7 @@ function render(){
  $('main').innerHTML=page();$('main').className='p-'+PAG
  const dk=PAG==='casa'||PAG==='libro';$('dock').innerHTML=dk&&V&&!V.annunciato?buy():'';$('dock').classList.remove('on')
  $('menu').innerHTML=MENU.map(k=>`<a href="#${k}"${PAG!=='casa'&&k===(DOVE[PAG]||PAG)?' aria-current="page"':''}>${esc(n().menu[k])}</a>`).join('')
- $('foot').innerHTML=`<p>${esc(t().foot)}</p><p>${esc(t().ai)} ${esc(t().imgNote)} <a href="#privacy">${esc(t().privT)}</a></p>`
+ $('foot').innerHTML=`<p>${igLink(esc(t().foot))}</p><p>${esc(t().ai)} ${esc(t().imgNote)} <a href="#privacy">${esc(t().privT)}</a></p>`
  for(const id in keep)if(keep[id]&&$(id))$(id).value=keep[id]
  roS.disconnect();ioS.disconnect();ioB.disconnect();vis=false;G=B=null
  const h=document.querySelector('.hero'),pb=document.querySelector('.hero .buy,#libro .buy')
