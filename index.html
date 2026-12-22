@@ -74,7 +74,6 @@ a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
 .hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 74% 38%,#17324A 0,#111A30 48%,var(--night) 100%)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:24px;padding:0 var(--g);max-width:1320px;min-height:min(820px,calc(100svh - 96px))}
 #bolts{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.zap{box-shadow:0 0 0 3px rgba(190,255,244,.75),0 0 34px rgba(62,230,200,.85)}.hs .zap{color:var(--sig);box-shadow:none;filter:drop-shadow(0 0 8px var(--sig))}
 .say{position:relative;z-index:2;padding:48px 0}
 .say .lead{margin:20px 0 28px;color:#D5D4DE;max-width:44ch}
 .say .small{margin:14px 0 0}
@@ -992,36 +991,35 @@ function frame(ts){if(!G)return;const {c,w,h,cx,cy,r}=G;c.clearRect(0,0,w,h);con
  for(const o of q){const d=(o.z+1)/2;if(d<.18)continue;c.font=`${d>.6?700:500} ${fs*(.55+.75*d)}px "Space Grotesk",Inter,sans-serif`;const al=.12+.88*d*d
   c.shadowColor='rgba(62,230,200,.9)';c.shadowBlur=d>.72?8*d:0;c.fillStyle=d>.72?`rgba(225,255,250,${al})`:`rgba(62,230,200,${al})`;c.fillText(o.p.w,cx+o.x*r*.92,cy+o.y*r*.92)}
  c.shadowBlur=0}
-// Luce della sfera su Nova e scariche che vanno e vengono, dalla sfera ai bottoni
-let B=null,Z=[],nextZ=600,flow=0
+// Luce della sfera su Nova e fulmini che partono a raggiera verso i bordi dello schermo, mai verso i bottoni
+let B=null,Z=[],nextZ=500
+const RAGGI=[-162,-140,-118,-62,-40,-18,4,24,46,68,112,134,156,176]
 function size2(){const cv=$('bolts');if(!cv)return;const H=cv.parentNode.getBoundingClientRect(),s=$('sphere').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1)
  cv.width=H.width*d;cv.height=H.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0)
- const sx=s.left-H.left+G.cx,sy=s.top-H.top+G.cy,side=H.width>820
- const T=[...document.querySelectorAll('.hero .btn,.hs a')].map(el=>{const b=el.getBoundingClientRect(),x=b.left-H.left,y=b.top-H.top,big=el.classList.contains('btn')
-  const near=side&&big&&el===el.parentNode.lastElementChild
-  return {el,big,x:near?x+b.width:x+b.width/2,y:near?y+b.height/2:y+(big?0:b.height/2),near}})
- B={c,W:H.width,H:H.height,sx,sy,r:G.r,T,side};Z=[]}
-function curve(o){const {sx,sy,r,side}=B,mx=(sx+o.x)/2,my=side?(o.near?(sy+o.y)/2:Math.min(sy,o.y)-r*.35):(sy+o.y)/2
- const a=Math.atan2(my-sy,mx-sx),x0=sx+Math.cos(a)*r,y0=sy+Math.sin(a)*r
- return k=>{const q=1-k;return [q*q*x0+2*q*k*mx+k*k*o.x,q*q*y0+2*q*k*my+k*k*o.y]}}
+ const sx=s.left-H.left+G.cx,sy=s.top-H.top+G.cy,W=H.width,hh=Math.max(sy+G.r*1.6,Math.min(H.height,innerHeight-(H.top+scrollY)))
+ const no=[...document.querySelectorAll('.hero .btn,.hs a')].map(el=>{const b=el.getBoundingClientRect();return [b.left-H.left-18,b.top-H.top-18,b.right-H.left+18,b.bottom-H.top+18]})
+ const D=RAGGI.map(g=>{const a=g*Math.PI/180,u=Math.cos(a),v=Math.sin(a),l=Math.min(u>0?(W-sx)/u:-sx/u,v>0?(hh-sy)/v:-sy/v)+6;return {g,u,v,l}})
+  .filter(o=>{for(let k=G.r;k<o.l;k+=8){const x=sx+o.u*k,y=sy+o.v*k;if(no.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]))return false}return true})
+ B={c,W,H:H.height,sx,sy,r:G.r,D,side:W>820};Z=[]}
+function ray(o){const {sx,sy,r}=B;return k=>{const q=r+(o.l-r)*k;return [sx+o.u*q,sy+o.v*q]}}
 function zig(f,amp,steps){const p=[];for(let i=0;i<=steps;i++){const k=i/steps,[x,y]=f(k),[x2,y2]=f(Math.min(1,k+.02)),[x1,y1]=f(Math.max(0,k-.02)),l=Math.hypot(x2-x1,y2-y1)||1,j=(Math.random()-.5)*2*amp*Math.sin(Math.PI*k);p.push([x-(y2-y1)/l*j,y+(x2-x1)/l*j])}return p}
 function trace(c,p){c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
 function spark(c,p,al,w){c.lineJoin='round';c.strokeStyle=`rgba(62,230,200,${.35*al})`;c.lineWidth=w*4;trace(c,p);c.strokeStyle=`rgba(215,255,247,${al})`;c.lineWidth=w;trace(c,p)}
-function strike(o){if(B&&!reduce&&Z.length<3)Z.push({o,f:curve(o),t:0,life:420+Math.random()*320,p:null,k:0})}
-function light(ts,dt=0){if(!B)return;const {c,W,H,sx,sy,r,T,side}=B;c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter'
- const hit=Z.reduce((a,z)=>Math.max(a,Math.sin(Math.PI*Math.min(1,z.t/z.life))),0),pu=reduce?.5:.5+.5*Math.sin(ts/900)
+// una raffica: 5 direzioni ben distanziate, scelte ogni volta da un punto diverso del giro
+function raffica(){const D=B.D,n=Math.min(5,D.length),i0=Math.random()*D.length
+ for(let i=0;i<n;i++){const o=D[(i0+i*D.length/n|0)%D.length];Z.push({o,f:ray(o),t:-Math.random()*260,life:520+Math.random()*380,p:null,k:0})}}
+function light(ts,dt=0){if(!B)return;const {c,W,H,sx,sy,r,side}=B;c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter'
+ const hit=Z.reduce((a,z)=>Math.max(a,Math.sin(Math.PI*Math.max(0,Math.min(1,z.t/z.life)))),0),pu=reduce?.5:.5+.5*Math.sin(ts/900)
  const g=c.createRadialGradient(sx,sy,r*.6,sx,sy,r*3.4);g.addColorStop(0,`rgba(62,230,200,${.17+.07*pu+.12*hit})`);g.addColorStop(.45,`rgba(62,230,200,${.05+.02*pu+.05*hit})`);g.addColorStop(1,'rgba(62,230,200,0)');c.fillStyle=g;c.fillRect(sx-r*3.4,sy-r*3.4,r*6.8,r*6.8)
- flow-=dt*.016;c.lineWidth=1.2;c.setLineDash([3,7]);c.lineDashOffset=flow
- for(const o of T)if(o.big){const f=curve(o);c.strokeStyle=`rgba(62,230,200,${side?.5:.28})`;c.beginPath();for(let i=0;i<=30;i++){const q=f(i/30);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke()
-  c.fillStyle='#3EE6C8';const q=f(0);c.beginPath();c.arc(q[0],q[1],2.6,0,7);c.fill()}
- c.setLineDash([])
  if(!reduce){ // archi sul bordo della sfera
   for(let i=0;i<2;i++){const a=ts/1300+i*Math.PI+Math.sin(ts/700+i)*.6,w=.55+.25*Math.sin(ts/500+i*2);const e=.5+.5*Math.sin(ts/260+i*3);if(e>.25)spark(c,zig(k=>{const h=a+(k-.5)*w*2;return [sx+Math.cos(h)*r*1.03,sy+Math.sin(h)*r*1.03]},r*.09,9),.55*e,1)}
-  for(const z of Z){z.t+=dt;if(!z.p||(z.k+=dt)>65){z.p=zig(z.f,Math.max(9,r*.17),side?22:16);z.k=0
-    const i=5+(Math.random()*6|0),[x,y]=z.p[i];z.b=zig(k=>[x+(z.dx||(z.dx=(Math.random()-.5)*r*1.3))*k,y+(z.dy||(z.dy=(Math.random()-.2)*r*.9))*k],r*.08,6)}
-   const al=Math.sin(Math.PI*Math.min(1,z.t/z.life))*(side?.95:.5);spark(c,z.p,al,1.6);spark(c,z.b,al*.55,1);z.o.el.classList.toggle('zap',z.t<z.life)}
+  for(const z of Z){z.t+=dt;if(z.t<0)continue
+   if(!z.p||(z.k+=dt)>65){const n=Math.max(12,Math.min(34,z.o.l/24|0));z.p=zig(z.f,Math.max(9,r*.17),n);z.k=0
+    if(!z.i){z.i=n*(.35+Math.random()*.3)|0;z.s=Math.random()<.5?-1:1}
+    const [x,y]=z.p[z.i],l=Math.min(r*1.3,z.o.l*.3),a=z.o.g*Math.PI/180+z.s*.55;z.b=zig(k=>[x+Math.cos(a)*l*k,y+Math.sin(a)*l*k],r*.08,6)}
+   const al=Math.sin(Math.PI*Math.min(1,z.t/z.life))*(side?.95:.8);spark(c,z.p,al,1.6);spark(c,z.b,al*.55,1)}
   Z=Z.filter(z=>z.t<z.life)
-  if(T.length&&(nextZ-=dt)<0){const b=T.filter(o=>o.big),s=T.filter(o=>!o.big);strike(b.length&&(Math.random()<.65||!s.length)?b[Math.random()*b.length|0]:s[Math.random()*s.length|0]);nextZ=900+Math.random()*1700}}
+  if((nextZ-=dt)<0){raffica();nextZ=1500+Math.random()*1300}}
  c.globalCompositeOperation='source-over'}
 function loop(ts){raf=0;if(!vis||document.hidden)return;const dt=Math.min(50,ts-(last||ts));rot+=dt*.00028;last=ts;for(let i=0;i<2;i++)P[Math.random()*NP|0].w=pick();frame(ts);light(ts,dt);raf=requestAnimationFrame(loop)}
 const go=()=>{if(!reduce&&!raf&&vis&&!document.hidden){last=0;raf=requestAnimationFrame(loop)}}
@@ -1043,8 +1041,7 @@ function render(){
  for(const id in keep)if(keep[id]&&$(id))$(id).value=keep[id]
  roS.disconnect();ioS.disconnect();ioB.disconnect();vis=false;G=B=null
  const h=document.querySelector('.hero'),pb=document.querySelector('.hero .buy,#libro .buy')
- if(h){roS.observe($('nbox'));roS.observe(h);ioS.observe(h)
-  for(const el of h.querySelectorAll('.btn,.hs a'))for(const ev of ['pointerenter','focus'])el.addEventListener(ev,()=>{const o=B&&B.T.find(q=>q.el===el);if(o)strike(o)})}
+ if(h){roS.observe($('nbox'));roS.observe(h);ioS.observe(h)}
  if(pb)ioB.observe(pb)
  for(const b of document.querySelectorAll('[data-vol]'))b.onclick=()=>{V=VOL.find(v=>v.id===b.dataset.vol);draw()}
  if($('ask'))bindChat();bindKey();if(READY&&$('cform'))bindComments()
