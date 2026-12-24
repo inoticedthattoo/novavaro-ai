@@ -159,7 +159,8 @@
     "titolo": "ORVENA – The Fifth at the Table",
     "frase": "In Orvena, every table is set for five. Tonight there are six of you."
    },
-   "immagine": "img/orvena.webp"
+   "immagine": "img/orvena.webp",
+   "immagine_mondo": "img/orvena_mondo.webp"
   },
   {
    "id": "ponte-alto",
@@ -175,7 +176,8 @@
     "titolo": "HIGH BRIDGE – The Missing Hour",
     "frase": "Three friends, one bridge. From eleven to midnight, darkness."
    },
-   "immagine": "img/pontealto.webp"
+   "immagine": "img/pontealto.webp",
+   "immagine_mondo": "img/pontealto_mondo.webp"
   },
   {
    "id": "oblia",
@@ -190,7 +192,9 @@
    "en": {
     "titolo": "OBLIA – One Door Too Many",
     "frase": "You know every room in your house. This morning there is a new one."
-   }
+   },
+   "immagine": "img/oblia.webp",
+   "immagine_mondo": "img/oblia_mondo.webp"
   },
   {
    "id": "specula",
@@ -205,7 +209,8 @@
    "en": {
     "titolo": "SPECULA – The Glass Twin",
     "frase": "The phone rings. Your own voice is on the line, asking to come in."
-   }
+   },
+   "immagine": "img/specula.webp"
   },
   {
    "id": "presaga",
@@ -220,7 +225,8 @@
    "en": {
     "titolo": "PRESAGA – Tuesday Already Happened",
     "frase": "Presaga’s newspaper comes out a day early. Today, you are on the front page."
-   }
+   },
+   "immagine": "img/presaga.webp"
   },
   {
    "id": "zero",
@@ -235,7 +241,9 @@
    "en": {
     "titolo": "ZERO – The Ember Under the City",
     "frase": "Under the streets of Cendra, something is still burning."
-   }
+   },
+   "immagine": "img/zero.webp",
+   "immagine_mondo": "img/zero_mondo.webp"
   }
  ]
 }
