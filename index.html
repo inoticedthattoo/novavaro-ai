@@ -212,6 +212,7 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 .inv:hover{transform:translateY(-4px)}.inv:hover i{transform:translateX(8px)}.inv:focus-visible{outline-color:#fff}
 .inv.hit{transition:box-shadow .06s;box-shadow:0 0 0 3px #D7FFF7,0 0 46px 8px rgba(62,230,200,.62)}
 .serve .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.tempo{margin:0 0 26px;padding:0;max-width:46ch}.tempo p{margin:0;font:700 clamp(19px,1.9vw,24px)/1.35 "Space Grotesk",Inter,sans-serif}.tempo cite{display:block;margin-top:8px;font-style:normal;font-size:15px}.book .tempo{margin:26px 0 20px}
 .serve .lead{margin:16px 0 24px;max-width:46ch}.serve .cv img{width:100%;border-radius:4px 10px 10px 4px}.serve .cv{display:block;transition:transform .25s}.serve .cv:hover{transform:translateY(-6px)}
 .serve .alt{display:inline-block;padding:14px 0 0;font-weight:600}
 .tre{margin-top:26px;padding-top:22px;border-top:1px solid var(--linep)}.tre h3{margin-bottom:14px}.tre ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:640px}
@@ -633,6 +634,7 @@ const AIT={
 }
 // Bot: [parole chiave, risposta IT, risposta EN]. {prima,dopo} = prima e dopo l'uscita del volume in primo piano
 const BOT=[
+ [["quanto dura","quanto tempo","quanto ci vuole","quanti minuti","quante ore","how long","how many minutes","how many hours"],"@tempo","@tempo"],
  [["amici","tavolo","insieme","gruppo","friend","table","together","group"],"Apri un Tavolo nella pagina «Con gli amici» e manda il link.\nAvete una classifica solo vostra. Io scommetto su nessuno di voi.","Open a Table on the «With friends» page and send the link.\nYou get a leaderboard of your own. My money is on none of you."],
  [
   [
@@ -923,6 +925,7 @@ const aiSez=()=>{const a=AIT[L],v=(AIC&&AIC.voci)||[];if(!v.length)return ''
 
 /* ---------- pagine: una iniziale e una per ogni bottone (indirizzo con #) ---------- */
 const ordine=()=>{const u=ultimo();return u?[u,...VOL.filter(v=>v.numero>u.numero),...VOL.filter(v=>v.numero<u.numero).reverse()]:[]} // ultimo uscito, in arrivo, precedenti
+const tempo=v=>v&&!v.annunciato&&fuori(v)&&v[L].tempo?`<blockquote class="tempo"><p>${esc(v[L].tempo)}</p><cite>Nova Varo</cite></blockquote>`:'' // scommessa sul tempo (volumi.json)
 const pieni=()=>VOL.filter(v=>!v.annunciato)
 const nome=v=>v[L].titolo.split(' – ')
 const targa=v=>`<div class="plate${v.immagine?' foto':''}" style="--c:${esc(v.colore)}${v.immagine?`;--f:url('${esc(v.immagine)}')`:''}"><small>SEMAIRA</small><b>${esc(nome(v)[0])}</b><span>${esc(nome(v)[1]||'')}</span><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${esc(v.segno)}"/></svg><small>NOVA VARO</small></div>`
@@ -942,7 +945,7 @@ casa:()=>{const d=DUE[L],u=V
  <a class="inv ia" href="#tavolo" data-c="gioca-amici">${DISEGNO.a}<b>${esc(d.a)}</b><span>${esc(d.ap)}</span><i aria-hidden="true">→</i></a>
  <div class="nova" id="nbox"><div class="fig"><img src="img/nova_full.webp" width="1104" height="1824" alt="${esc(n().altN)}"><canvas id="sphere" aria-hidden="true"></canvas></div></div>
  <a class="inv iw" href="#sfida" data-c="gioca-mondo">${DISEGNO.m}<b>${esc(d.m)}</b><span>${esc(d.mp)}</span><i aria-hidden="true">→</i></a></div></section>
-${!u?'':`<section class="band paper serve" id="serve"><div class="in"><a class="cv" href="#${u.id}" aria-label="${esc(u[L].titolo)}">${cop(u)}</a><div><h2>${esc(d.s)}</h2><p class="lead">${esc(u[L].presentazione||d.sp)}</p>${buy()}<a class="alt" href="#${u.id}">${esc(d.altro)}</a>
+${!u?'':`<section class="band paper serve" id="serve"><div class="in"><a class="cv" href="#${u.id}" aria-label="${esc(u[L].titolo)}">${cop(u)}</a><div><h2>${esc(d.s)}</h2><p class="lead">${esc(u[L].presentazione||d.sp)}</p>${tempo(u)}${buy()}<a class="alt" href="#${u.id}">${esc(d.altro)}</a>
  ${u.personaggi&&u.personaggi.length?`<div class="tre"><h3>${esc(d.tre)}</h3><ul>${u.personaggi.map(p=>`<li><a href="#vite"><img src="${esc(p.immagine)}" alt="" loading="lazy">${esc(p.nome)}</a></li>`).join('')}</ul></div>`:''}</div></div></section>`}
 ${!VOL.length?'':`<section class="band shelf" id="libri"><div class="in"><h2>${esc(d.lib)}</h2><p class="lead">${esc(d.libp)}</p>
  <ul class="casa8" tabindex="0" aria-label="${esc(d.lib)}">${ordine().map(v=>`<li><a class="cov" href="#${v.id}">${cop(v)}</a><p class="small">${esc(n().vol)} ${v.numero} · ${esc(stato(v))}</p></li>`).join('')}</ul></div></section>`}
@@ -954,6 +957,7 @@ libro:()=>{const v=V,x=v[L]
  return `<section class="band deep first" id="libro"><div class="in book">${cop(v)}<div><a class="back" href="#inizio">← ${esc(n().home)}</a>
  <h1 tabindex="-1">${esc(x.titolo)}</h1><p class="small">${esc(x.sottotitolo)}</p>${x.trama.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}
  <div class="nums">${x.numeri.map(q=>`<div><b>${esc(q[0])}</b><span>${esc(q[1])}</span></div>`).join('')}</div>
+ ${tempo(v)}
  <p class="small">${f(t().formats)} ${f(u?n().out:n().notyet)}</p>${buy()}</div></div></section>
 <section class="band paper lives" id="vite"><div class="in"><div class="head"><h2>${f(n().whoT)}</h2><p class="lead">${esc(t().charsNote)}</p></div>
  <div class="trio">${v.personaggi.map(c=>`<figure><div class="pic"><img src="${esc(c.immagine)}" alt="${esc(n().altC+c.nome)}" loading="lazy"></div><figcaption><div class="big">${esc(c.nome)}</div><p>${esc(c[L])}</p></figcaption></figure>`).join('')}</div></div></section>
@@ -964,6 +968,7 @@ regole:()=>`${testa(n().playT,V?V[L].titolo:'')}<section class="band deep rules"
 
 sfida:()=>{const v=V,u=fuori(v),p=pieni();return `${testa(n().chT,t().hero,'tealh')}<section class="band teal sfida" id="sfida"><div class="in">
  ${p.length>1?`<div class="row tabs">${p.map(x=>`<button type="button" class="btn${x===v?'':' line'}" data-vol="${x.id}" aria-pressed="${x===v}">${esc(nome(x)[0])}</button>`).join('')}</div>`:''}
+ ${chiusa(v)?'':tempo(v)}
  <div id="classifiche" aria-live="polite" class="boards" role="group" aria-label="${esc(t().rankT)}">${LISTE(v).map(board).join('')}</div>
  <p class="small"><b>${esc(v[L].titolo)}.</b> ${esc(chiusa(v)?n().closedV:rank(v).aperta||u?t().rankNote:t().closed)}</p>${kform()}
  <div class="two"><div><h3>${esc(t().howRank)}</h3>${ol(t().howSteps)}</div><div><h3>${esc(t().rankT)}</h3><p>${esc(t().rankP)}</p></div></div></div></section>`},
@@ -981,7 +986,7 @@ commenti:()=>`${testa(t().cT,t().cP,'paperh')}<section class="band paper first2"
  <div><button class="btn" type="submit" id="cs" data-c="commento">${esc(t().cSend)}</button></div><p id="cm" aria-live="polite"></p><p class="small">${esc(t().cNote)} <a href="#privacy">${esc(t().privT)}</a></p></form></div>
  <div><ul class="clist" id="clist"><li class="small">${esc(t().cLoad)}</li></ul><button type="button" class="btn line" id="cmore" hidden>${esc(t().cMore)}</button></div></div></section>`,
 
-tavolo:()=>{const x=TV[L];return `${testa(TC&&TD&&TD.ok&&TD.c===TC?TD.nome:x.t,TC?'':x.p,'paperh')}<section class="band paper first2 tavolo" id="tavolo"><div class="in">${TC?`<div id="tv" aria-live="polite"><p>${esc(x.load)}</p></div>`:`<div class="two"><div><h2>${esc(x.howT)}</h2>${ol(x.how)}</div><div><h2>${esc(x.openT)}</h2>${tform(true)}<div id="tmine">${tmiei()}</div></div></div>`}
+tavolo:()=>{const x=TV[L];return `${testa(TC&&TD&&TD.ok&&TD.c===TC?TD.nome:x.t,TC?'':x.p,'paperh')}<section class="band paper first2 tavolo" id="tavolo"><div class="in">${TC?`<div id="tv" aria-live="polite"><p>${esc(x.load)}</p></div>`:`${tempo(ultimo())}<div class="two"><div><h2>${esc(x.howT)}</h2>${ol(x.how)}</div><div><h2>${esc(x.openT)}</h2>${tform(true)}<div id="tmine">${tmiei()}</div></div></div>`}
  ${buy(ultimo())?`<div class="tn"><h3>${esc(x.bookT)}</h3><p>${esc(x.book)}</p>${buy(ultimo())}</div>`:''}
  <div class="two tn"><div><h3>${esc(x.diffT)}</h3><p>${esc(x.diff)}</p></div><div><h3>${esc(x.noteT)}</h3>${ul(x.note,'dots')}<p class="small"><a href="#privacy">${esc(t().privT)}</a></p></div></div></div></section>`},
 
@@ -999,6 +1004,7 @@ const page=()=>P_[PAG]()
 
 function answer(q){const s=' '+q.toLowerCase().normalize('NFC')+' ',i=L==='it'?1:2,u=ultimo()
  for(const b of BOT)if(b[0].some(k=>s.includes(k))){let a=b[i];if(!u&&(typeof a!=='string'||a[0]==='@'))break
+  if(a==='@tempo'){if(fuori(u)&&u[L].tempo)return u[L].tempo;break}
   if(a==='@personaggi'||a==='@mondo')break
   return fill(typeof a==='string'?a:fuori(u)?a.dopo:a.prima,u)}
  // personaggi e città: risponde con la scheda del volume nominato
