@@ -80,7 +80,7 @@ button:active,a.btn:active{transform:translateY(1px);filter:brightness(.92)}
 #al canvas{width:56px;height:66px;border-radius:4px;display:block}#al b{display:block;font:700 20px/1.2 SG,sans-serif}#al .no{color:#8a8da6}
 #ab{justify-self:start;position:sticky;bottom:14px}
 </style>
-<section id="album" class="screen" hidden><div><h2 id="at"></h2><p data-t="alP"></p><ul id="al"></ul><p style="font-size:14px;opacity:.75">Music / Musica: Nova Varo (AI) · instruments / strumenti: FluidR3 GM, Frank Wen, <a style="color:inherit" href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p><button id="ab" data-t="back">Back</button></div></section>
+<section id="album" class="screen" hidden><div><h2 id="at"></h2><p data-t="alP"></p><ul id="al"></ul><button id="ab" data-t="back">Back</button></div></section>
 
 <style>
 #read{background:#2b1220}
@@ -248,12 +248,12 @@ const tone=(f,d,v=.12,type='sine',at=0,to=f)=>{if(!sound||!ac)return;const o=ac.
 const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}};
 const sfx={tick:()=>tone(880,.06,.05,'square'),find:()=>[392,523,659,784].forEach((f,i)=>tone(f,.7,.1,'triangle',i*.07)),part:()=>[392,523].forEach((f,i)=>tone(f,.35,.1,'triangle',i*.07)),wrong:()=>tone(170,.18,.14,'sawtooth',0,110),miss:()=>{tone(220,.8,.16,'triangle',0,70);tone(147,.9,.1,'sine',.1,55)},start:()=>tone(262,.25,.08,'triangle',0,392),ice:()=>{tone(1320,.9,.08,'sine',0,330);tone(660,1.1,.06,'triangle',.05,220)}};
 
-/* ---------- music: a slow noir loop, same pace from start to end ---------- */
+/* ---------- music: a synthwave loop (neon.mp3), same pace from start to end ---------- */
 let music=true,mus=null;try{music=localStorage.nsyMus!=='0'}catch(e){}
 function band(){
   mus={g:ac.createGain(),lp:ac.createBiquadFilter()};mus.g.gain.value=0;mus.lp.type='lowpass';mus.lp.frequency.value=12000;mus.lp.connect(mus.g).connect(ac.destination);
-  fetch('noir.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.15;s.loopEnd=.15+LOOP;s.connect(mus.lp);s.start(0,.3)}).catch(()=>{const a=new Audio('noir.mp3');a.loop=true;a.volume=.3;mus.a=a})}
-const LOOP=16*4*60/70;
+  fetch('neon.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.15;s.loopEnd=.15+LOOP;s.connect(mus.lp);s.start(0,.3)}).catch(()=>{const a=new Audio('neon.mp3');a.loop=true;a.volume=.3;mus.a=a})}
+const LOOP=128*60/102;
 function conduct(){
   const on=sound&&music&&S!=='read'&&!document.hidden;if(!ac||ac.state!=='running'&&!mus)return;if(!mus){if(on)band();return}
   if(mus.a){if(on&&mus.a.paused)mus.a.play().catch(()=>{});else if(!on)mus.a.pause();return}
