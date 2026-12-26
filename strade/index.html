@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa delle strade</title>
+<meta name="claude:search" content="Pagina per i lettori del librogame CENDRA. Si sceglie una vita, si tocca la strada presa a ogni capitolo e la mappa disegna il percorso. Si confronta con quello di un amico tramite un codice. Fondo blu notte, linee luminose, italiano e inglese.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;font-display:swap;src:url(../fonts/space-grotesk-latin-700-normal.woff2)}
+:root{color-scheme:dark;--night:#0C1120;--deep:#141A30;--paper:#EFEAE0;--ink:#14162B;--mut:#B3B5C9;--line:#2E3556;--c:#3EE6C8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding:24px max(4vw,16px) 40px}
+header button{flex:none}header{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h1,h2{font-family:SG,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:22px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:62ch}.lead{color:var(--mut);margin:12px 0 20px}
+a{color:var(--paper);display:inline-block;padding:10px 0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--deep);border-radius:8px;padding:8px 16px}
+:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.main{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
+.lives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.lives button{padding:0;overflow:hidden;text-align:left;border:2px solid var(--line)}
+.lives img{display:block;width:100%;height:110px;object-fit:cover;object-position:50% 20%;opacity:.55}
+.lives span{display:block;padding:8px 10px;font-weight:600}.lives small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.lives [aria-pressed=true]{border-color:var(--k)}.lives [aria-pressed=true] img{opacity:1}
+.two{display:grid;gap:28px}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.map{position:relative;padding-left:34px}
+.map svg{position:absolute;left:34px;top:0;width:calc(100% - 34px);height:100%;pointer-events:none}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:62px;position:relative;align-items:center}
+.row b{position:absolute;left:-34px;font-family:SG;font-size:20px;color:var(--mut)}
+.row button{justify-self:center;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:2px solid #59638f;background:var(--night);color:var(--mut);position:relative;z-index:1}
+.row [aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink);font-weight:600}
+.row .fr{box-shadow:0 0 0 4px var(--night),0 0 0 6px var(--paper)}
+.nova{background:var(--paper);color:var(--ink);padding:20px;border-radius:12px;margin-bottom:24px}
+.nova p{font-size:18px;margin:0}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 28px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid #59638f;background:var(--deep)}
+output{display:block;margin-top:12px;font-weight:600;min-height:1.6em}
+.note{font-size:14px;color:var(--mut);margin-top:24px}
+</style></head><body><div class="w">
+<p><a id="back" href="../#cendra"></a></p>
+<header><h1 id="t"></h1><button id="lang"></button></header>
+<p class="lead" id="lead"></p>
+<div class="lives" id="lives"></div>
+<div class="two">
+<section><div class="map" id="map"></div></section>
+<section><div class="nova"><p id="nova" aria-live="polite"></p></div>
+<div class="act"><button id="undo"></button><button id="clear"></button></div>
+<h2 id="ch"></h2><p id="cp"></p><button class="main" id="copy"></button><output id="cout"></output>
+<label for="code" id="cl" style="margin-top:20px"></label><input id="code" autocomplete="off" spellcheck="false" maxlength="40"><output id="res" aria-live="polite"></output>
+</section></div>
+<p class="note" id="note"></p></div>
+<script>{
+const $=i=>document.getElementById(i),K=['M','D','I'],N=['Mira','Dax','Ivo'],C=['#3EE6C8','#FF8A66','#ADA6FF'];
+const T={it:{t:'La mappa delle strade',lead:'Scegli chi sei stato. A ogni capitolo tocca la strada che hai preso: prima, seconda o terza, nell’ordine della pagina. Le scene di memoria non contano.',job:['Canale 31','Banco 47','Desk 08'],undo:'Annulla',clear:'Cancella questa vita',ch:'Confronta con un amico',cp:'Manda il tuo codice. Dice solo quali strade hai preso, non che cosa è successo.',copy:'Copia il mio codice',ok:'Codice copiato: ',no:'Copialo da qui: ',cl:'Codice del tuo amico',ph:'Per esempio M21131223-D-I',bad:'Questo codice non torna. Controlla di averlo copiato intero.',none:n=>`Il tuo amico non ha segnato la vita di ${n}.`,wait:'Segna almeno un capitolo in comune e vi confronto.',same:n=>n===1?'Un capitolo in comune, la stessa strada.':`${n} capitoli in comune, la stessa strada ogni volta.`,split:(c,s,n)=>`Vi siete divisi al capitolo ${c}. Stessa strada in ${s} capitoli su ${n}.`,road:['prima','seconda','terza'],r:(c,x)=>`Capitolo ${c}, ${x} strada`,
+nova:(n,a,k)=>n===0?`La mappa di ${k} è vuota. Io non ricordo chi mi legge: tocca a te segnarla.`:n<8?`${n===1?'Un bivio segnato':n+' bivi segnati'}, ne ${8-n===1?'manca uno':'mancano '+(8-n)}. Non ti dico se era la strada giusta.`:`Otto bivi, una vita. Prima strada ${v(a[0],'volta','volte')}, seconda ${v(a[1],'volta','volte')}, terza ${v(a[2],'volta','volte')}. Le altre strade sono rimaste al buio.`,note:'La mappa resta solo su questo dispositivo. Nova Varo è un autore AI.'},
+en:{t:'The map of your roads',lead:'Choose who you were. In each chapter, tap the road you took: first, second or third, in the order on the page. Memory scenes don’t count.',job:['Channel 31','Stall 47','Desk 08'],undo:'Undo',clear:'Clear this life',ch:'Compare with a friend',cp:'Send your code. It only says which roads you took, not what happened.',copy:'Copy my code',ok:'Code copied: ',no:'Copy it from here: ',cl:'Your friend’s code',ph:'For example M21131223-D-I',bad:'This code doesn’t add up. Check that you copied all of it.',none:n=>`Your friend hasn’t marked ${n}’s life.`,wait:'Mark at least one chapter in common and I’ll compare you.',same:n=>n===1?'One chapter in common, the same road.':`${n} chapters in common, the same road every time.`,split:(c,s,n)=>`You split at chapter ${c}. Same road in ${s} of ${n} chapters.`,road:['first','second','third'],r:(c,x)=>`Chapter ${c}, ${x} road`,
+nova:(n,a,k)=>n===0?`${k}’s map is empty. I don’t remember who reads me, so marking it is up to you.`:n<8?`${n===1?'One crossroads':n+' crossroads'} marked, ${8-n} to go. I won’t tell you if it was the right road.`:`Eight crossroads, one life. First road ${v(a[0],'time','times')}, second ${v(a[1],'time','times')}, third ${v(a[2],'time','times')}. The other roads stayed dark.`,note:'The map stays on this device only. Nova Varo is an AI author.'}};
+const v=(n,a,b)=>n+' '+(n===1?a:b),E=()=>[0,0,0,0,0,0,0,0];
+let S={L:'it',k:0,p:[E(),E(),E()],f:''},H=[];
+const good=x=>x&&T[x.L]&&[0,1,2].includes(x.k)&&Array.isArray(x.p)&&x.p.length===3&&x.p.every(a=>Array.isArray(a)&&a.length===8&&a.every(n=>[0,1,2,3].includes(n)))&&typeof x.f==='string';
+try{S.L=(localStorage.getItem('nv-lang')||navigator.language).startsWith('it')?'it':'en'}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('nv-strade'));if(good(x))S={...x,L:localStorage.getItem('nv-lang')||x.L}}catch(e){}
+const enc=()=>K.map((l,i)=>l+S.p[i].join('').replace(/0+$/,'')).join('-');
+const dec=s=>{const m=s.trim().toUpperCase().match(/^M([0-3]{0,8})-D([0-3]{0,8})-I([0-3]{0,8})$/);return m&&[1,2,3].map(i=>[...m[i].padEnd(8,'0')].map(Number))};
+const line=(a,st)=>{let d='',on=0;a.forEach((n,i)=>{if(!n){on=0;return}d+=(on?'L':'M')+(n*100-50)+' '+(i*100+50);on=1});return `<path d="${d}" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" ${st}/>`};
+const save=()=>{try{localStorage.setItem('nv-strade',JSON.stringify(S))}catch(e){}};
+const draw=()=>{const t=T[S.L],a=S.p[S.k],F=dec(S.f),f=F&&F[S.k],n=a.filter(Boolean).length;
+document.documentElement.lang=S.L;document.title=t.t+' · Nova Varo';$('back').textContent='← CENDRA';document.documentElement.style.setProperty('--c',C[S.k]);
+for(const i of['t','lead','undo','clear','ch','cp','copy','cl','note'])$(i).textContent=t[i];
+$('lang').textContent=S.L==='it'?'English':'Italiano';$('undo').disabled=!H.length;$('code').placeholder=t.ph;
+$('nova').textContent=t.nova(n,[1,2,3].map(x=>a.filter(y=>y===x).length),N[S.k]);
+$('lives').innerHTML=N.map((x,i)=>`<button data-k="${i}" aria-pressed="${i===S.k}" style="--k:${C[i]}"><img src="../img/${x.toLowerCase()}.webp" alt=""><span>${x}<small>${t.job[i]}</small></span></button>`).join('');
+let g='';for(let i=0;i<7;i++)for(let x=0;x<3;x++)for(let y=0;y<3;y++)g+=`M${x*100+50} ${i*100+50}L${y*100+50} ${i*100+150}`;
+$('map').innerHTML=`<svg viewBox="0 0 300 800" preserveAspectRatio="none" aria-hidden="true"><path d="${g}" fill="none" stroke="#2E3556" stroke-width="1" vector-effect="non-scaling-stroke"/>${f?line(f,'stroke="#EFEAE0" stroke-width="3" stroke-dasharray="3 8"'):''}${line(a,`stroke="${C[S.k]}" stroke-width="6"`)}</svg>`+a.map((z,i)=>`<div class="row"><b>${i+1}</b>${[1,2,3].map(x=>`<button data-c="${i}" data-x="${x}" aria-pressed="${z===x}" class="${f&&f[i]===x?'fr':''}" aria-label="${t.r(i+1,t.road[x-1])}">${x}</button>`).join('')}</div>`).join('');
+let r='';if(S.f.trim()){if(!F)r=t.bad;else if(!f.some(Boolean))r=t.none(N[S.k]);else{const c=[...Array(8).keys()].filter(i=>a[i]&&f[i]),s=c.filter(i=>a[i]===f[i]).length,q=c.find(i=>a[i]!==f[i]);r=!c.length?t.wait:q===undefined?t.same(c.length):t.split(q+1,s,c.length)}}
+$('res').textContent=r;save()};
+$('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c,x=+b.dataset.x;H.push(JSON.stringify(S.p));S.p[S.k][c]=S.p[S.k][c]===x?0:x;$('cout').textContent='';draw();document.querySelector(`[data-c="${c}"][data-x="${x}"]`).focus()};
+$('lives').onclick=e=>{const b=e.target.closest('button');if(b){S.k=+b.dataset.k;draw();document.querySelector(`[data-k="${S.k}"]`).focus()}};
+$('lang').onclick=()=>{S.L=S.L==='it'?'en':'it';try{localStorage.setItem('nv-lang',S.L)}catch(e){}$('cout').textContent='';draw()};
+$('undo').onclick=()=>{if(H.length){S.p=JSON.parse(H.pop());draw()}};
+$('clear').onclick=()=>{H.push(JSON.stringify(S.p));S.p[S.k]=E();draw()};
+$('code').oninput=e=>{S.f=e.target.value;draw()};
+$('copy').onclick=()=>{const c=enc(),t=T[S.L];navigator.clipboard?.writeText?navigator.clipboard.writeText(c).then(()=>$('cout').textContent=t.ok+c,()=>$('cout').textContent=t.no+c):$('cout').textContent=t.no+c};
+$('code').value=S.f;draw();
+}</script></body></html>

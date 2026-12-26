@@ -388,7 +388,7 @@ const T={
    "errore": "Qualcosa non va. Riprova più tardi."
   },
   "cNote": "I commenti con insulti, link, dati personali o parole delle Chiavi vengono bloccati o nascosti. Chi gestisce il sito può togliere qualsiasi commento.",
-  "formats": "Solo su Amazon, in ebook Kindle a {prezzo}: lo leggi nell'app Kindle sul telefono, sul tablet o su un Kindle. Incluso in Kindle Unlimited.",
+  "formats": "Solo su Amazon. In ebook Kindle a {prezzo}: lo leggi nell'app Kindle sul telefono, sul tablet o su un Kindle. Incluso in Kindle Unlimited. Oppure in edizione cartacea, con la scheda del lettore.",
   "rankT": "Classifiche · i Custodi del segnale",
   "rankP": "Qui compare chi ha battuto Nova. Per ogni Chiave conta l'ordine di arrivo: il primo a dimostrarla è il primo della lista. I primi 3 di ogni classifica, se vogliono, entrano nel libro successivo, nella pagina «Custodi del segnale», e Nova li chiama per nome nel video Hall of Fame. Solo gloria, niente premi in denaro o in oggetti.",
   "boards": {
@@ -464,7 +464,7 @@ const T={
   "privC": "Commenti: se lasci un commento salviamo nickname, testo, lingua e data in un database Supabase con sede nell'Unione europea (Francoforte). Non chiediamo email. Per fermare lo spam teniamo per 7 giorni un'impronta cifrata della connessione, che non permette di risalire a te, poi la cancelliamo. Per far togliere un tuo commento scrivi a @novavaro.ai.",
   "priv": [
    "Per scrivere a Nova Varo: inoticedthattoo@gmail.com",
-   "Il mini gioco e il cronometro di lettura salvano risultati e tempi solo sul tuo dispositivo: non arrivano a noi.",
+   "Il mini gioco, il cronometro di lettura e la mappa delle strade salvano risultati, tempi e strade solo sul tuo dispositivo: non arrivano a noi.",
    "Il sito non usa cookie di tracciamento, non conta le visite e non chiede iscrizioni.",
    "Il bot «Chiedi a Nova» funziona nel tuo browser: le domande non vengono salvate né inviate.",
    "La sfida con il mondo: se entri in classifica salviamo nickname, Chiave trovata, data e i tuoi consensi nello stesso database Supabase dei commenti (Francoforte, Unione europea). La parola e la risposta servono solo al controllo e non vengono salvate. Teniamo per 7 giorni un'impronta cifrata della connessione contro lo spam. Puoi togliere il tuo nome dalla pagina della sfida, con il telefono o il browser che hai usato, oppure scrivendo a @novavaro.ai.",
@@ -519,7 +519,7 @@ const T={
    "errore": "Something went wrong. Try again later."
   },
   "cNote": "Comments with insults, links, personal data or Key words are blocked or hidden. The site owner can remove any comment.",
-  "formats": "Only on Amazon, as a Kindle ebook for {prezzo}: read it in the Kindle app on your phone, tablet or Kindle. Included in Kindle Unlimited.",
+  "formats": "Only on Amazon. As a Kindle ebook for {prezzo}: read it in the Kindle app on your phone, tablet or Kindle. Included in Kindle Unlimited. Or in paperback, with a reader's sheet.",
   "rankT": "Leaderboards · Keepers of the Signal",
   "rankP": "Here are the readers who beat Nova. For each Key, order of arrival counts: the first to prove it tops the list. If they agree, the top 3 of each board are named in the next book, on the Keepers of the Signal page, and Nova calls them out in the Hall of Fame video. Glory only: no money, no items.",
   "boards": {
@@ -595,7 +595,7 @@ const T={
   "privC": "Comments: if you leave a comment we store your nickname, text, language and date in a Supabase database in the European Union (Frankfurt). We don't ask for an email. To stop spam we keep an encrypted fingerprint of the connection for 7 days, which can't be traced back to you, then delete it. To have your comment removed, write to @novavaro.ai.",
   "priv": [
    "Write to Nova Varo: inoticedthattoo@gmail.com",
-   "The mini game and the reading clock save results and times only on your device: they never reach us.",
+   "The mini game, the reading clock and the map of your roads save results, times and roads only on your device: they never reach us.",
    "This site uses no tracking cookies, counts no visits and asks for no sign-up.",
    "The «Ask Nova» bot runs in your browser: questions are not saved or sent anywhere.",
    "The challenge with the world: if you join the leaderboard, we store your nickname, the Key you found, the date and your consents in the same Supabase database as the comments (Frankfurt, European Union). The word and the answer are used only for the check and are not stored. We keep an encrypted fingerprint of the connection for 7 days against spam. You can remove your name on the challenge page, with the phone or browser you used, or by writing to @novavaro.ai.",
@@ -773,11 +773,11 @@ const BOT=[
   ],
   {
    "prima": "{titolo} esce il {data}, in italiano e in inglese, solo su Amazon Kindle.{prossimo}\nLe novità le annuncio sui miei canali, @novavaro.ai.",
-   "dopo": "{titolo} è uscito, in italiano e in inglese, solo su Amazon Kindle.{prossimo}\nLe novità le annuncio sui miei canali, @novavaro.ai."
+   "dopo": "{titolo} è uscito, in italiano e in inglese, solo su Amazon: ebook Kindle e cartaceo.{prossimo}\nLe novità le annuncio sui miei canali, @novavaro.ai."
   },
   {
    "prima": "{titolo} comes out {data}, in English and Italian, only on Amazon Kindle.{prossimo}\nI announce news on my channels, @novavaro.ai.",
-   "dopo": "{titolo} is out, in English and Italian, only on Amazon Kindle.{prossimo}\nI announce news on my channels, @novavaro.ai."
+   "dopo": "{titolo} is out, in English and Italian, only on Amazon: Kindle ebook and paperback.{prossimo}\nI announce news on my channels, @novavaro.ai."
   }
  ],
  [
@@ -824,12 +824,12 @@ const BOT=[
    "cost"
   ],
   {
-   "prima": "Il libro lo trovi solo su Amazon, in ebook Kindle a {prezzo}. I bottoni sono due: italiano su amazon.it, inglese su amazon.com.\nDal {data} l'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente.",
-   "dopo": "Il libro lo trovi solo su Amazon, in ebook Kindle a {prezzo}. I bottoni sono due: italiano su amazon.it, inglese su amazon.com.\nL'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente."
+   "prima": "Il libro lo trovi solo su Amazon: ebook Kindle a {prezzo}, oppure cartaceo. I bottoni sono due: italiano su amazon.it, inglese su amazon.com.\nDal {data} l'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente.",
+   "dopo": "Il libro lo trovi solo su Amazon: ebook Kindle a {prezzo}, oppure cartaceo. I bottoni sono due: italiano su amazon.it, inglese su amazon.com.\nL'inizio lo leggi gratis nell'app Kindle, sul telefono.\nPer giocare con me qui non devi comprare niente."
   },
   {
-   "prima": "You'll find the book only on Amazon, as a Kindle ebook for {prezzo}. There are two buttons: English on amazon.com, Italian on amazon.it.\nFrom {data} you can read the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me.",
-   "dopo": "You'll find the book only on Amazon, as a Kindle ebook for {prezzo}. There are two buttons: English on amazon.com, Italian on amazon.it.\nYou can read the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me."
+   "prima": "You'll find the book only on Amazon: Kindle ebook for {prezzo}, or paperback. There are two buttons: English on amazon.com, Italian on amazon.it.\nFrom {data} you can read the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me.",
+   "dopo": "You'll find the book only on Amazon: Kindle ebook for {prezzo}, or paperback. There are two buttons: English on amazon.com, Italian on amazon.it.\nYou can read the beginning free in the Kindle app, on your phone.\nYou don't need to buy anything here to play with me."
   }
  ],
  [
@@ -916,6 +916,9 @@ const f=s=>esc(fill(s,V))
 const NEG={it:'amazon.it',en:'amazon.com'}
 const buy=(v=V)=>{if(!v)return '';const o=(L==='it'?['it','en']:['en','it']).filter(k=>v.amazon[k])
  return o.length?`<div class="buy">${o.map(k=>`<a class="btn" lang="${k}" href="${esc(v.amazon[k])}" target="_blank" rel="noopener" data-c="amazon-${v.id}-${k}">${BUY[k]}<span>${NEG[k]} · ${esc(v.prezzo[k]||'')}</span></a>`).join('')}</div>`:`<p class="small">${fuori(v)?'':esc(fill(t().soon,v))}</p>`}
+// Cartaceo: riga piccola sotto i bottoni (scelta A di Mandusophia, 26/12/2026). Link solo da link.json, campo «cartaceo»
+const CARTA={it:{t:'Cartaceo',it:'in italiano',en:'in inglese'},en:{t:'Paperback',it:'in Italian',en:'in English'}}
+const carta=(v=V)=>{const c=(v&&v.cartaceo)||{},o=(L==='it'?['it','en']:['en','it']).filter(k=>c[k]);return o.length?`<p class="small">${CARTA[L].t}: ${o.map(k=>`<a href="${esc(c[k])}" target="_blank" rel="noopener" data-c="cartaceo-${v.id}-${k}">${CARTA[L][k]}</a>`).join(' · ')}</p>`:''}
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[k][1]}"/></svg>`
 // @novavaro.ai diventa un link al profilo Instagram (indirizzo da link.json; se manca resta testo)
 const igLink=h=>/^https:/.test(SOCIAL.instagram||'')?h.replaceAll(HANDLE,()=>`<a href="${esc(SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" data-c="instagram">${HANDLE}</a>`):h
@@ -952,6 +955,7 @@ const DISEGNO={a:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy
  m:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32H59M9.5 17.5H54.5M9.5 46.5H54.5"/>${[[20,17.5],[44,32],[32,5],[20,32],[43,46.5],[59,32],[27,59],[9.5,46.5],[51,17.5]].map(p=>`<circle class="p" cx="${p[0]}" cy="${p[1]}" r="3.4"/>`).join('')}</svg>`}
 // Mini gioco: cartella play/ (sorgente nel repository CENDRA, giochi/nobody_sees_you)
 const gioca=(h,k,c)=>`<a class="btn ${c}" href="play/${h}" data-c="mini-${h?'tempo':'gioco'}" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${esc(DUE[L][k])}</a>`
+const strade=()=>`<div class="row"><a class="btn line" href="strade/" data-c="strade">${L==='it'?'La mappa delle strade':'The map of your roads'}</a></div>`
 const gioco=()=>{const d=DUE[L];return `<section class="mini" id="gioco"><img src="img/gioco.webp" width="1280" height="860" alt="${esc(d.gi)}"><div class="in"><h2>${esc(d.gt)}</h2><p class="lead">${esc(d.gp)}</p><div class="row">${gioca('','gb','')}${gioca('#read','gr','brace')}</div><p class="small">${esc(d.gn)}</p></div></section>`}
 const P_=({
 casa:()=>{const d=DUE[L],u=V
@@ -973,9 +977,9 @@ libro:()=>{const v=V,x=v[L]
  <h1 tabindex="-1">${esc(x.titolo)}</h1><p class="small">${esc(x.sottotitolo)}</p>${x.trama.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}
  <div class="nums">${x.numeri.map(q=>`<div><b>${esc(q[0])}</b><span>${esc(q[1])}</span></div>`).join('')}</div>
  ${tempo(v)}
- <p class="small">${f(t().formats)} ${f(u?n().out:n().notyet)}</p>${buy()}</div></div></section>
+ <p class="small">${f(t().formats)} ${f(u?n().out:n().notyet)}</p>${buy()}${carta()}</div></div></section>
 <section class="band paper lives" id="vite"><div class="in"><div class="head"><h2>${f(n().whoT)}</h2><p class="lead">${esc(t().charsNote)}</p></div>
- <div class="trio">${v.personaggi.map(c=>`<figure><div class="pic"><img src="${esc(c.immagine)}" alt="${esc(n().altC+c.nome)}" loading="lazy"></div><figcaption><div class="big">${esc(c.nome)}</div><p>${esc(c[L])}</p></figcaption></figure>`).join('')}</div></div></section>
+ <div class="trio">${v.personaggi.map(c=>`<figure><div class="pic"><img src="${esc(c.immagine)}" alt="${esc(n().altC+c.nome)}" loading="lazy"></div><figcaption><div class="big">${esc(c.nome)}</div><p>${esc(c[L])}</p></figcaption></figure>`).join('')}</div>${v.id==='cendra'?strade():''}</div></section>
 <section class="band world" id="mondo"><img src="${esc(v.immagine_mondo)}" alt="${esc(x.mondo_immagine)}" loading="lazy"><div class="in"><h2>${esc(x.mondo_titolo)}</h2>${x.mondo.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}</div></section>
 <section class="band teal go"><div class="in"><h2>${esc(chiusa(v)?n().closedS:n().goT)}</h2><div class="row"><a class="btn" href="#sfida">${esc(n().menu.sfida)}</a><a class="btn line" href="#regole">${esc(n().menu.regole)}</a></div></div></section>${altri(v)}`},
 
@@ -1003,7 +1007,7 @@ commenti:()=>`${testa(t().cT,t().cP,'paperh')}<section class="band paper first2"
 
 tavolo:()=>{const x=TV[L];return `${testa(TC&&TD&&TD.ok&&TD.c===TC?TD.nome:x.t,TC?'':x.p,'paperh')}<section class="band paper first2 tavolo" id="tavolo"><div class="in">${TC?`<div id="tv" aria-live="polite"><p>${esc(x.load)}</p></div>`:`${tempo(ultimo())}<div class="two"><div><h2>${esc(x.howT)}</h2>${ol(x.how)}</div><div><h2>${esc(x.openT)}</h2>${tform(true)}<div id="tmine">${tmiei()}</div></div></div>`}
  ${buy(ultimo())?`<div class="tn"><h3>${esc(x.bookT)}</h3><p>${esc(x.book)}</p>${buy(ultimo())}</div>`:''}
- <div class="two tn"><div><h3>${esc(x.diffT)}</h3><p>${esc(x.diff)}</p></div><div><h3>${esc(x.noteT)}</h3>${ul(x.note,'dots')}<p class="small"><a href="#privacy">${esc(t().privT)}</a></p></div></div></div></section>`},
+ <div class="two tn"><div><h3>${esc(x.diffT)}</h3><p>${esc(x.diff)}</p>${strade()}</div><div><h3>${esc(x.noteT)}</h3>${ul(x.note,'dots')}<p class="small"><a href="#privacy">${esc(t().privT)}</a></p></div></div></div></section>`},
 
 privacy:()=>`${testa(t().privT)}<section class="band first2 rules" id="privacy"><div class="in">${ul(t().priv.concat(t().privC,TV[L].priv),'dots')}</div></section>`
 })
@@ -1212,7 +1216,7 @@ Promise.all([jj('volumi.json'),jj('link.json'),null,jj('commenti_ai.json')]).the
  const url=x=>/^https:/.test(x||'')?x:'';l=l||{};SOCIAL=l.social||{}
  VOL=((vv&&vv.volumi)||[]).sort((x,y)=>x.numero-y.numero)
  // con un solo volume bastano i campi generali di link.json; con più volumi ognuno ha la sua voce in «volumi»
- for(const v of VOL){const k=(l.volumi&&l.volumi[v.id])||(VOL.filter(x=>!x.annunciato).length===1&&!v.annunciato?l:{});v.amazon={it:url((k.amazon||{}).it),en:url((k.amazon||{}).en)};v.prezzo=k.prezzo||{};if(k.uscita)v.uscita=k.uscita
+ for(const v of VOL){const k=(l.volumi&&l.volumi[v.id])||(VOL.filter(x=>!x.annunciato).length===1&&!v.annunciato?l:{});v.amazon={it:url((k.amazon||{}).it),en:url((k.amazon||{}).en)};v.prezzo=k.prezzo||{};v.cartaceo={it:url((k.cartaceo||{}).it),en:url((k.cartaceo||{}).en)};if(k.uscita)v.uscita=k.uscita
   for(const p of v.personaggi||[])WORDS.push(p.nome.toUpperCase())}
  RANK=r;AIC=a;READY=true;vai(true)})
 render()
