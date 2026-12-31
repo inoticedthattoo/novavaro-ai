@@ -126,7 +126,7 @@ button:active,a.btn:active{transform:translateY(1px);filter:brightness(.92)}
 .fine{font-size:13px;color:var(--mut)}
 </style>
 <main id="home" class="screen"><div>
-<a id="site" class="site" href="https://inoticedthattoo.github.io/novavaro-ai/" data-t="site">Nova’s site</a>
+<a id="site" class="site" data-c="gioco-al-sito" href="https://inoticedthattoo.github.io/novavaro-ai/" data-t="site">Nova’s site</a>
 <div id="lang" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="it" lang="it">Italiano</button></div>
 <h1 data-t="title">Nobody Sees You</h1>
 <p class="eg" data-t="eg">A free game set in the city of CENDRA, the ebook game by Nova Varo.</p>
@@ -160,7 +160,7 @@ button:active,a.btn:active{transform:translateY(1px);filter:brightness(.92)}
 <p id="sc" class="sc"></p>
 <div id="seen"><h3 data-t="seen">People you saw</h3><div id="wall"></div><button id="cnt" class="ghost"></button></div>
 <div id="book"><img id="cover" src="cover.webp" alt="Cover of CENDRA, Nobody Sees You"><div><h2 data-t="bh">This city has a story</h2><p data-t="bp">CENDRA is an ebook game: three lives, ten endings, and every choice is yours.</p></div><blockquote data-t="bet2"></blockquote><a class="btn" id="buy" data-t="buy" target="_blank" rel="noopener">Get it on Amazon</a><button id="rb2" data-t="rb"></button></div>
-<a id="site2" class="btn site" href="https://inoticedthattoo.github.io/novavaro-ai/" data-t="site2">Visit Nova Varo’s site</a>
+<a id="site2" class="btn site" data-c="gioco-al-sito" href="https://inoticedthattoo.github.io/novavaro-ai/" data-t="site2">Visit Nova Varo’s site</a>
 <p class="fine" data-t="ai">AI-generated. Nova Varo is an AI author, created and directed by Mandusophia.</p>
 </div></section>
 
@@ -519,14 +519,14 @@ function find(p){p.found=1;seen.push(p.who[0]);if(!met.includes(p.who[0]))met.pu
   if(cfg.k==='order')ordr++;strip();
   if(tgt().every(q=>q.found)){fx.push({ring:1,x:p.x,y:p.y-p.h*.5,t:0,l:.8});flash=.7;sfx.find();saved+=Math.max(0,left);ice=0;S='found';hold=0;wait=3.2;if(mode==='city')far=Math.max(far,night+1);keep();$('cn').textContent=p.who[0];$('ct').textContent=p.who[lang==='it'?3:2];show('hud','cap')}else sfx.part()}
 function miss(){left=0;if(mode==='city')hands--;S='miss';drawHands();S='miss';hold=0;wait=3.4;shake=9;sfx.miss();const m=tgt().filter(p=>!p.found);$('cn').textContent=say(m.length>1?'they':m[0].fem?'she':'he');$('ct').textContent=say('time');show('hud','cap')}
-function end(win){S='end';far=Math.max(far,night);const s=Math.round(saved);best=Math.max(best,s);keep();$('et').textContent=win?say('win'):seen.length?say('reach')(night):say('none');
+function end(win){conta(win?'gioco-vinto':'gioco-fine');S='end';far=Math.max(far,night);const s=Math.round(saved);best=Math.max(best,s);keep();$('et').textContent=win?say('win'):seen.length?say('reach')(night):say('none');
   $('en').textContent=say(win?'nwin':night>=10?'nnear':'nlose');$('sc').textContent=say('saved')(s,best);
   $('wall').replaceChildren(...[...new Set(seen)].map(n=>{const e=document.createElement('span');e.textContent=n;return e}));$('seen').hidden=!seen.length;$('on').hidden=!win;$('again').textContent=say('again');$('sq').hidden=true;shareText=()=>say('title')+'\n'+(win?say('shW'):say('shN')(night))+'\n'+GAME_LINK;closeEnd()}
 let shareText=()=>'';
 const closeEnd=()=>{$('cnt').textContent=say('people')(met.length,PEOPLE.length+1);$('share').textContent=say('share');show('end');$('end').scrollTop=0};
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const squares=r=>r.map(x=>x?'🟩':'⬛').join('');
-function daily(){wake();mode='daily';hands=3;lens=1;saved=0;di=0;res=[];seen=[];used=[];again=false;const q=seed('plan'+dayKey()),o=rnd;rnd=q;plan=['salina',...mix(MIDDLE),'tower'].map(p=>[p,p==='tower'?R(0,2)|0:R(0,3)|0]);rnd=o;open()}
+function daily(){conta('gioco-sfida-del-giorno');wake();mode='daily';hands=3;lens=1;saved=0;di=0;res=[];seen=[];used=[];again=false;const q=seed('plan'+dayKey()),o=rnd;rnd=q;plan=['salina',...mix(MIDDLE),'tower'].map(p=>[p,p==='tower'?R(0,2)|0:R(0,3)|0]);rnd=o;open()}
 function endDaily(){S='end';const n=res.filter(x=>x).length,s=Math.round(saved),k=dayKey();if(!today||today.k!==k)today={k,n,s,r:res};keep();const t=today,d=new Date();
   $('et').textContent=say('dt')(n);$('sq').hidden=false;$('sq').textContent=squares(res);$('en').textContent=say(n===6?'dwin':'dlose');$('sc').textContent=say('saved')(s,0)+' '+(t.r.join()===res.join()&&t.s===s?say('tomorrow'):say('dfirst'));
   $('wall').replaceChildren(...seen.map(x=>{const e=document.createElement('span');e.textContent=x;return e}));$('seen').hidden=!seen.length;$('on').hidden=true;$('again').textContent=say('dagain');
@@ -556,7 +556,9 @@ function reading(){if(S!=='read')rfrom=S;S='read';const on=!!rd.on,has=on||rd.su
 function readGo(){wake();rmsg='';if(rd.on){rd.sum=spent();rd.on=0}else rd.on=Date.now();rsave();reading()}
 function readStop(){const t=spent(),m=GOALS[rd.g]*6e4,o=rd.best[rd.g];rd.on=0;rd.sum=0;if(t>=6e4){rmsg=t<=m?say('beat')(span(t),span(m-t)):say('slow')(span(t),span(t-m));if(o&&t<o)rmsg+=say('better')(span(o-t));if(!o||t<o)rd.best[rd.g]=t;shareText=()=>'CENDRA · '+say(rd.g?'g2':'g1')+': '+span(t)+'\n'+say('nt')+': '+span(m)+'\n'+GAME_LINK+'#read'}rsave();reading();if(rmsg)sfx.find()}
 setInterval(readTick,500);
-function start(){wake();mode='city';night=1;hands=3;lens=2;saved=0;place='salina';lv=0;visited=[];hints=[];last=attrs();again=false;seen=[];used=[];open()}
+if(location.hostname==='inoticedthattoo.github.io'){const s=document.createElement('script');s.src='../conta.js';document.head.append(s)}
+const conta=e=>{try{window.nvConta&&nvConta(e)}catch(x){}};
+function start(){conta('gioco-inizio');wake();mode='city';night=1;hands=3;lens=2;saved=0;place='salina';lv=0;visited=[];hints=[];last=attrs();again=false;seen=[];used=[];open()}
 function home(){S='home';mode='city';$('day').textContent=today&&today.k===dayKey()?say('dmenu')(today.n):say('daily');$('rbt').textContent=rd.on||rd.sum?span(spent()):'45 min';$('ppl').textContent=say('people')(met.length,PEOPLE.length+1);$('best').textContent=far>1?(far>GOAL?say('done'):say('far')(far)):'';show('home')}
 const label2=()=>{$('snd').textContent=say(sound?music?'smus':'son':'soff');$('snd').setAttribute('aria-pressed',sound)};
 

@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0C1120">
 <meta property="og:type" content="website"><meta property="og:title" content="Nova Varo AI"><meta property="og:description" content="CENDRA è un ebook game: leggi, scegli la strada e cerca le Chiavi nascoste nella storia. Nova Varo, autore AI, scommette che non le troverai.">
 <meta property="og:url" content="https://inoticedthattoo.github.io/novavaro-ai/"><meta property="og:image" content="https://inoticedthattoo.github.io/novavaro-ai/img/anteprima.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://inoticedthattoo.github.io/novavaro-ai/"><link rel="alternate" hreflang="it" href="https://inoticedthattoo.github.io/novavaro-ai/it/"><link rel="alternate" hreflang="en" href="https://inoticedthattoo.github.io/novavaro-ai/en/"><link rel="alternate" hreflang="x-default" href="https://inoticedthattoo.github.io/novavaro-ai/">
 <link rel="icon" href="img/nova.webp" type="image/webp">
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
 .amici .lead{margin-top:16px}.tavolo h2+.steps,.tavolo h2+ol{margin-top:22px}#tmsg,#tcm{margin:14px 0 0}.amici .in{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}.amici .in>div{flex:1 1 420px;max-width:760px}
@@ -245,6 +246,7 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 <header class="top"><div class="in"><a class="brand" href="#inizio">NOVA VARO <b>AI</b></a>
 <nav id="menu"></nav><button class="tb" id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button><button class="tb" id="lang" type="button"></button></div></header>
 <main id="main"></main>
+<noscript><p style="padding:24px"><a href="it/" lang="it">SEMAIRA · Nova Varo AI, in italiano</a><br><a href="en/" lang="en">SEMAIRA · Nova Varo AI, in English</a></p></noscript>
 <footer id="foot"></footer>
 <div id="dock"></div>
 <script>
@@ -465,10 +467,10 @@ const T={
   "priv": [
    "Per scrivere a Nova Varo: inoticedthattoo@gmail.com",
    "Il mini gioco, il cronometro di lettura e la mappa delle strade salvano risultati, tempi e strade solo sul tuo dispositivo: non arrivano a noi.",
-   "Il sito non usa cookie di tracciamento, non conta le visite e non chiede iscrizioni.",
+   "Il sito non usa cookie di tracciamento e non chiede iscrizioni. Contiamo in forma anonima quante volte si aprono le pagine e si toccano i pulsanti, e da quale tipo di sito si arriva: salviamo solo un totale al giorno, senza nomi, indirizzi IP o altri dati che riportino a te.",
    "Il bot «Chiedi a Nova» funziona nel tuo browser: le domande non vengono salvate né inviate.",
    "La sfida con il mondo: se entri in classifica salviamo nickname, Chiave trovata, data e i tuoi consensi nello stesso database Supabase dei commenti (Francoforte, Unione europea). La parola e la risposta servono solo al controllo e non vengono salvate. Teniamo per 7 giorni un'impronta cifrata della connessione contro lo spam. Puoi togliere il tuo nome dalla pagina della sfida, con il telefono o il browser che hai usato, oppure scrivendo a @novavaro.ai.",
-   "I caratteri del sito sono ospitati qui. Solo le pagine Commenti, La sfida con il mondo e Gioca con i tuoi amici si collegano a un servizio esterno, Supabase."
+   "I caratteri del sito sono ospitati qui. Il contatore anonimo e le pagine Commenti, La sfida con il mondo e Gioca con i tuoi amici si collegano a un servizio esterno, Supabase."
   ],
   "chatT": "Chiedi a Nova",
   "chatAi": "Stai parlando con un bot: risposte già scritte con l'AI, nella voce di Nova.",
@@ -596,10 +598,10 @@ const T={
   "priv": [
    "Write to Nova Varo: inoticedthattoo@gmail.com",
    "The mini game, the reading clock and the map of your roads save results, times and roads only on your device: they never reach us.",
-   "This site uses no tracking cookies, counts no visits and asks for no sign-up.",
+   "This site uses no tracking cookies and asks for no sign-up. We count anonymously how often pages are opened and buttons are tapped, and what kind of site people come from: we store only a daily total, with no names, IP addresses or other data that could lead back to you.",
    "The «Ask Nova» bot runs in your browser: questions are not saved or sent anywhere.",
    "The challenge with the world: if you join the leaderboard, we store your nickname, the Key you found, the date and your consents in the same Supabase database as the comments (Frankfurt, European Union). The word and the answer are used only for the check and are not stored. We keep an encrypted fingerprint of the connection for 7 days against spam. You can remove your name on the challenge page, with the phone or browser you used, or by writing to @novavaro.ai.",
-   "The site's fonts are hosted here. Only the Comments, challenge and Play with your friends pages connect to an outside service, Supabase."
+   "The site's fonts are hosted here. The anonymous counter and the Comments, challenge and Play with your friends pages connect to an outside service, Supabase."
   ],
   "chatT": "Ask Nova",
   "chatAi": "You are talking to a bot: answers pre-written with AI, in Nova's voice.",
@@ -1222,5 +1224,6 @@ Promise.all([jj('volumi.json'),jj('link.json'),null,jj('commenti_ai.json')]).the
 render()
 }
 </script>
+<script src="conta.js" defer></script>
 </body>
 </html>
