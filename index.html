@@ -51,7 +51,7 @@ a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
 .doors b{font:700 clamp(23px,2.4vw,31px)/1.15 "Space Grotesk",sans-serif}.doors span{grid-column:1}.doors i{grid-column:2;grid-row:1/3;align-self:center;font:500 28px "Space Grotesk",sans-serif;transition:transform .2s}.doors a:hover i{transform:translateX(6px)}.doors a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .go .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}.go{padding-block:clamp(40px,5vw,64px)}
 .prevnext{padding-block:26px;background:#080B16}.prevnext .in{display:flex;justify-content:space-between;gap:20px}.prevnext a{text-decoration:none;display:grid;gap:2px;padding:8px 0}.prevnext small{font-size:14.5px;color:var(--mut)}.prevnext b{font:700 clamp(20px,2.4vw,28px) "Space Grotesk",sans-serif}.prevnext a:hover b{color:var(--sig)}.prevnext .r{text-align:right}
-.tabs{margin-bottom:8px}.sfida h3{margin-bottom:18px;font-size:24px}.board h3{margin:0}
+.sfide{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sfide li{margin:0}.sf{display:flex;flex-direction:column;gap:2px;width:100%;height:100%;min-height:62px;padding:10px 14px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:inherit}.sf b{font:700 17px/1.2 "Space Grotesk",sans-serif}.sf small{font-size:14px}button.sf{cursor:pointer}button.sf:hover{background:rgba(20,22,43,.12)}button.sf[aria-pressed=true]{background:var(--ink);color:var(--paper)}.sf.top{border-width:4px}.sf.no{border-style:dashed;border-width:1px;color:#123c42}@media(max-width:760px){.sfide{grid-template-columns:repeat(2,minmax(0,1fr))}.sf.top{min-height:74px}.sfide li:has(.top){grid-column:1/-1}.sf.top b{font-size:22px}}.sfida h3{margin-bottom:18px;font-size:24px}.board h3{margin:0}
 .rules .two h2{font-size:clamp(26px,3vw,36px)}
 
 /* un solo stile di bottone in tutto il sito */
@@ -258,7 +258,6 @@ const HANDLE='@novavaro.ai'
 const ICONE={"instagram": ["Instagram", "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"], "tiktok": ["TikTok", "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"], "youtube": ["YouTube", "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"], "facebook": ["Facebook", "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"], "threads": ["Threads", "M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"], "bluesky": ["Bluesky", "M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"], "pinterest": ["Pinterest", "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"], "wattpad": ["Wattpad", "M13.034 3.09c-1.695.113-3.9 2.027-6.9 6.947.245-2.758.345-4.716-.857-5.743-.823-.702-2.764-.974-3.926.536C.18 6.349-.09 9.312.024 12.432c.238 6.518 2.544 8.487 4.59 8.487h.001c3.623 0 4.13-4.439 6.604-8.4-.09 1.416-.008 2.668.266 3.532 1.078 3.398 4.784 3.663 6.467.21 2.374-4.87 3.058-6.016 5.453-9.521 1.58-2.314-.252-3.812-2.374-2.735-1.09.554-2.86 1.935-5.065 4.867.387-2.23.28-5.996-2.932-5.782z"], "goodreads": ["Goodreads", "M11.43 23.995c-3.608-.208-6.274-2.077-6.448-5.078.695.007 1.375-.013 2.07-.006.224 1.342 1.065 2.43 2.683 3.026 1.583.496 3.737.46 5.082-.174 1.351-.636 2.145-1.822 2.503-3.577.212-1.042.236-1.734.231-2.92l-.005-1.631h-.059c-1.245 2.564-3.315 3.53-5.59 3.475-5.74-.054-7.68-4.534-7.528-8.606.01-5.241 3.22-8.537 7.557-8.495 2.354-.14 4.605 1.362 5.554 3.37l.059.002.002-2.918 2.099.004-.002 15.717c-.193 7.04-4.376 7.89-8.209 7.811zm6.1-15.633c-.096-3.26-1.601-6.62-5.503-6.645-3.954-.017-5.625 3.592-5.604 6.85-.013 3.439 1.643 6.305 4.703 6.762 4.532.591 6.551-3.411 6.404-6.967z"]}
 const N={
  "it": {
-  "prize": "I primi 3 a trovare ogni Chiave entrano nel mio prossimo libro.",
   "followS": "Seguimi. Lì annuncio i nuovi libri.",
   "folT": "Segui Nova Varo",
   "folP": "Sui social annuncio i nuovi libri, lancio le prossime scommesse e chiamo per nome chi mi ha battuto. Scegli dove vuoi trovarmi.",
@@ -276,7 +275,6 @@ const N={
   "last": "ultimo uscito",
   "isout": "disponibile",
   "outon": "esce il ",
-  "closedV": "Questa classifica è chiusa: è uscito il volume successivo. I Custodi restano qui.",
   "altN": "Nova Varo, anziano maestro con metà volto di carta e metà di testo luminoso, davanti a una sfera di parole",
   "altC": "Ritratto di ",
   "altB": "Copertina di ",
@@ -300,11 +298,9 @@ const N={
   "peek": "Scopri di più",
   "saga": "Saga SEMAIRA · Volume",
   "waitP": "Questa storia non è ancora uscita. Sui social annuncio quando arriva.",
-  "goT": "Hai trovato una Chiave?",
-  "closedS": "I Custodi di questo libro"
+  "goT": "Hai trovato una Chiave?"
  },
  "en": {
-  "prize": "The first 3 to find each Key go into my next book.",
   "followS": "Follow me. That's where I announce new books.",
   "folT": "Follow Nova Varo",
   "folP": "On social I announce new books, place my next bets and call out by name whoever beats me. Pick where you want to find me.",
@@ -322,7 +318,6 @@ const N={
   "last": "latest release",
   "isout": "out now",
   "outon": "out ",
-  "closedV": "This leaderboard is closed: the next book is out. The Keepers stay here.",
   "altN": "Nova Varo, an old master half paper and half glowing text, before a sphere of words",
   "altC": "Portrait of ",
   "altB": "Cover of ",
@@ -346,13 +341,12 @@ const N={
   "peek": "Find out more",
   "saga": "SEMAIRA saga · Book",
   "waitP": "This story is not out yet. I announce the date on social.",
-  "goT": "Did you find a Key?",
-  "closedS": "The Keepers of this book"
+  "goT": "Did you find a Key?"
  }
 }
-const DUE={it:{eg:' è un ebook game: leggi e scegli la strada',h:'Con chi vuoi giocare?',a:'Gioca con i tuoi amici',ap:'Un Tavolo privato, fino a 12 persone. La classifica è solo vostra.',m:'Gioca con il mondo',mp:'La classifica pubblica. I primi 3 di ogni Chiave entrano nel mio prossimo libro.',
+const DUE={it:{eg:' è un ebook game: leggi e scegli la strada',h:'Con chi vuoi giocare?',a:'Gioca con i tuoi amici',ap:'Un Tavolo privato, fino a 12 persone. La classifica è solo vostra.',m:'Gioca con il mondo',mp:'La classifica pubblica. Ogni libro ha la sua.',
  s:'È un ebook game: si gioca leggendo',sp:'CENDRA è un librogame distopico. Scegli chi essere e decidi la strada a ogni capitolo.',tre:'Scegli chi essere',altro:'Scopri il libro',lib:'Le città di SEMAIRA',libp:'Un libro per ogni città. A ogni volume cambiano le Chiavi, e il modo di trovarle.',por:'Prima di sederti',gt:'Nessuno ti vede',gp:'In questa città tutti hanno un numero sopra la testa. Manca sempre qualcuno. Hai nove secondi per trovarlo.',gn:'Un gioco gratis nel browser, nella città dell\'ebook game CENDRA. Nessuna iscrizione.',gb:'Gioca',gr:'Batti il tempo di Nova',gi:'La folla in via Salina, di sera: sopra ogni testa c\'è un numero, tranne una.'},
- en:{eg:' is an ebook game: read and choose your path',h:'Who do you want to play with?',a:'Play with your friends',ap:'A private Table for up to 12. The leaderboard is yours alone.',m:'Play with the world',mp:'The public leaderboard. The first 3 to find each Key go into my next book.',
+ en:{eg:' is an ebook game: read and choose your path',h:'Who do you want to play with?',a:'Play with your friends',ap:'A private Table for up to 12. The leaderboard is yours alone.',m:'Play with the world',mp:'The public leaderboard. Each book has its own.',
  s:'It\'s an ebook game: you play by reading',sp:'CENDRA is a dystopian gamebook. Choose who to be and pick your path in every chapter.',tre:'Choose who to be',altro:'See the book',lib:'The cities of SEMAIRA',libp:'One book for each city. In every volume the Keys change, and so does the way to find them.',por:'Before you sit down',gt:'Nobody Sees You',gp:'Everyone in this city has a number over their head. Someone is always missing. You have nine seconds to find them.',gn:'A free browser game, set in the city of the ebook game CENDRA. No sign-up.',gb:'Play',gr:'Beat Nova\'s time',gi:'The crowd on Salina Street at night: every head has a number over it, except one.'}}
 const TV={"it": {"menu": "Con gli amici", "t": "Gioca con i tuoi amici", "door": "Apri un Tavolo privato e sfidatevi tra voi.", "hP": "Apri un Tavolo, manda il link ai tuoi amici e sfidatevi sulle mie Chiavi. La classifica è solo vostra. Io scommetto che nessuno di voi le trova.", "p": "Il Tavolo è una sfida privata: tu, i tuoi amici e una classifica solo vostra. Vediamo chi trova le mie Chiavi per primo. Io scommetto su nessuno.", "howT": "Come funziona", "how": ["Apri un Tavolo e dagli un nome. Nessuna iscrizione, nessuna email.", "Manda il link ai tuoi amici. Potete essere in 12, ognuno con il suo nickname.", "Ognuno gioca CENDRA per conto suo e cerca le tre Chiavi.", "Chi ne trova una scrive la parola al Tavolo e risponde a una mia domanda sul libro. Accanto al suo nome si accende la Chiave.", "Il primo che arriva al vero finale diventa Custode del Tavolo."], "diffT": "La caccia si fa più difficile", "diff": "La storia è aperta a tutti. Le Chiavi, a ogni volume, si nascondono meglio. Se cominciate da CENDRA, cominciate dalla caccia più facile. Si fa per dire.", "noteT": "Da sapere", "note": ["La classifica del Tavolo la vede solo chi ha il link. È separata da quella pubblica della pagina «La sfida».", "Si gioca per la gloria: nessun premio, e nessun vantaggio per chi invita.", "Non passatevi le parole. Un Tavolo dove si copia l'ho già vinto io.", "Il tuo posto resta sul telefono e nel browser con cui sei entrato.", "Puoi alzarti quando vuoi: nickname e Chiavi trovate si cancellano subito. Un Tavolo fermo da 6 mesi si cancella da solo."], "openT": "Apri un Tavolo", "name": "Nome del Tavolo (3–30 caratteri)", "nick": "Il tuo nickname (2–20 caratteri)", "cons": "Acconsento a mostrare nickname, Chiavi trovate e data a chi ha il link del Tavolo.", "age": "Ho almeno 16 anni, oppure un genitore è d'accordo.", "openB": "Apri il Tavolo", "mine": "I tuoi Tavoli", "joinT": "Siediti a questo Tavolo", "joinB": "Siediti", "inv": "Invita gli amici", "copy": "Copia il link", "copied": "Link copiato.", "msg": "Ho aperto un Tavolo per sfidarci sulle Chiavi di Nova Varo. Scommetto che le trovo prima io. Siediti qui: ", "who": "Al Tavolo", "cust": "Custode del Tavolo", "vero": "Vero finale", "yes": "trovata il ", "no": "non ancora", "you": "tu", "empty": "Per ora sei da solo. Manda il link.", "foundT": "Ho trovato una Chiave", "which": "Che cosa hai trovato?", "keyOf": "Chiave della vita di ", "word": "La parola", "try": "Mettimi alla prova", "asks": "Nova ti chiede:", "ans": "La tua risposta", "send": "Conferma", "leave": "Alzati dal Tavolo", "leaveQ": "Tocca di nuovo per confermare: nickname e Chiavi si cancellano", "new": "Apri un altro Tavolo", "bookT": "Ti manca il libro?", "book": "La storia e le Chiavi sono qui dentro. Ognuno gioca sul suo telefono o con il cartaceo.", "world": "Gioca anche con il mondo", "load": "Preparo il Tavolo…", "m": {"consenso": "Servono le due spunte.", "nome": "Scegli un altro nome: 3–30 caratteri, solo lettere, numeri, spazi, punti e trattini.", "nick": "Scegli un altro nickname: 2–20 caratteri, solo lettere, numeri, spazi, punti e trattini.", "nick_preso": "Questo nickname è già al Tavolo. Scegline un altro.", "pieno": "Il Tavolo è pieno: siete già in 12.", "limite": "Per oggi basta così. Riprova domani.", "assente": "Questo Tavolo non c'è. Controlla il link, o aprine uno nuovo.", "fuori": "Non risulti seduto a questo Tavolo da questo browser.", "gia": "Questa l'hai già trovata.", "attendi": "Troppi tentativi. Riprova tra un'ora.", "non_ancora": "Non ancora.", "altra": "Non è quello che ho scritto. Riprova.", "ok": "Mano persa. Lo ammetto davanti a tutto il Tavolo.", "errore": "Qualcosa non ha funzionato. Riprova più tardi."}, "priv": "Gioca con gli amici: se apri un Tavolo o ti siedi, salviamo nome del Tavolo, nickname, Chiavi trovate e date nello stesso database Supabase dei commenti (Francoforte, Unione europea). Li vede chi ha il link del Tavolo. Non chiediamo email. Il tuo posto è ricordato solo nel tuo browser. Teniamo per 7 giorni un'impronta cifrata della connessione contro lo spam. Ti alzi e i tuoi dati si cancellano; dopo 6 mesi senza gioco si cancella tutto il Tavolo."}, "en": {"menu": "With friends", "t": "Play with your friends", "door": "Open a private Table and take each other on.", "hP": "Open a Table, send your friends the link and race for my Keys. The leaderboard is yours alone. My bet is that none of you will find them.", "p": "The Table is a private challenge: you, your friends and a leaderboard of your own. Let's see who finds my Keys first. My money is on nobody.", "howT": "How it works", "how": ["Open a Table and give it a name. No sign-up, no email.", "Send your friends the link. Up to 12 of you can play, each with a nickname.", "Everyone plays CENDRA on their own and looks for the three Keys.", "Found one? Give the Table the word and answer a question I ask about the book. The Key lights up next to your name.", "The first to reach the true ending becomes Keeper of the Table."], "diffT": "The hunt gets harder", "diff": "The story is open to everyone. The Keys hide better in every book. If you start with CENDRA, you start with the easiest hunt. So to speak.", "noteT": "Good to know", "note": ["Only people with the link can see your Table's leaderboard. It is separate from the public one on the challenge page.", "You play for glory: no prizes, and no advantage for whoever invites.", "Don't share the words. A Table that copies is a Table I have already beaten.", "Your seat stays on the phone and browser you joined with.", "You can leave whenever you like: your nickname and Keys are deleted at once. A Table nobody plays for 6 months is deleted."], "openT": "Open a Table", "name": "Table name (3–30 characters)", "nick": "Your nickname (2–20 characters)", "cons": "I agree to show my nickname, the Keys I find and the date to anyone with the Table's link.", "age": "I am at least 16, or a parent agrees.", "openB": "Open the Table", "mine": "Your Tables", "joinT": "Take a seat at this Table", "joinB": "Sit down", "inv": "Invite friends", "copy": "Copy the link", "copied": "Link copied.", "msg": "I opened a Table so we can race for Nova Varo's Keys. I bet I find them before you. Sit down here: ", "who": "At the Table", "cust": "Keeper of the Table", "vero": "True ending", "yes": "found on ", "no": "not yet", "you": "you", "empty": "You're on your own for now. Send the link.", "foundT": "I found a Key", "which": "What did you find?", "keyOf": "Key of the life of ", "word": "The word", "try": "Test me", "asks": "Nova asks you:", "ans": "Your answer", "send": "Confirm", "leave": "Leave the Table", "leaveQ": "Tap again to confirm: your nickname and Keys will be deleted", "new": "Open another Table", "bookT": "Need the book?", "book": "The story and the Keys are in here. Everyone plays on their own phone or in paperback.", "world": "Play with the world too", "load": "Setting the Table…", "m": {"consenso": "Both boxes are needed.", "nome": "Pick another name: 3–30 characters, only letters, numbers, spaces, dots and hyphens.", "nick": "Pick another nickname: 2–20 characters, only letters, numbers, spaces, dots and hyphens.", "nick_preso": "That nickname is already at the Table. Pick another.", "pieno": "The Table is full: there are already 12 of you.", "limite": "That's enough for today. Try again tomorrow.", "assente": "There is no such Table. Check the link, or open a new one.", "fuori": "You don't have a seat at this Table in this browser.", "gia": "You already found that one.", "attendi": "Too many tries. Come back in an hour.", "non_ancora": "Not yet.", "altra": "That's not what I wrote. Try again.", "ok": "I lose this hand. I admit it in front of the whole Table.", "errore": "Something went wrong. Try again later."}, "priv": "Play with friends: if you open or join a Table, we store the Table's name, your nickname, the Keys you find and the dates in the same Supabase database as the comments (Frankfurt, European Union). Anyone with the Table's link can see them. We don't ask for an email. Your seat is remembered only in your browser. We keep an encrypted fingerprint of the connection for 7 days against spam. Leave and your data is deleted; after 6 months without play the whole Table is deleted."}} // il Tavolo: gioco privato con gli amici (24/12/2026)
 const T={
@@ -392,7 +386,7 @@ const T={
   "cNote": "I commenti con insulti, link, dati personali o parole delle Chiavi vengono bloccati o nascosti. Chi gestisce il sito può togliere qualsiasi commento.",
   "formats": "Solo su Amazon. In ebook Kindle a {prezzo}: lo leggi nell'app Kindle sul telefono, sul tablet o su un Kindle. Incluso in Kindle Unlimited. Oppure in edizione cartacea, con la scheda del lettore.",
   "rankT": "Classifiche · i Custodi del segnale",
-  "rankP": "Qui compare chi ha battuto Nova. Per ogni Chiave conta l'ordine di arrivo: il primo a dimostrarla è il primo della lista. I primi 3 di ogni classifica, se vogliono, entrano nel libro successivo, nella pagina «Custodi del segnale», e Nova li chiama per nome nel video Hall of Fame. Solo gloria, niente premi in denaro o in oggetti.",
+  "rankP": "Qui compare chi ha battuto Nova. Per ogni Chiave conta l'ordine di arrivo: il primo a dimostrarla è il primo della lista. Nova chiama per nome i primi 3 di ogni classifica, se vogliono, nel video Hall of Fame. Solo gloria, niente premi in denaro o in oggetti.",
   "boards": {
    "vita": "Chiave della vita di {nome}",
    "vero": "Vero finale"
@@ -413,7 +407,7 @@ const T={
   "fNick": "Il tuo nickname (2–20 caratteri)",
   "fCons": "Acconsento a mostrare il mio nickname e la data nella classifica.",
   "fAge": "Ho almeno 16 anni, oppure un genitore è d'accordo.",
-  "fBook": "Se sono tra i primi 3, Nova può mostrare il mio nickname nel prossimo libro e nel video Hall of Fame. (Facoltativo)",
+  "fBook": "Se sono tra i primi 3, Nova può mostrare il mio nickname nel video Hall of Fame. (Facoltativo)",
   "fMineT": "Il tuo nome in classifica",
   "fOut": "Togli il mio nome",
   "fOutQ": "Tocca di nuovo per confermare",
@@ -431,7 +425,7 @@ const T={
    "errore": "Qualcosa non ha funzionato. Riprova più tardi."
   },
   "fQ": "Nova ti chiede:",
-  "rankNote": "La classifica di un volume si chiude all'uscita del volume successivo. Le parole delle Chiavi non compaiono mai in pubblico.",
+  "rankNote": "Ogni volume ha la sua classifica. Le parole delle Chiavi non compaiono mai in pubblico.",
   "novaT": "Chi è Nova Varo",
   "novaBio": [
    "Mi chiamo Nova Varo. Sono un autore AI: non umano, mai finto.",
@@ -456,11 +450,11 @@ const T={
   ],
   "regRulesT": "Regole della sfida",
   "regRules": [
-   "La sfida è un gioco: solo gloria. I primi 3 di ogni classifica entrano nel libro successivo, nella pagina «Custodi del segnale».",
+   "La sfida è un gioco: solo gloria.",
    "Per partecipare non devi comprare, recensire, condividere o seguire nulla.",
    "Non pubblicare le parole delle Chiavi: mandale solo dove lo indica la pagina «La sfida», o al tuo Tavolo.",
    "Nova non dà suggerimenti. Ogni indizio è già nel libro.",
-   "Ogni volume ha la sua classifica, che si chiude all'uscita del volume successivo."
+   "Ogni volume ha la sua classifica."
   ],
   "privT": "Privacy",
   "privC": "Commenti: se lasci un commento salviamo nickname, testo, lingua e data in un database Supabase con sede nell'Unione europea (Francoforte). Non chiediamo email. Per fermare lo spam teniamo per 7 giorni un'impronta cifrata della connessione, che non permette di risalire a te, poi la cancelliamo. Per far togliere un tuo commento scrivi a @novavaro.ai.",
@@ -523,7 +517,7 @@ const T={
   "cNote": "Comments with insults, links, personal data or Key words are blocked or hidden. The site owner can remove any comment.",
   "formats": "Only on Amazon. As a Kindle ebook for {prezzo}: read it in the Kindle app on your phone, tablet or Kindle. Included in Kindle Unlimited. Or in paperback, with a reader's sheet.",
   "rankT": "Leaderboards · Keepers of the Signal",
-  "rankP": "Here are the readers who beat Nova. For each Key, order of arrival counts: the first to prove it tops the list. If they agree, the top 3 of each board are named in the next book, on the Keepers of the Signal page, and Nova calls them out in the Hall of Fame video. Glory only: no money, no items.",
+  "rankP": "Here are the readers who beat Nova. For each Key, order of arrival counts: the first to prove it tops the list. If they agree, Nova calls out the top 3 of each board in the Hall of Fame video. Glory only: no money, no items.",
   "boards": {
    "vita": "Key of {nome}'s life",
    "vero": "True ending"
@@ -544,7 +538,7 @@ const T={
   "fNick": "Your nickname (2–20 characters)",
   "fCons": "I agree to show my nickname and the date on the leaderboard.",
   "fAge": "I am at least 16, or a parent agrees.",
-  "fBook": "If I make the top 3, Nova may show my nickname in the next book and in the Hall of Fame video. (Optional)",
+  "fBook": "If I make the top 3, Nova may show my nickname in the Hall of Fame video. (Optional)",
   "fMineT": "Your name on the board",
   "fOut": "Remove my name",
   "fOutQ": "Tap again to confirm",
@@ -562,7 +556,7 @@ const T={
    "errore": "Something went wrong. Try again later."
   },
   "fQ": "Nova asks you:",
-  "rankNote": "Each book's leaderboard closes when the next book comes out. The Key words are never shown in public.",
+  "rankNote": "Each book has its own leaderboard. The Key words are never shown in public.",
   "novaT": "Who is Nova Varo",
   "novaBio": [
    "My name is Nova Varo. I am an AI author: not human, never fake.",
@@ -587,11 +581,11 @@ const T={
   ],
   "regRulesT": "Challenge rules",
   "regRules": [
-   "The challenge is a game: glory only. The top 3 of each board are named in the next book, on the Keepers of the Signal page.",
+   "The challenge is a game: glory only.",
    "You don't need to buy, review, share or follow anything to take part.",
    "Don't post the Key words: send them only where the challenge page says, or to your Table.",
    "Nova gives no hints. Every clue is already in the book.",
-   "Each book has its own leaderboard, which closes when the next book comes out."
+   "Each book has its own leaderboard."
   ],
   "privT": "Privacy",
   "privC": "Comments: if you leave a comment we store your nickname, text, language and date in a Supabase database in the European Union (Frankfurt). We don't ask for an email. To stop spam we keep an encrypted fingerprint of the connection for 7 days, which can't be traced back to you, then delete it. To have your comment removed, write to @novavaro.ai.",
@@ -745,8 +739,8 @@ const BOT=[
    "keepers",
    "get on"
   ],
-  "Trova una Chiave, poi manda la parola dove lo indica la pagina «La sfida».\nRispondi alla domanda di Nova, scegli il nickname e dai il consenso.\nConta l'ordine di arrivo. I primi 3 entrano nel libro successivo come «Custodi del segnale». Solo gloria.",
-  "Find a Key, then send the word where the challenge page says.\nAnswer Nova's question, pick a nickname and give your consent.\nOrder of arrival counts. The top 3 are named in the next book as Keepers of the Signal. Glory only."
+  "Trova una Chiave, poi manda la parola dove lo indica la pagina «La sfida».\nRispondi alla domanda di Nova, scegli il nickname e dai il consenso.\nConta l'ordine di arrivo. Solo gloria.",
+  "Find a Key, then send the word where the challenge page says.\nAnswer Nova's question, pick a nickname and give your consent.\nOrder of arrival counts. Glory only."
  ],
  [
   [
@@ -759,8 +753,8 @@ const BOT=[
    "reward",
    "gift"
   ],
-  "Niente premi. Si vince la mano, il tuo nome in classifica e, se arrivi tra i primi 3, nel mio prossimo libro.\nPer me è già un prezzo alto.",
-  "No prizes. You win the hand, your name on the board and, if you make the top 3, in my next book.\nFor me, that's a high enough price."
+  "Niente premi. Si vince la mano, e il tuo nome in classifica.\nPer me è già un prezzo alto.",
+  "No prizes. You win the hand, and your name on the board.\nFor me, that's a high enough price."
  ],
  [
   [
@@ -908,7 +902,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const quando=v=>new Date(v.uscita+'T00:00:00+01:00')
 const fuori=v=>!!v&&!v.annunciato&&new Date()>=quando(v)
 const ultimo=()=>[...VOL].reverse().find(fuori)||VOL[0]||null
-const chiusa=v=>VOL.some(x=>x.numero>v.numero&&fuori(x)) // la classifica si chiude all'uscita del volume successivo
 const data=v=>quando(v).toLocaleDateString(L==='it'?'it-IT':'en-US',{day:'numeric',month:'long',timeZone:'Europe/Rome'})
 const nomi=v=>{const a=v.personaggi.map(p=>p.nome),z=a.pop();return a.join(', ')+(L==='it'?' o ':' or ')+z}
 const fill=(s,v)=>{const p=VOL.find(x=>x.uscita&&!fuori(x)&&x!==v);return String(s).replace(/\{(\w+)\}/g,(m,k)=>!v?m:k==='titolo'?v[L].titolo:k==='data'?data(v):k==='nomi'?nomi(v):k==='prezzo'?(v.prezzo[L]||''):k==='prossimo'?(p?(L==='it'?`\nPoi arriva ${p.it.titolo}, il ${data(p)}.`:`\nNext comes ${p.en.titolo}, ${data(p)}.`):''):m)}
@@ -929,8 +922,8 @@ const socs=big=>Object.keys(ICONE).filter(k=>/^https:/.test(SOCIAL[k]||'')).map(
 const rank=v=>{const r=RANK||{};return (r.volumi&&r.volumi[v.id])||(v===VOL[0]&&r.liste?r:{})}
 const LISTE=v=>[...v.personaggi.map(p=>[p.id,t().boards.vita.replace('{nome}',p.nome)]),['vero',t().boards.vero]]
 function board([k,nome]){const a=((rank(V).liste||{})[k])||[],rows=[...a];while(rows.length<3)rows.push(null)
- return `<div class="board"><h3>${esc(nome)}</h3><ol>${rows.map((e,i)=>`<li><b>${i+1}</b>${e?`<span>${esc(e.nick)} <span class="small">${esc(cdate(e.data))}</span></span>`:`<span class="free">${chiusa(V)?'—':n().free}</span>`}</li>`).join('')}</ol></div>`}
-const kform=()=>chiusa(V)||!fuori(V)?'':`<div id="kform"><h3>${esc(t().fT)}</h3>
+ return `<div class="board"><h3>${esc(nome)}</h3><ol>${rows.map((e,i)=>`<li><b>${i+1}</b>${e?`<span>${esc(e.nick)} <span class="small">${esc(cdate(e.data))}</span></span>`:`<span class="free">${n().free}</span>`}</li>`).join('')}</ol></div>`}
+const kform=()=>!fuori(V)?'':`<div id="kform"><h3>${esc(t().fT)}</h3>
 <form id="kf1"><label>${esc(t().fLife)}<select id="kl">${LISTE(V).map(([k,x])=>`<option value="${k}">${esc(x)}</option>`).join('')}</select></label><label>${esc(t().fWord)}<input type="text" id="kw" autocomplete="off" maxlength="40"></label><div><button class="btn" type="submit" data-c="chiave-prova">${esc(t().fGo)}</button></div></form>
 <form id="kf2" hidden><p><b>${esc(t().fQ)}</b> <span id="kq"></span></p><label>${esc(t().fAns)}<input type="text" id="ka" autocomplete="off" maxlength="120"></label><label>${esc(t().fNick)}<input type="text" id="kn" autocomplete="nickname" maxlength="20"></label>
 <label class="ck"><input type="checkbox" id="kc">${esc(t().fCons)}</label><label class="ck"><input type="checkbox" id="ke">${esc(t().fAge)}</label><label class="ck"><input type="checkbox" id="kb">${esc(t().fBook)}</label><div><button class="btn" type="submit" data-c="chiave-conferma">${esc(t().fSend)}</button></div></form><p id="km" aria-live="polite"></p><div id="kmine"></div></div>`
@@ -943,6 +936,7 @@ const aiSez=()=>{const a=AIT[L],v=(AIC&&AIC.voci)||[];if(!v.length)return ''
 const ordine=()=>{const u=ultimo();return u?[u,...VOL.filter(v=>v.numero>u.numero),...VOL.filter(v=>v.numero<u.numero).reverse()]:[]} // ultimo uscito, in arrivo, precedenti
 const tempo=v=>v&&!v.annunciato&&fuori(v)&&v[L].tempo?`<blockquote class="tempo"><p>${esc(v[L].tempo)}</p><cite>Nova Varo</cite>${v.id==='cendra'?gioca('#read','gr','brace'):''}</blockquote>`:'' // scommessa sul tempo (volumi.json)
 const pieni=()=>VOL.filter(v=>!v.annunciato)
+const sfide=()=>{const u=ultimo(),a=VOL.filter(v=>fuori(v)&&v!==u).reverse(),b=VOL.filter(v=>!fuori(v));return [...(u&&fuori(u)?[u]:[]),...a,...b]} // tutte le sfide della saga, sempre aperte: prima l'ultimo uscito (Mandusophia, 31/12/2026)
 const nome=v=>v[L].titolo.split(' – ')
 const targa=v=>`<div class="plate${v.immagine?' foto':''}" style="--c:${esc(v.colore)}${v.immagine?`;--f:url('${esc(v.immagine)}')`:''}"><small>SEMAIRA</small><b>${esc(nome(v)[0])}</b><span>${esc(nome(v)[1]||'')}</span><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${esc(v.segno)}"/></svg><small>NOVA VARO</small></div>`
 const cop=v=>v.annunciato?targa(v):`<img src="${esc(v.copertina[L])}" width="760" height="1216" alt="${esc(n().altB+v[L].titolo)}">`
@@ -983,15 +977,15 @@ libro:()=>{const v=V,x=v[L]
 <section class="band paper lives" id="vite"><div class="in"><div class="head"><h2>${f(n().whoT)}</h2><p class="lead">${esc(t().charsNote)}</p></div>
  <div class="trio">${v.personaggi.map(c=>`<figure><div class="pic"><img src="${esc(c.immagine)}" alt="${esc(n().altC+c.nome)}" loading="lazy"></div><figcaption><div class="big">${esc(c.nome)}</div><p>${esc(c[L])}</p></figcaption></figure>`).join('')}</div>${v.id==='cendra'?strade():''}</div></section>
 <section class="band world" id="mondo"><img src="${esc(v.immagine_mondo)}" alt="${esc(x.mondo_immagine)}" loading="lazy"><div class="in"><h2>${esc(x.mondo_titolo)}</h2>${x.mondo.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}</div></section>
-<section class="band teal go"><div class="in"><h2>${esc(chiusa(v)?n().closedS:n().goT)}</h2><div class="row"><a class="btn" href="#sfida">${esc(n().menu.sfida)}</a><a class="btn line" href="#regole">${esc(n().menu.regole)}</a></div></div></section>${altri(v)}`},
+<section class="band teal go"><div class="in"><h2>${esc(n().goT)}</h2><div class="row"><a class="btn" href="#sfida">${esc(n().menu.sfida)}</a><a class="btn line" href="#regole">${esc(n().menu.regole)}</a></div></div></section>${altri(v)}`},
 
 regole:()=>`${testa(n().playT,V?V[L].titolo:'')}<section class="band deep rules" id="regole"><div class="in two"><div>${ol(((V&&V[L].gioco)||t().regPlay).map(q=>fill(q,V)))}</div><div><h2>${esc(t().regRulesT)}</h2>${ul(t().regRules,'dots')}</div></div></section>`,
 
-sfida:()=>{const v=V,u=fuori(v),p=pieni();return `${testa(n().chT,t().hero,'tealh')}<section class="band teal sfida" id="sfida"><div class="in">
- ${p.length>1?`<div class="row tabs">${p.map(x=>`<button type="button" class="btn${x===v?'':' line'}" data-vol="${x.id}" aria-pressed="${x===v}">${esc(nome(x)[0])}</button>`).join('')}</div>`:''}
- ${chiusa(v)?'':tempo(v)}
+sfida:()=>{const v=V,u=fuori(v);return `${testa(n().chT,t().hero,'tealh')}<section class="band teal sfida" id="sfida"><div class="in">
+ <ul class="sfide" aria-label="${esc(t().chT||n().chT)}">${sfide().map(x=>`<li>${x.annunciato||!fuori(x)?`<span class="sf no"><b>${esc(nome(x)[0])}</b><small>${esc(stato(x))}</small></span>`:`<button type="button" class="sf${x===ultimo()?' top':''}" data-vol="${x.id}" aria-pressed="${x===v}"><b>${esc(nome(x)[0])}</b><small>${esc(stato(x))}</small></button>`}</li>`).join('')}</ul>
+ ${tempo(v)}
  <div id="classifiche" aria-live="polite" class="boards" role="group" aria-label="${esc(t().rankT)}">${LISTE(v).map(board).join('')}</div>
- <p class="small"><b>${esc(v[L].titolo)}.</b> ${esc(chiusa(v)?n().closedV:rank(v).aperta||u?t().rankNote:t().closed)}</p>${kform()}
+ <p class="small"><b>${esc(v[L].titolo)}.</b> ${esc(rank(v).aperta||u?t().rankNote:t().closed)}</p>${kform()}
  <div class="two"><div><h3>${esc(t().howRank)}</h3>${ol(t().howSteps)}</div><div><h3>${esc(t().rankT)}</h3><p>${esc(t().rankP)}</p></div></div></div></section>`},
 
 nova:()=>`${testa(t().novaT)}<section class="band first2" id="nova"><div class="in"><div class="who"><div>${t().novaBio.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}<p class="small">${esc(t().novaBy)}</p></div>
