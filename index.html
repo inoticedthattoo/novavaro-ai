@@ -958,7 +958,7 @@ const DISEGNO={a:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy
 // Mini gioco: cartella play/ (sorgente nel repository CENDRA, giochi/nobody_sees_you)
 const gioca=(h,k,c)=>`<a class="btn ${c}" href="play/${h}" data-c="mini-${h?'tempo':'gioco'}" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${esc(DUE[L][k])}</a>`
 const strade=()=>`<div class="row"><a class="btn line" href="strade/" data-c="strade">${L==='it'?'La mappa delle strade':'The map of your roads'}</a></div>`
-const gioco=()=>{const d=DUE[L];return `<section class="mini" id="gioco"><img src="img/gioco.webp" width="1280" height="860" alt="${esc(d.gi)}"><div class="in"><h2>${esc(d.gt)}</h2><p class="lead">${esc(d.gp)}</p><div class="row">${gioca('','gb','')}${gioca('#read','gr','brace')}</div><p class="small">${esc(d.gn)}</p></div></section>`}
+const gioco=()=>{const d=DUE[L];return `<section class="mini" id="gioco"><img src="img/gioco.webp" width="1280" height="860" alt="${esc(d.gi)}"><div class="in"><h2>${esc(d.gt)}</h2><p class="lead">${esc(d.gp)}</p><div class="row">${gioca('','gb','')}${gioca('#read','gr','brace')}<a class="btn brace" href="giochi/" data-c="giochi" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${L==='it'?'Giochi':'Games'}</a></div><p class="small">${esc(d.gn)}</p></div></section>`}
 const P_=({
 casa:()=>{const d=DUE[L],u=V
  return `<section class="hero arena" id="inizio"><canvas id="bolts" aria-hidden="true"></canvas><div class="in"><div class="say">${u?`<p class="eg">${esc(nome(u)[0]+d.eg)}</p>`:''}<h1>${esc(d.h)}</h1><p class="lead">${esc(u&&u[L].scommessa||t().bet)}</p></div>
