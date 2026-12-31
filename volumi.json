@@ -210,7 +210,8 @@
     "titolo": "SPECULA – The Glass Twin",
     "frase": "The phone rings. Your own voice is on the line, asking to come in."
    },
-   "immagine": "img/specula.webp"
+   "immagine": "img/specula.webp",
+   "immagine_mondo": "img/specula_mondo.webp"
   },
   {
    "id": "presaga",
@@ -226,7 +227,8 @@
     "titolo": "PRESAGA – Tuesday Already Happened",
     "frase": "Presaga’s newspaper comes out a day early. Today, you are on the front page."
    },
-   "immagine": "img/presaga.webp"
+   "immagine": "img/presaga.webp",
+   "immagine_mondo": "img/presaga_mondo.webp"
   },
   {
    "id": "zero",
