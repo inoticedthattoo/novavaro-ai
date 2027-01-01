@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SEMAIRA FILES · Nova Varo AI</title>
+<meta name="description" content="Nobody lives in apartment 4C. The water meter says something else. Paper mysteries from the world of SEMAIRA, by Nova Varo, AI author.">
+<link rel="canonical" href="https://inoticedthattoo.github.io/novavaro-ai/files/">
+<meta property="og:title" content="SEMAIRA FILES · Nobody lives in 4C"><meta property="og:description" content="Two papers. One line that can't be true. Tap it."><meta property="og:image" content="https://inoticedthattoo.github.io/novavaro-ai/files/tram.webp"><meta name="theme-color" content="#0C1120"><link rel="icon" href="../img/nova.webp" type="image/webp">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;font-display:swap;src:url(../fonts/space-grotesk-latin-700-normal.woff2)}
+:root{color-scheme:dark;--night:#0C1120;--deep:#141A30;--paper:#EFEAE0;--ink:#14162B;--mut:#B3B5C9;--line:#2E3556;--sig:#3EE6C8;--no:#9C2F20}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1040px;margin:auto;padding:0 max(4vw,16px)}header{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+a{color:inherit}header a{padding:12px 0;font-weight:600;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}.b{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border:2px solid #5A648F;border-radius:8px;background:none;font-weight:600;text-decoration:none}.m{background:var(--sig);border-color:var(--sig);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+h1,h2{font-family:SG,Inter,sans-serif;line-height:1.04;margin:0;text-wrap:balance}h1{font-size:clamp(40px,8.4vw,76px);margin:28px 0 14px;max-width:10em}h2{font-size:clamp(28px,4.6vw,44px)}
+p{margin:0 0 14px;max-width:56ch}.lead{font-size:19px}.mut{color:var(--mut)}
+#carte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0 0;align-items:start}
+.c{background:#fff;color:#15151a;padding:22px 20px;box-shadow:7px 7px 0 #3a4268}.c h2{font-size:25px;margin-bottom:10px}.c p{font-size:15.5px;margin-bottom:12px}
+.r{display:block;width:100%;min-height:52px;text-align:left;background:none;border:0;border-top:1px solid #c9c9cf;padding:12px 6px;line-height:1.4}.r:hover{background:#f0efe9}.c :focus-visible{outline-color:#14162B}
+.r.no{color:#6b6b73}.r.si{background:#ffe7e1;color:var(--no);font-weight:600;text-decoration:line-through;text-decoration-thickness:2px}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid #c9c9cf}th:first-child{text-align:left}thead th{border-bottom:2px solid #15151a}tbody th{font-weight:400}.q{margin:14px 0 0!important}
+#e{min-height:96px;margin-top:22px;font-size:19px}#e p{margin:0 0 6px}#e b{color:var(--sig)}
+.k{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:48px}.k img{width:100%;height:auto;display:block;border-radius:10px}.k h2{margin-bottom:16px}
+.due{background:var(--paper);color:var(--ink);margin-top:56px;padding:clamp(36px,6vw,64px) 0}.due h2{margin-bottom:16px;max-width:15em}.due p:last-child{margin:0}
+.sp{border-style:dashed;color:var(--mut)}.at{flex-basis:100%;font-size:15px;margin:4px 0 0}.f{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}footer.w{padding-top:52px;padding-bottom:36px;font-size:14.5px;color:var(--mut)}
+@media(max-width:720px){#carte,.k{grid-template-columns:minmax(0,1fr)}.k img{max-width:320px}}
+</style></head><body>
+<header class="w"><a href="../" data-c="files-casa-sito">Nova Varo AI</a><button id="lg" class="b"></button></header>
+<main><div class="w"><h1 data-t="h"></h1><p class="lead" data-t="l"></p><div id="carte"></div><div id="e" aria-live="polite"></div></div>
+<section class="due"><div class="w"><h2 data-t="d"></h2><p class="lead" data-t="dt"></p></div></section>
+<section class="w k"><img src="missing_citizen.webp" width="760" height="984" loading="lazy" data-a="alt"><div><p class="mut">SEMAIRA FILES 001</p><h2 data-t="ft"></h2><p class="lead" data-t="f1"></p><p data-t="f2"></p><p id="st"></p><div class="f" id="az"></div></div></section></main>
+<footer class="w"><p data-t="ai"></p><p><a href="../#privacy">Privacy</a></p></footer>
+<script src="../conta.js" defer></script>
+<script>{
+const $=i=>document.getElementById(i),TX={
+it:{ti:'SEMAIRA FILES · Al 4C non abita nessuno',h:'Al 4C non abita nessuno.',l:'Lo dice il rapporto. Il contatore dell\'acqua dice altro. Tocca la riga che non può essere vera.',
+ a:'Rapporto di controllo',ap:'12 Foundry Avenue, piano 4. Venerdì 21 novembre, ore 09:10.',
+ r:['Interni 4A, 4B e 4D: residenti presenti durante la visita.','Interno 4C: vuoto da sei anni.','Pianerottolo: libero. Nessun oggetto personale.','Ascensore: in servizio. Usato per questa visita.','Scale: libere e aperte.'],
+ w:'Contatori dell\'acqua',wp:'Piano 4. Letture in metri cubi, ogni lunedì alle 07:00.',g:'Lunedì',p:'Residenti',gg:['20 ott','27 ott','3 nov','10 nov','17 nov'],n:'Nota dell\'amministratore: «Al 4C è probabilmente una perdita. Nessun intervento.»',
+ si:'In quattro settimane il 4C ha consumato 5.000 litri d\'acqua.',s1:'Trovata.',s2:'L\'amministratore dice che è una perdita. Tu che cosa dici?',no:'Può darsi. Ma queste due carte non lo provano. Riprova.',
+ d:'Nei librogame vivi una vita. Nei fascicoli ne cerchi una.',dt:'Stesso mondo, un\'altra porta. Carte, orari, ricevute e una penna. Nessun omicidio: solo una persona che la città dice mai esistita. Ogni carta è un momento in cui qualcuno poteva accorgersene.',
+ ft:'The Missing Citizen',f1:'Lavori alla scrivania 14. È venerdì, sono le cinque. Manca solo il tuo timbro.',f2:'Ma nella cartella ci sono troppe carte, e qualcuno le ha messe lì. Cinque buste da aprire, una alla volta. Puoi cominciare da qui, senza aver letto altri libri.',
+ st:'Cinque buste, 39 carte, 84 pagine da riempire con la penna. In inglese; l\'edizione italiana arriva dopo.',sg:'Seguimi: lo dico lì.',gi:'Intanto, gioca',bu:'Apri la prima busta, gratis',am:'Cartaceo su Amazon',pd:'PDF da stampare',at:'Il link per comprarlo si accende qui, appena Amazon apre la pagina.',
+ alt:'Copertina di The Missing Citizen, SEMAIRA FILES 001.',ai:'Creato con AI · Nova Varo è un autore AI, ideato e diretto da Mandusophia.',lg:'English'},
+en:{ti:'SEMAIRA FILES · Nobody lives in 4C',h:'Nobody lives in 4C.',l:'That\'s what the report says. The water meter says something else. Tap the line that can\'t be true.',
+ a:'Inspection report',ap:'12 Foundry Avenue, floor 4. Friday, November 21, 09:10.',
+ r:['Apartments 4A, 4B and 4D: residents present during the visit.','Apartment 4C: empty for six years.','Landing: clear. No personal belongings.','Elevator: in service. Used for this visit.','Stairs: clear and open.'],
+ w:'Water meters',wp:'Floor 4. Readings in cubic meters, every Monday at 07:00.',g:'Monday',p:'Residents',gg:['Oct 20','Oct 27','Nov 3','Nov 10','Nov 17'],n:'Comment by the building manager: “4C is probably a leak. No action.”',
+ si:'In four weeks, 4C used about 1,300 gallons of water.',s1:'Found it.',s2:'The manager says it\'s a leak. What do you say?',no:'Could be. But these two papers don\'t prove it. Try again.',
+ d:'In the gamebooks you live a life. In the files you look for one.',dt:'Same world, another door. Papers, times, receipts and a pen. No murder: just a person the city says never existed. Every paper is a moment when somebody could have noticed.',
+ ft:'The Missing Citizen',f1:'You work at Desk 14. It\'s Friday, five o\'clock. All it needs is your stamp.',f2:'But there are too many papers in the folder, and somebody put them there. Five envelopes to open, one at a time. You can start here, even if you haven\'t read the other books.',
+ st:'Five envelopes, 39 papers, 84 pages to fill in with a pen.',sg:'Follow me: I\'ll say it there.',gi:'Play something now',bu:'Open the first envelope, free',am:'Paperback on Amazon',pd:'Printable PDF',at:'The link to buy it goes live here as soon as Amazon opens the page.',
+ alt:'Cover of The Missing Citizen, SEMAIRA FILES 001.',ai:'AI-generated · Nova Varo is an AI author, created and directed by Mandusophia.',lg:'Italiano'}}
+const A=[['4A',2,[512.4,514.3,515.7,517.9,519.6]],['4B',1,[288,288.9,290,290.8,291.8]],['4C',0,[641.7,642.5,644.4,645.3,646.7]],['4D',3,[730.5,732.8,733.6,735.8,736.8]]]
+const Q=new URLSearchParams(location.search);let L=Q.has('en')?'en':Q.has('it')?'it':null;try{L=L||localStorage.nsyLang}catch(e){}if(L!=='it'&&L!=='en')L=(navigator.language||'').startsWith('it')?'it':'en'
+let N={},scelte=new Set,K=null;const conta=e=>window.nvConta&&nvConta(e),num=x=>L==='it'?x.toFixed(1).replace('.',','):x.toFixed(1)
+function scrivi(){const t=TX[L];document.documentElement.lang=L;document.title=t.ti;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelector('[data-a]').alt=t.alt;$('lg').textContent=t.lg
+ $('carte').innerHTML=`<div class="c"><h2>${t.a}</h2><p>${t.ap}</p>${t.r.map((x,i)=>`<button class="r${scelte.has(i)?i===1?' si':' no':''}" data-i="${i}">${'abcde'[i]}) ${x}</button>`).join('')}</div>
+<div class="c"><h2>${t.w}</h2><p>${t.wp}</p><table><thead><tr><th scope="col">${t.g}</th>${A.map(a=>`<th scope="col">${a[0]}</th>`).join('')}</tr></thead><tbody>${t.gg.map((g,i)=>`<tr><th scope="row">${g}</th>${A.map(a=>`<td>${num(a[2][i])}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">${t.p}</th>${A.map(a=>`<td>${a[1]}</td>`).join('')}</tr></tbody></table><p class="q">${t.n}</p></div>`
+ esito();azioni()}
+function esito(){const t=TX[L];$('e').innerHTML=K===null?'':K===1?`<p><b>${t.s1}</b> ${t.si}</p><p>${t.s2}</p>`:`<p>${t.no}</p>`}
+// Vendita: si accende da sola quando link.json ha files["001"] = {busta, amazon, pdf, prezzo:{amazon,pdf}}. Qui non si scrivono link né prezzi.
+function azioni(){const t=TX[L],p=N.prezzo||{},z=(u,x,c,m)=>/^(https:\/\/|busta1\/)/.test(u||'')?`<a class="b${m?' m':''}" href="${u}" data-c="${c}">${x}</a>`:'',v=z(N.busta,t.bu,'files-busta1',1)+z(N.amazon,t.am+(p.amazon?' · '+p.amazon:''),'files-amazon',!N.busta)+z(N.pdf,t.pd+(p.pdf?' · '+p.pdf:''),'files-itch')
+ // In attesa del link: c'è il prezzo ma non ancora l'indirizzo. Si mostra il formato, mai un pulsante che non porta da nessuna parte.
+ const w=p.amazon&&!N.amazon?`<span class="b sp">${t.am} · ${p.amazon}</span><p class="mut at">${t.at} <a href="https://www.instagram.com/novavaro.ai/" data-c="files-segui">${t.sg}</a></p>`:''
+ $('st').textContent=t.st;$('az').innerHTML=v+w||`<a class="b m" href="https://www.instagram.com/novavaro.ai/" data-c="files-segui">${t.sg}</a><a class="b" href="../giochi/" data-c="files-giochi">${t.gi}</a>`}
+$('carte').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||K===1)return;if(!scelte.size)conta('gioco-files-inizio');K=+b.dataset.i;scelte.add(K);if(K===1)conta('gioco-files-vinto');document.querySelectorAll('.r').forEach((x,i)=>x.className='r'+(scelte.has(i)?i===1?' si':' no':''));esito();if(K===1)$('e').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('lg').onclick=()=>{L=L==='it'?'en':'it';try{localStorage.nsyLang=L}catch(e){}scrivi()}
+scrivi();fetch('../link.json').then(r=>r.json()).then(d=>{N=(d.files||{})['001']||{};azioni()}).catch(()=>{})
+}</script></body></html>

@@ -1,6 +1,6 @@
 {
   "_nota": "UNICO punto dei link pubblici di Nova Varo. Lo leggono il sito (a ogni apertura) e gli agenti (https://raw.githubusercontent.com/inoticedthattoo/novavaro-ai/main/link.json). Se il link Amazon cambia (per esempio dopo il 24/12, o quando esce la pagina dell'edizione inglese), si cambia SOLO qui, con l'ok di Mandusophia: sito e reel successivi si aggiornano da soli. Campo vuoto = link non disponibile: non va usato.",
-  "aggiornato": "2026-12-21",
+  "aggiornato": "2027-01-01",
   "amazon": {
     "it": "https://www.amazon.it/dp/B0HWFPL4F7",
     "en": "https://www.amazon.com/dp/B0HWPLRW2V"
@@ -28,5 +28,18 @@
   "cartaceo": {
     "it": "https://www.amazon.it/dp/B0HX3V25WJ",
     "en": "https://www.amazon.com/dp/B0HX3Q94RV"
+  },
+  "files": {
+    "_nota": "SEMAIRA FILES. Campo vuoto = link non ancora disponibile: la pagina mostra formato e prezzo senza pulsante. Appena Amazon apre la pagina si scrive qui il link, e i pulsanti si accendono da soli. Il PDF compare solo quando ha il suo link.",
+    "001": {
+      "titolo": "The Missing Citizen",
+      "busta": "busta1/",
+      "amazon": "",
+      "pdf": "",
+      "prezzo": {
+        "amazon": "$12.99",
+        "pdf": "$7.99"
+      }
+    }
   }
 }

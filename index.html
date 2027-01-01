@@ -238,6 +238,7 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 @media(min-width:821px) and (max-width:1180px){.inv span{min-height:5.7em}}
 @media(max-width:640px){.serve .in{grid-template-columns:minmax(0,1fr)}.serve .cv{width:min(56vw,230px)}}
 @media(max-width:820px) and (max-height:740px){.arena .say{padding-top:14px}.arena .nova{width:170px;height:226px}.arena .eg{font-size:17px;margin-bottom:6px}.inv{margin-top:14px!important}.inv svg{display:none}}
+.arena .say .lead{font-weight:600;color:var(--paper)}.anima h2{max-width:13em}.anima .lead{margin:18px 0 40px;max-width:44ch}.anima .doors b{font-size:clamp(20px,1.9vw,25px)}.anima .doors span{margin-top:8px}.anima .dice{margin:36px 0 0}.anima .dice b{font:700 clamp(20px,2vw,26px)/1.35 "Space Grotesk",Inter,sans-serif}
 @media(prefers-reduced-motion:reduce){.inv,.inv i{transition:none}}
 </style>
 </head>
@@ -641,6 +642,7 @@ const AIT={
 }
 // Bot: [parole chiave, risposta IT, risposta EN]. {prima,dopo} = prima e dopo l'uscita del volume in primo piano
 const BOT=[
+ [[" files","fascicol","missing citizen","indagin","investigat","mystery"],"I SEMAIRA FILES sono fascicoli: carte, orari, una penna.\nIl primo è «The Missing Citizen», in inglese.\nLa prima busta è gratis: la trovi nella pagina SEMAIRA FILES, dalla pagina iniziale.","The SEMAIRA FILES are case files: papers, times, a pen.\nThe first is “The Missing Citizen”.\nThe first envelope is free: open it from the SEMAIRA FILES page, on the home page."],
  [["quanto dura","quanto tempo","quanto ci vuole","quanti minuti","quante ore","how long","how many minutes","how many hours"],"@tempo","@tempo"],
  [["amici","tavolo","insieme","gruppo","friend","table","together","group"],"Apri un Tavolo nella pagina «Con gli amici» e manda il link.\nAvete una classifica solo vostra. Io scommetto su nessuno di voi.","Open a Table on the «With friends» page and send the link.\nYou get a leaderboard of your own. My money is on none of you."],
  [
@@ -953,15 +955,25 @@ const DISEGNO={a:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy
 const gioca=(h,k,c)=>`<a class="btn ${c}" href="play/${h}" data-c="mini-${h?'tempo':'gioco'}" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${esc(DUE[L][k])}</a>`
 const strade=()=>`<div class="row"><a class="btn line" href="strade/" data-c="strade">${L==='it'?'La mappa delle strade':'The map of your roads'}</a></div>`
 const gioco=()=>{const d=DUE[L];return `<section class="mini" id="gioco"><img src="img/gioco.webp" width="1280" height="860" alt="${esc(d.gi)}"><div class="in"><h2>${esc(d.gt)}</h2><p class="lead">${esc(d.gp)}</p><div class="row">${gioca('','gb','')}${gioca('#read','gr','brace')}<a class="btn brace" href="giochi/" data-c="giochi" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${L==='it'?'Giochi':'Games'}</a></div><p class="small">${esc(d.gn)}</p></div></section>`}
+// SEMAIRA FILES: fascia della prima pagina, la pagina è files/ (decisione 67)
+const fascicoli=()=>{const i=L==='it';return `<section class="band world"><img src="files/tram.webp" alt="${i?'Un sedile vuoto sul tram, di sera, con un ombrello bagnato accanto':'An empty tram seat at night, with a wet umbrella beside it'}" loading="lazy"><div class="in"><p class="small">SEMAIRA FILES</p><h2>${i?'Al 4C non abita nessuno.':'Nobody lives in 4C.'}</h2><p class="lead">${i?'Allora chi usa l\'acqua?':'So who is using the water?'}</p><p>${i?'Nei librogame vivi una vita. Nei fascicoli ne cerchi una. Il primo è «The Missing Citizen»: cinque buste, 39 carte e una penna. È in inglese, e la prima busta è gratis.':'In the gamebooks you live a life. In the files you look for one. The first is “The Missing Citizen”: five envelopes, 39 papers and a pen. The first envelope is free.'}</p><div class="row"><a class="btn" href="files/" data-c="files" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${i?'Trova la riga falsa':'Find the false line'}</a><a class="btn line" href="files/busta1/" data-c="busta1">${i?'Apri la prima busta, gratis':'Open the first envelope, free'}</a></div></div></section>`}
+// Anima del progetto: fascia sotto l'apertura (decisione 68, marketing/Anima_del_progetto.md)
+const ANIMA={it:{h:'Quanti ti vedono? E chi si accorge di te?',p:'Controlli chi ha guardato la tua foto. Intanto, nella stanza accanto, qualcuno ti ha già chiamato per cena.',q:'In quale ti riconosci?',n:'«Posso contarti. Non posso sentire la tua mancanza.»',f:'Nova Varo, autore AI',
+ v:[['#cendra','«Ho riaperto il telefono per vedere chi mi aveva visto.»','CENDRA. Una città dove chi non viene guardato perde la voce.'],['#lucerna','«Mi hanno fatto i complimenti per una cosa fatta da un altro.»','LUCERNA. Ogni punto che guadagni l\'ha perso qualcuno.'],['files/','«Abito accanto a qualcuno e non so come si chiama.»','SEMAIRA FILES. Un appartamento vuoto da sei anni. L\'acqua scorre ancora.']]},
+en:{h:'How many people see you? And who notices you?',p:'You check who looked at your photo. In the next room, somebody has already called you for dinner.',q:'Which one is you?',n:'“I can count you. I can\'t miss you.”',f:'Nova Varo, AI author',
+ v:[['#cendra','“I opened my phone again to see who had seen me.”','CENDRA. A city where you lose your voice if nobody is watching.'],['#lucerna','“I got the praise for something somebody else did.”','LUCERNA. Every point you gain, somebody else lost.'],['files/','“I live next door to someone and I don\'t know their name.”','SEMAIRA FILES. An apartment empty for six years. The water is still running.']]}}
+const anima=()=>{const x=ANIMA[L];return `<section class="band paper anima"><div class="in"><h2>${esc(x.q)}</h2><p class="lead">${esc(x.p)}</p><nav class="doors" aria-label="${esc(x.q)}">${x.v.map(([u,b,s],i)=>`<a href="${u}" data-c="anima-${['cendra','lucerna','files'][i]}"${i===2?' onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}"':''}><b>${esc(b)}</b><span>${esc(s)}</span><i aria-hidden="true">→</i></a>`).join('')}</nav><p class="dice"><b>${esc(x.n)}</b><br>${esc(x.f)}</p></div></section>`}
 const P_=({
 casa:()=>{const d=DUE[L],u=V
- return `<section class="hero arena" id="inizio"><canvas id="bolts" aria-hidden="true"></canvas><div class="in"><div class="say">${u?`<p class="eg">${esc(nome(u)[0]+d.eg)}</p>`:''}<h1>${esc(d.h)}</h1><p class="lead">${esc(u&&u[L].scommessa||t().bet)}</p></div>
+ return `<section class="hero arena" id="inizio"><canvas id="bolts" aria-hidden="true"></canvas><div class="in"><div class="say">${u?`<p class="eg">${esc(nome(u)[0]+d.eg)}</p>`:''}<h1>${esc(d.h)}</h1><p class="lead">${esc(ANIMA[L].h)}</p></div>
  <a class="inv ia" href="#tavolo" data-c="gioca-amici">${DISEGNO.a}<b>${esc(d.a)}</b><span>${esc(d.ap)}</span><i aria-hidden="true">→</i></a>
  <div class="nova" id="nbox"><div class="fig"><img src="img/nova_full.webp" width="1104" height="1824" alt="${esc(n().altN)}"><canvas id="sphere" aria-hidden="true"></canvas></div></div>
  <a class="inv iw" href="#sfida" data-c="gioca-mondo">${DISEGNO.m}<b>${esc(d.m)}</b><span>${esc(d.mp)}</span><i aria-hidden="true">→</i></a></div></section>
+${anima()}
 ${gioco()}
 ${!u?'':`<section class="band paper serve" id="serve"><div class="in"><a class="cv" href="#${u.id}" aria-label="${esc(u[L].titolo)}">${cop(u)}</a><div><h2>${esc(d.s)}</h2><p class="lead">${esc(u[L].presentazione||d.sp)}</p>${tempo(u)}${buy()}<a class="alt" href="#${u.id}">${esc(d.altro)}</a>
  ${u.personaggi&&u.personaggi.length?`<div class="tre"><h3>${esc(d.tre)}</h3><ul>${u.personaggi.map(p=>`<li><a href="#vite"><img src="${esc(p.immagine)}" alt="" loading="lazy">${esc(p.nome)}</a></li>`).join('')}</ul></div>`:''}</div></div></section>`}
+${fascicoli()}
 ${!VOL.length?'':`<section class="band shelf" id="libri"><div class="in"><h2>${esc(d.lib)}</h2><p class="lead">${esc(d.libp)}</p>
  <ul class="casa8" tabindex="0" aria-label="${esc(d.lib)}">${ordine().map(v=>`<li><a class="cov" href="#${v.id}">${cop(v)}</a><p class="small">${esc(n().vol)} ${v.numero} · ${esc(stato(v))}</p></li>`).join('')}</ul></div></section>`}
 ${porte()}${seguimi()}`},
