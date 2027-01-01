@@ -261,7 +261,7 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 /* scena 1: a tutto schermo */
 .s1{height:calc(100svh - 62px - 50px);min-height:560px;max-height:1000px}.s1 .pic{position:absolute;inset:0}
 .s1::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0C1120f5 0,#0C1120d9 21%,#0C112000 37%)}
-.s1 .su{position:absolute;z-index:2;inset:0 0 auto;padding:clamp(18px,3.4svh,40px) var(--g) 0;pointer-events:none}.s1 h1{font-size:clamp(31px,min(9.4vw,11svh),66px);line-height:1;max-width:11em}.s1 .su p{margin:0 0 9px;color:var(--sig);font-weight:600;font-size:17px;line-height:1.35}
+.s1 .su{position:absolute;z-index:2;inset:0 0 auto;padding:clamp(18px,3.4svh,40px) var(--g) 0;pointer-events:none}.s1 h1{font-size:clamp(31px,min(9.4vw,11svh),66px);line-height:1;max-width:11em}.s1 .su p{text-wrap:balance;margin:0 0 9px;color:var(--sig);font-weight:600;font-size:17px;line-height:1.35}
 .s1 .giu{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--g) max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px}.s1 .conto{background:#0C1120;padding:10px 13px;border-radius:8px;color:var(--paper)}.s1 .msg{bottom:84px}
 .s1 .esito{position:absolute;z-index:4;inset:auto 0 0;padding:110px var(--g) max(22px,env(safe-area-inset-bottom));background:linear-gradient(#0C112000,#0C1120eb 30%,#0C1120)}.s1.fatta .su,.s1.fatta .giu,.s1.fatta::before{opacity:0;visibility:hidden;transition:opacity .3s}
 /* scene 2 e 3: domanda, immagine, esito */
@@ -276,6 +276,7 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 .s2 .tx{position:relative}.s2 .conto{min-height:48px}.chi3{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}.chi3 a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 16px;align-content:center}.chi3 img{grid-row:1/3;aspect-ratio:1}.chi3 b{margin:0;align-self:end;font-size:25px}.chi3 span{align-self:start}}
 @media(min-width:821px){.s1 .esito{right:auto;width:min(620px,52vw);padding:60px 40px 48px var(--g);top:0;display:none;background:linear-gradient(90deg,#0C1120f0 55%,#0C112000)}.s1.fatta .esito{display:flex;flex-direction:column;justify-content:center}.s1 .stg{--fy:.42}}
 @media(prefers-reduced-motion:reduce){.fatta .num.tu{opacity:1}}
+@media(min-width:1021px) and (max-width:1200px){#menu{gap:0}#menu a{padding:12px 7px;font-size:14px}}
 /* telefoni stretti: «Giochi» resta in testata finché ci sta, sotto i 350 px è nel menu */
 @media(max-width:389px){.top .in{gap:6px}.top .tb{padding:0 9px;font-size:14.5px;min-width:42px}.top .brand{font-size:15px;letter-spacing:.03em}}@media(max-width:349px){#gi{display:none}#mb{margin-left:auto}}
 </style>
@@ -1002,12 +1003,12 @@ en:{h:'How many people see you? And who notices you?',p:'You check who looked at
  v:[['#cendra','“I opened my phone again to see who had seen me.”','CENDRA. A city where you lose your voice if nobody is watching.'],['#lucerna','“I got the praise for something somebody else did.”','LUCERNA. Every point you gain, somebody else lost.'],['files/','“I live next door to someone and I don\'t know their name.”','SEMAIRA FILES. An apartment empty for six years. The water is still running.']]}}
 const anima=()=>{const x=ANIMA[L];return `<section class="band paper anima"><div class="in"><h2>${esc(x.q)}</h2><p class="lead">${esc(x.p)}</p><nav class="doors" aria-label="${esc(x.q)}">${x.v.map(([u,b,s],i)=>`<a href="${u}" data-c="anima-${['cendra','lucerna','files'][i]}"${i===2?' onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}"':''}><b>${esc(b)}</b><span>${esc(s)}</span><i aria-hidden="true">→</i></a>`).join('')}</nav><p class="dice"><b>${esc(x.n)}</b><br>${esc(x.f)}</p></div></section>`}
 /* ---------- prima pagina: tre scene da giocare ---------- */
-const SC={it:{pre:'Un gioco gratis. Comincia adesso.',h1:'Una persona non ha il numero. Toccala.',no1:n=>`Ce l'ha: ${n}.`,no0:'Guarda sopra le teste.',e1:'Adesso ne ha uno. Sei tu.',
+const SC={it:{pre:'Un gioco gratis, dal mondo di un librogame.',h1:'Una persona non ha il numero. Toccala.',no1:n=>`Ce l'ha: ${n}.`,no0:'Guarda sopra le teste.',e1:'Adesso ne ha uno. Sei tu.',
  h2:'Lui guadagna 280 punti. Tocca chi li ha persi.',no2:['Lui ne ha persi 14.','Lui ne ha presi 14.','','Lui è rimasto a 295.','Lui li ha presi.'],e2:'Li ha persi lui. Nessuno si è voltato.',
  h3:'Qualcuno è sceso senza una cosa. Trovala.',no3:'Non è questo. Guarda più in basso.',e3:'Un ombrello bagnato. Nessuno se n\'è accorto.',
  mos:'Mostramela',mos2:'Mostramelo',conto:k=>`Gioco ${k} di 3`,mg:'Giochi',gi:'Gioca',via:['','Tocca la persona senza numero.','Tocca chi perde 280 punti.','Tocca quello che ha lasciato.'],av:'Avanti',lib:'Entra a ',n3:'Tre su tre. Queste erano facili.',n0:'Queste erano facili.',np:'Ho nascosto tre Chiavi nella mia storia. Scommetto che non le troverai.',
  a1:'Una folla in strada, di giorno: tutti portano una visiera accesa e hanno un numero sopra la testa. Al centro una persona di spalle non ce l\'ha.',a2:'Una fila di persone davanti a una vetrina, ognuna con un numero sopra la testa',a3:'Un tram pieno, di sera: un sedile vuoto e, accanto, un ombrello bagnato',gh:'Altri giochi gratis',gb:'Tutti i giochi',g:['Quale finestra?','La riga falsa','Nessuno ti vede']},
-en:{pre:'A free game. It starts now.',h1:'One person has no number. Tap them.',no1:n=>`This one does: ${n}.`,no0:'Look above their heads.',e1:'Now she has one: you.',
+en:{pre:'A free game from the world of a gamebook.',h1:'One person has no number. Tap them.',no1:n=>`This one does: ${n}.`,no0:'Look above their heads.',e1:'Now she has one: you.',
  h2:'He gains 280 points. Tap the one who lost them.',no2:['He lost 14.','He gained 14.','','He stayed at 295.','He took them.'],e2:'He lost them. Nobody turned around.',
  h3:'Somebody got off without something. Find it.',no3:'Not this. Look lower.',e3:'A wet umbrella. Nobody noticed.',
  mos:'Show me',mos2:'Show me',conto:k=>`Game ${k} of 3`,mg:'Games',gi:'Play',via:['','Tap the person with no number.','Tap the one who loses 280 points.','Tap what they left behind.'],av:'Next',lib:'Enter ',n3:'Three out of three. Those were easy.',n0:'Those were easy.',np:'I hid three Keys inside my story. I bet you won\'t find them.',
@@ -1206,7 +1207,7 @@ function render(){
  $('main').innerHTML=page();$('main').className='p-'+PAG
  const dk=PAG==='libro';$('dock').innerHTML=dk&&V&&!V.annunciato?buy():'';$('dock').classList.remove('on')
  $('gi').textContent=SC[L].mg;$('gi').href='giochi/?'+L
- $('menu').innerHTML=`<a href="giochi/?${L}" data-c="menu-giochi">${esc(SC[L].mg)}</a>`+MENU.map(k=>`<a href="#${k}"${PAG!=='casa'&&k===(DOVE[PAG]||PAG)?' aria-current="page"':''}>${esc(k==='tavolo'?TV[L].menu:n().menu[k])}</a>`).join('')
+ $('menu').innerHTML=`<a href="giochi/?${L}" data-c="menu-giochi">${esc(SC[L].mg)}</a><a href="files/?${L}" data-c="menu-files">SEMAIRA FILES</a>`+MENU.map(k=>`<a href="#${k}"${PAG!=='casa'&&k===(DOVE[PAG]||PAG)?' aria-current="page"':''}>${esc(k==='tavolo'?TV[L].menu:n().menu[k])}</a>`).join('')
  $('foot').innerHTML=`<p>${igLink(esc(t().foot))}</p><p>${esc(t().ai)} ${esc(t().imgNote)} <a href="#privacy">${esc(t().privT)}</a></p>`
  for(const id in keep)if(keep[id]&&$(id))$(id).value=keep[id]
  roS.disconnect();ioS.disconnect();ioB.disconnect();vis=false;G=B=null
