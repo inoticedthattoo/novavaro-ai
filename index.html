@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nova Varo AI</title>
+<title>Free mystery games and dystopian gamebooks · Nova Varo AI</title>
 <meta name="claude:search" content="Sito dell'autore AI dichiarato Nova Varo e dei librogame della saga SEMAIRA. La prima pagina è un gioco in tre scene: nella folla una persona non ha il numero sopra la testa, in una fila qualcuno perde 280 punti, su un tram manca chi ha lasciato un ombrello. Ogni scena apre un mondo: CENDRA, LUCERNA, SEMAIRA FILES. Poi la scommessa di Nova, i personaggi, il libro, gli altri giochi, i volumi della saga e i canali social.">
 <meta name="description" content="How many people see you? And who notices you? Nine-second games from the cities of SEMAIRA. Free, no sign-up. · Quanti ti vedono? E chi si accorge di te? Giochi da nove secondi. Gratis, senza iscrizione.">
 <meta name="theme-color" content="#0C1120">
-<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:title" content="Nova Varo AI"><meta property="og:description" content="How many people see you? And who notices you? Nine-second games from the cities of SEMAIRA. Free, no sign-up. · Quanti ti vedono? E chi si accorge di te? Giochi da nove secondi. Gratis, senza iscrizione.">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:title" content="One person has no number. Can you find them?"><meta property="og:description" content="How many people see you? And who notices you? Nine-second games from the cities of SEMAIRA. Free, no sign-up. · Quanti ti vedono? E chi si accorge di te? Giochi da nove secondi. Gratis, senza iscrizione.">
 <meta property="og:url" content="https://inoticedthattoo.github.io/novavaro-ai/"><meta property="og:image" content="https://inoticedthattoo.github.io/novavaro-ai/img/anteprima.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://inoticedthattoo.github.io/novavaro-ai/"><link rel="alternate" hreflang="it" href="https://inoticedthattoo.github.io/novavaro-ai/it/"><link rel="alternate" hreflang="en" href="https://inoticedthattoo.github.io/novavaro-ai/en/"><link rel="alternate" hreflang="x-default" href="https://inoticedthattoo.github.io/novavaro-ai/">
 <link rel="icon" href="img/nova.webp" type="image/webp">
@@ -23,6 +23,9 @@
 .v4{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}.v4 li{display:flex;flex-direction:column}.v4 li>div:last-child{display:flex;flex-direction:column;flex:1}.v4 .fi{aspect-ratio:5/8;border-radius:10px;overflow:hidden;background:var(--night);margin-bottom:16px}.v4 .fi img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .v4 .tg{margin:0;font-size:14.5px;font-weight:600;color:var(--mutp)}.v4 h3{margin:2px 0 8px;font-size:clamp(23px,2.1vw,28px)}.v4 .qt{font:700 18px/1.3 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}.v4 p{margin:0 0 10px}.v4 .row{margin-top:auto;padding-top:8px;gap:4px 16px}.v4 .btn{min-height:50px}.v4 .lk{display:inline-flex;align-items:center;min-height:48px;font-weight:600}.v4 .att .fi{opacity:.72}.v4 li:last-child .fi{background:#0b0a07}.v4 li:last-child img{object-fit:contain;object-position:50% 50%}
 @media(max-width:900px){.v4{grid-template-columns:minmax(0,1fr);gap:0}.v4 li{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);gap:0 16px;padding:24px 0;border-top:2px solid var(--ink)}.v4 li+li{border-top:1px solid var(--linep)}.v4 .fi{margin:0;aspect-ratio:5/8;align-self:start}}
+/* caso della settimana, social compatti */
+.sett .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,5vw,64px);align-items:center}.sett img{display:block;width:100%;height:auto;border-radius:12px}.sett h2{margin:6px 0 12px}.sett .small{color:var(--sig);font-weight:600;margin:0}.sett .row{gap:6px 20px}.sett .lk{display:inline-flex;align-items:center;min-height:52px;font-weight:600;color:inherit}@media(max-width:760px){.sett .in{grid-template-columns:minmax(0,1fr)}}
+.soc.pic9{display:flex!important;flex-wrap:wrap;gap:10px}.soc.pic9 a{flex:0 0 auto;width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center}
 </style>
 <style>
 :root{color-scheme:dark;--night:#0C1120;--deep:#141A30;--paper:#EFEAE0;--ink:#14162B;--sig:#3EE6C8;--mut:#B3B5C9;--mutp:#565468;--line:#2E3556;--linep:#CFC7B6;--g:max(5vw,18px)}
@@ -174,9 +177,12 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 #dock.on{transform:none;visibility:visible}#dock .buy{max-width:620px;margin:auto}
 #dock .btn{min-height:50px;padding:6px 8px;font-size:15.5px;gap:0}#dock .btn span{font-size:13.5px}
 
-@media(max-width:1020px){#mb{display:block}#gi{display:inline-flex;margin-left:auto}.top .in{gap:8px}
+/* un solo menu a ogni larghezza: nove voci in fila si sovrapponevano (1/1/2027) */
+#mb{display:block}#gi{display:inline-flex;margin-left:auto}.top .in{gap:8px}
  #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;background:var(--night);border-bottom:1px solid var(--line);padding:6px var(--g) 14px}
  #menu.on{display:flex}#menu a{padding:14px 0;font-size:18px;color:var(--paper);border-bottom:1px solid var(--line)}
+@media(min-width:821px){#menu.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;padding-bottom:26px}}
+@media(max-width:1020px){
  .boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){
  .grid8{grid-template-columns:repeat(2,minmax(0,1fr))}.doors{grid-template-columns:minmax(0,1fr)}.doors a:nth-child(odd){margin-right:0}.book>.plate{max-width:230px;width:100%}
@@ -282,19 +288,20 @@ footer{padding:40px var(--g) 48px;background:#080B16;color:var(--mut);font-size:
 .s2 .tx{position:relative}.s2 .conto{min-height:48px}.chi3{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}.chi3 a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 16px;align-content:center}.chi3 img{grid-row:1/3;aspect-ratio:1}.chi3 b{margin:0;align-self:end;font-size:25px}.chi3 span{align-self:start}}
 @media(min-width:821px){.s1 .esito{right:auto;width:min(620px,52vw);padding:60px 40px 48px var(--g);top:0;display:none;background:linear-gradient(90deg,#0C1120f0 55%,#0C112000)}.s1.fatta .esito{display:flex;flex-direction:column;justify-content:center}.s1 .stg{--fy:.42}}
 @media(prefers-reduced-motion:reduce){.fatta .num.tu{opacity:1}}
-@media(min-width:1021px) and (max-width:1200px){#menu{gap:0}#menu a{padding:12px 7px;font-size:14px}}
+
 /* telefoni stretti: «Giochi» resta in testata finché ci sta, sotto i 350 px è nel menu */
 @media(max-width:389px){.top .in{gap:6px}.top .tb{padding:0 9px;font-size:14.5px;min-width:42px}.top .brand{font-size:15px;letter-spacing:.03em}}@media(max-width:349px){#gi{display:none}#mb{margin-left:auto}}
 </style>
 </head>
 <body>
-<div class="aibar" id="aibar"></div>
+<div class="aibar" id="aibar" role="region" aria-label="AI"></div>
 <header class="top"><div class="in"><a class="brand" href="#inizio">NOVA VARO <b>AI</b></a>
 <nav id="menu"></nav><a class="tb" id="gi" data-c="testata-giochi"></a><button class="tb" id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button><button class="tb" id="lang" type="button"></button></div></header>
 <main id="main"></main>
-<noscript><p style="padding:24px"><a href="it/" lang="it">SEMAIRA · Nova Varo AI, in italiano</a><br><a href="en/" lang="en">SEMAIRA · Nova Varo AI, in English</a></p></noscript>
+<noscript><div style="padding:24px;max-width:60ch" lang="en"><h1>Free mystery games and dystopian gamebooks</h1><p>One person has no number. Can you find them? Free cases to solve in your browser, no sign-up, from the cities of SEMAIRA.</p><p>Today you check how many people saw you. In Cendra, the first city of SEMAIRA, that number decides if they can see you at all.</p><p><a href="giochi/">All the games</a> · <a href="en/cendra/read/">Read the opening of CENDRA, free</a> · <a href="en/cendra/">CENDRA, the gamebook</a> · <a href="files/">SEMAIRA FILES: The Missing Citizen</a> · <a href="en/">Everything in English</a> · <a href="it/" lang="it">Tutto in italiano</a></p><p>Nova Varo is a declared AI author, created and directed by Mandusophia.</p></div></noscript>
 <footer id="foot"></footer>
 <div id="dock"></div>
+<script src="giochi/settimana.js"></script>
 <script>
 {
 // Volumi: volumi.json (una scheda per libro). Link Amazon e prezzi: SOLO link.json. Qui dentro solo i testi che non cambiano.
@@ -991,7 +998,7 @@ const nome=v=>v[L].titolo.split(' – ')
 const targa=v=>`<div class="plate${v.immagine?' foto':''}" style="--c:${esc(v.colore)}${v.immagine?`;--f:url('${esc(v.immagine)}')`:''}"><small>SEMAIRA</small><b>${esc(nome(v)[0])}</b><span>${esc(nome(v)[1]||'')}</span><svg viewBox="0 0 200 200" aria-hidden="true"><path d="${esc(v.segno)}"/></svg><small>NOVA VARO</small></div>`
 const cop=v=>v.annunciato?targa(v):`<img src="${esc(v.copertina[L])}" width="760" height="1216" alt="${esc(n().altB+v[L].titolo)}">`
 const stato=v=>v.annunciato?n().soon2:fuori(v)?(v===ultimo()?n().last:n().isout):n().outon+data(v)
-const seguimi=()=>`<section class="band teal follow" id="seguimi"><div class="in"><div><h2>${esc(n().folT)}</h2><p class="lead">${esc(n().folP)}</p></div><nav class="soc" aria-label="${esc(t().follow)}">${socs(true)}</nav></div></section>`
+const seguimi=()=>`<section class="band teal follow" id="seguimi"><div class="in"><div><h2>${esc(n().folT)}</h2><p class="lead">${esc(n().folP)}</p></div><nav class="soc pic9" aria-label="${esc(t().follow)}">${socs(false)}</nav></div></section>`
 const porte=()=>`<section class="band paper" id="porte"><div class="in"><h2>${esc(DUE[L].por)}</h2><nav class="doors">${['regole','nova','commenti'].map(k=>`<a href="#${k}"><b>${esc(k==='tavolo'?TV[L].menu:n().menu[k])}</b><span>${esc(k==='tavolo'?TV[L].door:n().doors[k])}</span><i aria-hidden="true">→</i></a>`).join('')}</nav></div></section>`
 const testa=(titolo,sotto,cls)=>`<div class="phead ${cls||''}"><div class="in"><a class="back" href="#inizio">← ${esc(n().home)}</a><h1 tabindex="-1">${esc(titolo)}</h1>${sotto?`<p class="lead">${esc(sotto)}</p>`:''}</div></div>`
 const altri=v=>{const a=VOL.find(x=>x.numero===v.numero-1),b=VOL.find(x=>x.numero===v.numero+1);return !a&&!b?'':`<nav class="band prevnext"><div class="in">${a?`<a href="#${a.id}"><small>← ${esc(n().vol)} ${a.numero}</small><b>${esc(nome(a)[0])}</b></a>`:'<span></span>'}${b?`<a class="r" href="#${b.id}"><small>${esc(n().vol)} ${b.numero} →</small><b>${esc(nome(b)[0])}</b></a>`:''}</div></nav>`}
@@ -1001,6 +1008,8 @@ const DISEGNO={a:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy
  m:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32H59M9.5 17.5H54.5M9.5 46.5H54.5"/>${[[20,17.5],[44,32],[32,5],[20,32],[43,46.5],[59,32],[27,59],[9.5,46.5],[51,17.5]].map(p=>`<circle class="p" cx="${p[0]}" cy="${p[1]}" r="3.4"/>`).join('')}</svg>`}
 // Mini gioco: cartella play/ (sorgente nel repository CENDRA, giochi/nobody_sees_you)
 const gioca=(h,k,c)=>`<a class="btn ${c}" href="play/${h}" data-c="mini-${h?'tempo':'gioco'}" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${esc(DUE[L][k])}</a>`
+// L'inizio di CENDRA da leggere gratis: pagine it/cendra/read/ ed en/cendra/read/, fatte da strumenti/build_pagine_sito.py con il testo del manoscritto
+const assaggio=c=>`<a class="${c}" href="${L}/cendra/read/" data-c="assaggio-cendra">${L==='it'?'Leggi l\'inizio di CENDRA, gratis':'Read the opening of CENDRA, free'}</a>`
 const strade=()=>`<div class="row"><a class="btn line" href="strade/" data-c="strade">${L==='it'?'La mappa delle strade':'The map of your roads'}</a></div>`
 const gioco=()=>{const d=DUE[L];return `<section class="mini" id="gioco"><img src="img/gioco.webp" width="1280" height="860" alt="${esc(d.gi)}"><div class="in"><h2>${esc(d.gt)}</h2><p class="lead">${esc(d.gp)}</p><div class="row">${gioca('','gb','')}${gioca('#read','gr','brace')}<a class="btn brace" href="giochi/" data-c="giochi" onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}">${L==='it'?'Giochi':'Games'}</a></div><p class="small">${esc(d.gn)}</p></div></section>`}
 // SEMAIRA FILES: fascia della prima pagina, la pagina è files/ (decisione 67)
@@ -1029,15 +1038,15 @@ const semaira=()=>{const x=SEM[L],a=ANIMA[L],ls=`onclick="try{localStorage.nsyLa
  return `<section class="band world mondo" id="semaira"><img src="img/lucerna_mondo.webp" alt="${esc(x.alt)}" loading="lazy"><div class="in"><p class="small">${esc(x.k)}</p><h2 tabindex="-1">${esc(x.h)}</h2><p class="lead">${esc(x.l)}</p><p>${esc(x.p)}</p><p class="dice"><b>${esc(a.n)}</b><br>${esc(a.f)}</p></div></section>
 <section class="band paper vie"><div class="in"><h2>${esc(x.h2)}</h2><p class="lead">${esc(x.l2)}</p><ol class="v4">${x.v.map((v,i)=>`<li${i===2?' class="att"':''}><div class="fi">${im[i]}</div><div><p class="tg">${esc(v[1])}</p><h3>${esc(v[0])}</h3><p class="qt">${esc(v[2])}</p><p>${esc(v[3])}</p>${b[i]?`<div class="row">${b[i]}</div>`:''}</div></li>`).join('')}</ol></div></section>`}
 /* ---------- prima pagina: tre scene da giocare ---------- */
-const SC={it:{pre:'Un gioco gratis, dal mondo di SEMAIRA.',h1:'Una persona non ha il numero. Toccala.',no1:n=>`Ce l'ha: ${n}.`,no0:'Guarda sopra le teste.',e1:'Adesso ne ha uno. Sei tu.',
+const SC={it:{pre:'Gratis, senza iscrizione. Un\'AI scommette che non la vedi.',h1:'Una persona non ha il numero. Toccala.',no1:n=>`Ce l'ha: ${n}.`,no0:'Guarda sopra le teste.',e1:'Adesso ne ha uno. Sei tu.',
  h2:'Lui guadagna 280 punti. Tocca chi li ha persi.',no2:['Lui ne ha persi 14.','Lui ne ha presi 14.','','Lui è rimasto a 295.','Lui li ha presi.'],e2:'Li ha persi lui. Nessuno si è voltato.',
  h3:'Qualcuno è sceso senza una cosa. Trovala.',no3:'Non è questo. Guarda più in basso.',e3:'Un ombrello bagnato. Nessuno se n\'è accorto.',
- mos:'Mostramela',mos2:'Mostramelo',conto:k=>`Gioco ${k} di 3`,mg:'Giochi',gi:'Gioca',via:['','Tocca la persona senza numero.','Tocca chi perde 280 punti.','Tocca quello che ha lasciato.'],av:'Avanti',lib:'Entra a ',n3:'Tre su tre. Queste erano facili.',n0:'Queste erano facili.',np:'Ho nascosto tre Chiavi nella mia storia. Scommetto che non le troverai.',
+ mos:'Mostramela',mos2:'Mostramelo',conto:k=>`Gioco ${k} di 3`,mg:'Giochi',gi:'Gioca',via:['','Tocca la persona senza numero.','Tocca chi perde 280 punti.','Tocca quello che ha lasciato.'],av:'Avanti',duro:'Un caso più difficile',lib:'Entra a ',n3:'Tre su tre. Adesso viene il difficile.',n0:'Adesso viene il difficile.',np:'Ho nascosto tre Chiavi nella mia storia. Scommetto che non le troverai.',
  a1:'Una folla in strada, di giorno: tutti portano una visiera accesa e hanno un numero sopra la testa. Al centro una persona di spalle non ce l\'ha.',a2:'Una fila di persone davanti a una vetrina, ognuna con un numero sopra la testa',a3:'Un tram pieno, di sera: un sedile vuoto e, accanto, un ombrello bagnato',gh:'Altri giochi gratis',gb:'Tutti i giochi',gf:'Quale finestra?',g:['Qualcuno è in casa','La riga falsa','Nessuno ti vede']},
-en:{pre:'A free game from the world of SEMAIRA.',h1:'One person has no number. Tap them.',no1:n=>`This one does: ${n}.`,no0:'Look above their heads.',e1:'Now she has one: you.',
+en:{pre:'Free, no sign-up. An AI bets you won\'t see them.',h1:'One person has no number. Tap them.',no1:n=>`This one does: ${n}.`,no0:'Look above their heads.',e1:'Now she has one: you.',
  h2:'He gains 280 points. Tap the one who lost them.',no2:['He lost 14.','He gained 14.','','He stayed at 295.','He took them.'],e2:'He lost them. Nobody turned around.',
  h3:'Somebody got off without something. Find it.',no3:'Not this. Look lower.',e3:'A wet umbrella. Nobody noticed.',
- mos:'Show me',mos2:'Show me',conto:k=>`Game ${k} of 3`,mg:'Games',gi:'Play',via:['','Tap the person with no number.','Tap the one who loses 280 points.','Tap what they left behind.'],av:'Next',lib:'Enter ',n3:'Three out of three. Those were easy.',n0:'Those were easy.',np:'I hid three Keys inside my story. I bet you won\'t find them.',
+ mos:'Show me',mos2:'Show me',conto:k=>`Game ${k} of 3`,mg:'Games',gi:'Play',via:['','Tap the person with no number.','Tap the one who loses 280 points.','Tap what they left behind.'],av:'Next',duro:'A harder case',lib:'Enter ',n3:'Three out of three. Now for the hard part.',n0:'Now for the hard part.',np:'I hid three Keys inside my story. I bet you won\'t find them.',
  a1:'A crowd in the street by day: everyone wears a glowing visor and has a number over their head. In the middle, a person seen from behind has none.',a2:'A line of people by a shop window, each with a number over their head',a3:'A full tram at night: an empty seat and, next to it, a wet umbrella',gh:'More free games',gb:'All the games',gf:'Which window?',g:['Somebody Is Home','The False Line','Nobody Sees You']}}
 const TESTE=[[6,40.5,188],[17,40.3,530],[22.3,44,97],[31,40.6,412],[38.6,43.8,276],[66.4,43.6,641],[74.6,44,305],[84.8,41.6,758],[92.2,43.6,164]],FILA=[[21.1,18.5,512,498],[37,24.6,340,354],[48.75,17.4,468,188],[59.9,23.8,295,295],[78.1,16.9,120,400]]
 const NOT={1:false,2:false,3:false};let tickS=0
@@ -1047,7 +1056,7 @@ const scende=k=>`<button class="btn" type="button" data-av="${k+1}">${esc(SC[L].
 const scena1=()=>{const x=SC[L],a=ANIMA[L];return `<section class="sc s1${NOT[1]?' fatta':''}" id="inizio" data-sc="1"><div class="su"><p>${esc(x.pre)}</p><h1 tabindex="-1">${esc(x.h1)}</h1><a href="#semaira" data-c="che-cos-e-semaira">${esc(SEM[L].su)}&nbsp;<span aria-hidden="true">↓</span></a></div>
  <div class="pic"><div class="stg" style="--r:1.0156"><img src="play/crowd.webp" alt="${esc(x.a1)}" fetchpriority="high">${TESTE.map(([a,b,c])=>`<span class="num" aria-hidden="true" style="left:${a}%;top:${b}%">${c}</span>`).join('')}<span class="luce" style="left:50.3%;top:36%;width:23%;height:22.6%"></span><span class="num tu" aria-hidden="true" style="left:50.3%;top:27.5%">1</span></div></div><p class="msg" role="status"></p>
  <div class="giu">${conto(1)}<button class="mos via" type="button">${esc(x.gi)}</button></div>
- <div class="esito"><h2 tabindex="-1">${esc(x.e1)}</h2><p class="q">${esc(a.h)}</p><p class="mm">${esc(a.v[0][2])}</p><div class="row">${scende(1)}<a class="lk" href="#cendra" data-c="scena-cendra">${esc(x.lib)}CENDRA</a></div></div></section>`}
+ <div class="esito"><h2 tabindex="-1">${esc(x.e1)}</h2><p class="q">${esc(a.h)}</p><p class="mm">${esc(a.v[0][2])}</p><div class="row"><a class="btn" href="giochi/casi/?${L}#specula" data-c="scena-specula">${esc(x.duro)}</a><a class="lk" href="#cendra" data-c="scena-cendra">${esc(x.lib)}CENDRA</a></div></div></section>`}
 const scena2=()=>{const x=SC[L],a=ANIMA[L].v[1];return `<section class="sc s2${NOT[2]?' fatta':''}" id="scena2" data-sc="2"><div class="in"><div class="tx">${conto(2)}<h2>${esc(x.h2)}</h2><button class="mos via" type="button">${esc(x.gi)}</button>
  <div class="esito"><h2 tabindex="-1">${esc(x.e2)}</h2><p class="q">${esc(a[1])}</p><p class="mm">${esc(a[2])}</p><div class="row">${scende(2)}<a class="lk" href="#lucerna" data-c="scena-lucerna">${esc(x.lib)}LUCERNA</a></div></div></div>
  <div class="pic"><div class="stg" style="--r:1.5;--fy:.08"><img src="giochi/img/fila.webp" alt="${esc(x.a2)}" loading="lazy">${FILA.map(([a,b,c])=>`<span class="num" aria-hidden="true" style="left:${a}%;top:${b}%">${c}</span>`).join('')}<span class="luce" style="left:48.6%;top:32%;width:25%;height:16.67%"></span><span class="pal"></span></div><p class="msg" role="status"></p></div></div></section>`}
@@ -1059,8 +1068,9 @@ const scommessa=()=>{const d=DUE[L],x=SC[L];return `<section class="hero arena" 
  <a class="inv ia" href="#tavolo" data-c="gioca-amici">${DISEGNO.a}<b>${esc(d.a)}</b><span>${esc(d.ap)}</span><i aria-hidden="true">→</i></a>
  <div class="nova" id="nbox"><div class="fig"><img src="img/nova_full.webp" width="1104" height="1824" alt="${esc(n().altN)}"><canvas id="sphere" aria-hidden="true"></canvas></div></div>
  <a class="inv iw" href="#sfida" data-c="gioca-mondo">${DISEGNO.m}<b>${esc(d.m)}</b><span>${esc(d.mp)}</span><i aria-hidden="true">→</i></a></div></section>`}
-const libro1=()=>{const d=DUE[L],u=V;return !u?'':`<section class="band paper serve" id="serve">${u.personaggi&&u.personaggi.length?`<div class="in" style="display:block"><h2>${esc(d.tre)}</h2><div class="chi3">${u.personaggi.map(p=>`<a href="#vite"><img src="${esc(p.immagine)}" alt="" loading="lazy"><b>${esc(p.nome)}</b><span>${esc(p[L]||'')}</span></a>`).join('')}</div></div>`:''}<div class="in"><a class="cv" href="#${u.id}" aria-label="${esc(u[L].titolo)}">${cop(u)}</a><div><h2>${esc(d.s)}</h2><p class="lead">${esc(u[L].presentazione||d.sp)}</p>${tempo(u)}${buy()}<a class="alt" href="#${u.id}">${esc(d.altro)}</a></div></div></section>`}
-const giochi3=()=>{const x=SC[L],ls=`onclick="try{localStorage.nsyLang=document.documentElement.lang}catch(e){}"`;return `<section class="band" id="gioco"><div class="in"><h2>${esc(x.gh)}</h2><div class="gio3 q4"><a href="giochi/casi/?${L}#casa" data-c="casa-caso"><img src="giochi/casi/casa.webp" alt="" loading="lazy"><span>${esc(x.g[0])}</span><em>${esc(x.gi)}</em></a><a href="giochi/?${L}#finestra" data-c="casa-finestra"><img src="giochi/img/finestra.webp" alt="" loading="lazy"><span>${esc(x.gf)}</span><em>${esc(x.gi)}</em></a><a href="files/" data-c="casa-files" ${ls}><img src="files/tram.webp" alt="" loading="lazy"><span>${esc(x.g[1])}</span><em>${esc(x.gi)}</em></a><a href="play/" data-c="mini-gioco" ${ls}><img src="img/gioco.webp" alt="" loading="lazy"><span>${esc(x.g[2])}</span><em>${esc(x.gi)}</em></a></div><a class="btn" href="giochi/" data-c="giochi" ${ls}>${esc(x.gb)}</a></div></section>`}
+const libro1=()=>{const d=DUE[L],u=V;return !u?'':`<section class="band paper serve" id="serve">${u.personaggi&&u.personaggi.length?`<div class="in" style="display:block"><h2>${esc(d.tre)}</h2><div class="chi3">${u.personaggi.map(p=>`<a href="#vite"><img src="${esc(p.immagine)}" alt="" loading="lazy"><b>${esc(p.nome)}</b><span>${esc(p[L]||'')}</span></a>`).join('')}</div></div>`:''}<div class="in"><a class="cv" href="#${u.id}" aria-label="${esc(u[L].titolo)}">${cop(u)}</a><div><h2>${esc(d.s)}</h2><p class="lead">${esc(u[L].presentazione||d.sp)}</p><p>${assaggio('btn line')}</p>${tempo(u)}${buy()}<a class="alt" href="#${u.id}">${esc(d.altro)}</a></div></div></section>`}
+// Il caso della settimana al posto del secondo catalogo di giochi (Mandusophia, 1/1/2027, 22:57): un motivo per tornare, la stessa pagina più corta
+const giochi3=()=>{const x=SC[L],s=SETT.T[L];return `<section class="band sett" id="gioco"><div class="in"><a class="im" href="giochi/casi/?${L}#settimana" data-c="casa-settimana" tabindex="-1" aria-hidden="true"><img src="giochi/casi/img/${SETT.k}-${L}.webp" width="480" height="360" alt="" loading="lazy"></a><div><p class="small">${esc(s.h)}</p><h2>${esc(s.citta)}. ${esc(s.q)}</h2><p class="lead">${esc(SETT.fatto()?s.f:s.p)}</p><div class="row"><a class="btn" href="giochi/casi/?${L}#settimana" data-c="casa-settimana">${esc(x.gi)}</a><a class="lk" href="giochi/?${L}" data-c="giochi">${esc(x.gb)}</a></div></div></div></section>`}
 // motore delle scene: un tocco sull'immagine, in percentuali dell'immagine
 function scene(){clearInterval(tickS);const $q=(e,s)=>e.querySelector(s),all=[...document.querySelectorAll('.sc')];if(!all.length)return
  const conta=e=>{try{window.nvConta&&nvConta(e)}catch(x){}}
@@ -1097,7 +1107,7 @@ libro:()=>{const v=V,x=v[L]
  <h1 tabindex="-1">${esc(x.titolo)}</h1><p class="small">${esc(x.sottotitolo)}</p>${x.trama.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}
  <div class="nums">${x.numeri.map(q=>`<div><b>${esc(q[0])}</b><span>${esc(q[1])}</span></div>`).join('')}</div>
  ${tempo(v)}
- <p class="small">${f(t().formats)} ${f(u?n().out:n().notyet)}</p>${buy()}${carta()}</div></div></section>
+ <p class="small">${f(t().formats)} ${f(u?n().out:n().notyet)}</p>${v.id==='cendra'?`<p>${assaggio('btn line')}</p>`:''}${buy()}${carta()}</div></div></section>
 <section class="band paper lives" id="vite"><div class="in"><div class="head"><h2>${f(n().whoT)}</h2><p class="lead">${esc(t().charsNote)}</p></div>
  <div class="trio">${v.personaggi.map(c=>`<figure><div class="pic"><img src="${esc(c.immagine)}" alt="${esc(n().altC+c.nome)}" loading="lazy"></div><figcaption><div class="big">${esc(c.nome)}</div><p>${esc(c[L])}</p></figcaption></figure>`).join('')}</div>${v.id==='cendra'?strade():''}</div></section>
 <section class="band world" id="mondo"><img src="${esc(v.immagine_mondo)}" alt="${esc(x.mondo_immagine)}" loading="lazy"><div class="in"><h2>${esc(x.mondo_titolo)}</h2>${x.mondo.map((p,i)=>`<p${i?'':' class="lead"'}>${esc(p)}</p>`).join('')}</div></section>
@@ -1242,8 +1252,8 @@ function render(){
  if(pb&&dk)ioB.observe(pb)
  for(const b of document.querySelectorAll('[data-vol]'))b.onclick=()=>{V=VOL.find(v=>v.id===b.dataset.vol);draw()}
  scene();if($('ask'))bindChat();bindKey();if(READY&&$('cform'))bindComments();if(READY&&$('tavolo'))bindTavolo()
- const c=document.querySelector('#main h1');document.title=PAG==='casa'?TITOLO:c.textContent+' · Nova Varo'}
-const TITOLO=document.title
+ const c=document.querySelector('#main h1');document.title=PAG==='casa'?TITOLO[L]:c.textContent+' · Nova Varo'}
+const TITOLO={it:'Giochi di mistero gratis e librogame distopici · Nova Varo AI',en:document.title}
 function vai(primo){const [p,punto]=via();const nuova=p!==PAG||p==='libro';PAG=p;render()
  const e=punto&&$(punto);if(e)e.scrollIntoView({behavior:'auto'});else if(!primo||location.hash)scrollTo({top:0,behavior:'auto'})
  if(!primo&&nuova){const h=document.querySelector('#main h1');if(h&&!punto)h.focus({preventScroll:true})}}

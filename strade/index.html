@@ -39,7 +39,7 @@ label{display:block;font-weight:600;margin-bottom:6px}
 input{width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid #59638f;background:var(--deep)}
 output{display:block;margin-top:12px;font-weight:600;min-height:1.6em}
 .note{font-size:14px;color:var(--mut);margin-top:24px}
-</style></head><body><div class="w">
+</style></head><body><main class="w">
 <p><a id="back" href="../#cendra"></a></p>
 <header><h1 id="t"></h1><button id="lang"></button></header>
 <p class="lead" id="lead"></p>
@@ -51,7 +51,7 @@ output{display:block;margin-top:12px;font-weight:600;min-height:1.6em}
 <h2 id="ch"></h2><p id="cp"></p><button class="main" id="copy"></button><output id="cout"></output>
 <label for="code" id="cl" style="margin-top:20px"></label><input id="code" autocomplete="off" spellcheck="false" maxlength="40"><output id="res" aria-live="polite"></output>
 </section></div>
-<p class="note" id="note"></p></div>
+<p class="note" id="note"></p></main>
 <script>{
 const $=i=>document.getElementById(i),K=['M','D','I'],N=['Mira','Dax','Ivo'],C=['#3EE6C8','#FF8A66','#ADA6FF'];
 const T={it:{t:'La mappa delle strade',lead:'Scegli chi sei stato. A ogni capitolo tocca la strada che hai preso: prima, seconda o terza, nell’ordine della pagina. Le scene di memoria non contano.',job:['Canale 31','Banco 47','Desk 08'],undo:'Annulla',clear:'Cancella questa vita',ch:'Confronta con un amico',cp:'Manda il tuo codice. Dice solo quali strade hai preso, non che cosa è successo.',copy:'Copia il mio codice',ok:'Codice copiato: ',no:'Copialo da qui: ',cl:'Codice del tuo amico',ph:'Per esempio M21131223-D-I',bad:'Questo codice non torna. Controlla di averlo copiato intero.',none:n=>`Il tuo amico non ha segnato la vita di ${n}.`,wait:'Segna almeno un capitolo in comune e vi confronto.',same:n=>n===1?'Un capitolo in comune, la stessa strada.':`${n} capitoli in comune, la stessa strada ogni volta.`,split:(c,s,n)=>`Vi siete divisi al capitolo ${c}. Stessa strada in ${s} capitoli su ${n}.`,road:['prima','seconda','terza'],r:(c,x)=>`Capitolo ${c}, ${x} strada`,

@@ -1,0 +1,9 @@
+// Il caso della settimana (1/1/2027, idea di ChatGPT, sì di Mandusophia 22:57): lo stesso caso per tutti, da lunedì a domenica (ora UTC).
+// Nessun server: città e numeri nascono dalla settimana. Lo leggono la prima pagina, la pagina dei giochi e i casi.
+const SETT=(()=>{const n=Math.floor((Date.now()/864e5-4)/7),G=['orvena','oblia','cendra','zero','specula','lucerna','presaga','ponte'],k=G[n%G.length]
+const Q={orvena:['ORVENA','Chi ha lasciato il biglietto?','ORVENA','Who left the note?'],oblia:['OBLIA','Quale porta ieri non c’era?','OBLIA','Which door wasn’t there yesterday?'],cendra:['CENDRA','Chi gli ha dato da mangiare?','CENDRA','Who gave him dinner?'],zero:['ZERO','In quale casa c’è qualcuno?','ZERO','Which house is someone in?'],specula:['SPECULA','Quale voce è di tua sorella?','SPECULA','Which voice is your sister’s?'],lucerna:['LUCERNA','Di chi sono queste parole?','LUCERNA','Whose words are these?'],presaga:['PRESAGA','Quale notizia non può succedere?','PRESAGA','Which story can’t happen?'],ponte:['PONTE ALTO','In che ordine sono state scattate?','HIGH BRIDGE','What order were they taken in?']}[k]
+const T={it:{h:'Il caso della settimana',p:'Lo stesso caso per tutti. Ne arriva uno nuovo ogni lunedì.',f:'Risolto. Il prossimo arriva lunedì.',m:'Manda il caso a qualcuno',c:'Link copiato.',citta:Q[0],q:Q[1]},en:{h:'Case of the week',p:'The same case for everyone. A new one every Monday.',f:'Solved. The next one arrives on Monday.',m:'Send this case to someone',c:'Link copied.',citta:Q[2],q:Q[3]}}
+const fatto=()=>{try{return JSON.parse(localStorage['c-sett']||'0')===n}catch(e){return false}}
+// numeri «a caso» uguali per tutti in quella settimana
+const con=f=>{const v=Math.random;let a=n*7919+20270101|0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return f()}finally{Math.random=v}}
+return {n,k,T,fatto,con}})()
