@@ -74,7 +74,7 @@ CITTA.specula={citta:'SPECULA',vb:[0,0,400,400],
 // ================= PONTE ALTO · cinque foto senza ora
 CITTA.ponte={citta:'PONTE ALTO',cittaEn:'HIGH BRIDGE',ordine:1,
  vb:W=>[0,0,400,W&&W.f.length>6?560:424],
- t:{it:['Stesso ponte. Stessa notte. Nessuna ora.','La neve cresce. La marea scende. Le candele si consumano. Le finestre si spengono. La luna va a destra. Metti le foto in fila, dalla prima all’ultima.'],en:['Same bridge. Same night. No time on the photos.','Snow builds up. The tide goes out. Candles burn down. Windows go dark. The moon moves right. Put the photos in order, first to last.']},
+ t:{it:['Stesso ponte. Stessa notte. Nessuna ora.','La neve cresce. Le orme aumentano sempre. La marea scende. Le candele si consumano. Le finestre si spengono. La luna va a destra. Confronta solo quello che si vede in tutte e due le foto.'],en:['Same bridge. Same night. No time on the photos.','Snow builds up. Footprints only increase. The tide goes out. Candles burn down. Windows go dark. The moon moves right. Compare only what both photos show.']},
  carta:{it:'In che ordine sono state scattate?',en:'What order were they taken in?'},z:{it:'Chi ti ha aspettato, l’ultima volta che hai fatto tardi?',en:'Who waited up, the last time you were late?'},
  tocca:{it:'Tocca le foto in ordine, dalla prima all’ultima. Ritocca una foto per toglierla.',en:'Tap the photos in order, first to last. Tap one again to take it out.'},
  genera(liv){return prova(()=>{const n=liv<3?5:6,C=['candela','neve','finestre','orme','luna','acqua'],ult=Math.max(0,4-liv);// v[foto][segno] = valore che si vede, oppure null
