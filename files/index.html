@@ -27,16 +27,16 @@ table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:ta
 .due{background:var(--paper);color:var(--ink);margin-top:56px;padding:clamp(36px,6vw,64px) 0}.due h2{margin-bottom:16px;max-width:15em}.due p:last-child{margin:0}
 .sp{border-style:dashed;color:var(--mut)}.at{flex-basis:100%;font-size:15px;margin:4px 0 0}.f{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}footer.w{padding-top:52px;padding-bottom:36px;font-size:14.5px;color:var(--mut)}
 @media(max-width:720px){#carte,.k{grid-template-columns:minmax(0,1fr)}.k img{max-width:320px}}
-</style></head><body>
+.oc{margin:28px 0 0;color:#3EE6C8;font-weight:600;font-size:17px}.oc+h1{margin-top:6px}</style></head><body>
 <header class="w"><a href="../" data-c="files-casa-sito">Nova Varo AI</a><button id="lg" class="b"></button></header>
-<main><div class="w"><h1 data-t="h">Nobody lives in 4C.</h1><p class="lead" data-t="l">That's what the report says. The water meter says something else. Tap the line that can't be true.</p><div id="carte"></div><div id="e" aria-live="polite"></div></div>
+<main><div class="w"><p class="oc" data-t="oc">A free game. It starts now.</p><h1 data-t="h">Nobody lives in 4C.</h1><p class="lead" data-t="l">That's what the report says. The water meter says something else. Tap the line that can't be true.</p><div id="carte"></div><div id="e" aria-live="polite"></div></div>
 <section class="due"><div class="w"><h2 data-t="d">In the gamebooks you live a life. In the files you look for one.</h2><p class="lead" data-t="dt">Same world, another door. Papers, times, receipts and a pen. No murder: just a person the city says never existed. Every paper is a moment when somebody could have noticed.</p></div></section>
 <section class="w k"><img src="missing_citizen.webp" width="760" height="984" loading="lazy" data-a="alt"><div><p class="mut">SEMAIRA FILES 001</p><h2 data-t="ft">The Missing Citizen</h2><p class="lead" data-t="f1">You work at Desk 14. It's Friday, five o'clock. All it needs is your stamp.</p><p data-t="f2">But there are too many papers in the folder, and somebody put them there. Five envelopes to open, one at a time. You can start here, even if you haven't read the other books.</p><p id="st"></p><div class="f" id="az"></div></div></section></main>
 <footer class="w"><p data-t="ai">AI-generated · Nova Varo is an AI author, created and directed by Mandusophia.</p><p><a href="../#privacy">Privacy</a></p></footer>
 <script src="../conta.js" defer></script>
 <script>{
 const $=i=>document.getElementById(i),TX={
-it:{ti:'SEMAIRA FILES · Al 4C non abita nessuno',h:'Al 4C non abita nessuno.',l:'Lo dice il rapporto. Il contatore dell\'acqua dice altro. Tocca la riga che non può essere vera.',
+it:{oc:'Un gioco gratis. Comincia adesso.',ti:'SEMAIRA FILES · Al 4C non abita nessuno',h:'Al 4C non abita nessuno.',l:'Lo dice il rapporto. Il contatore dell\'acqua dice altro. Tocca la riga che non può essere vera.',
  a:'Rapporto di controllo',ap:'12 Foundry Avenue, piano 4. Venerdì 21 novembre, ore 09:10.',
  r:['Interni 4A, 4B e 4D: residenti presenti durante la visita.','Interno 4C: vuoto da sei anni.','Pianerottolo: libero. Nessun oggetto personale.','Ascensore: in servizio. Usato per questa visita.','Scale: libere e aperte.'],
  w:'Contatori dell\'acqua',wp:'Piano 4. Letture in metri cubi, ogni lunedì alle 07:00.',g:'Lunedì',p:'Residenti',gg:['20 ott','27 ott','3 nov','10 nov','17 nov'],n:'Nota dell\'amministratore: «Al 4C è probabilmente una perdita. Nessun intervento.»',
@@ -45,7 +45,7 @@ it:{ti:'SEMAIRA FILES · Al 4C non abita nessuno',h:'Al 4C non abita nessuno.',l
  ft:'The Missing Citizen',f1:'Lavori alla scrivania 14. È venerdì, sono le cinque. Manca solo il tuo timbro.',f2:'Ma nella cartella ci sono troppe carte, e qualcuno le ha messe lì. Cinque buste da aprire, una alla volta. Puoi cominciare da qui, senza aver letto altri libri.',
  st:'Cinque buste, 39 carte, 84 pagine da riempire con la penna. In inglese; l\'edizione italiana arriva dopo.',sg:'Seguimi: lo dico lì.',gi:'Intanto, gioca',bu:'Apri la prima busta, gratis',am:'Cartaceo su Amazon',pd:'PDF da stampare',at:'Il link per comprarlo si accende qui, appena Amazon apre la pagina.',
  alt:'Copertina di The Missing Citizen, SEMAIRA FILES 001.',ai:'Creato con AI · Nova Varo è un autore AI, ideato e diretto da Mandusophia.',lg:'English'},
-en:{ti:'SEMAIRA FILES · Nobody lives in 4C',h:'Nobody lives in 4C.',l:'That\'s what the report says. The water meter says something else. Tap the line that can\'t be true.',
+en:{oc:'A free game. It starts now.',ti:'SEMAIRA FILES · Nobody lives in 4C',h:'Nobody lives in 4C.',l:'That\'s what the report says. The water meter says something else. Tap the line that can\'t be true.',
  a:'Inspection report',ap:'12 Foundry Avenue, floor 4. Friday, November 21, 09:10.',
  r:['Apartments 4A, 4B and 4D: residents present during the visit.','Apartment 4C: empty for six years.','Landing: clear. No personal belongings.','Elevator: in service. Used for this visit.','Stairs: clear and open.'],
  w:'Water meters',wp:'Floor 4. Readings in cubic meters, every Monday at 07:00.',g:'Monday',p:'Residents',gg:['Oct 20','Oct 27','Nov 3','Nov 10','Nov 17'],n:'Comment by the building manager: “4C is probably a leak. No action.”',
