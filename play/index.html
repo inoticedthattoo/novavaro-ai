@@ -246,7 +246,7 @@ let S='home',night=1,hands=3,lens=2,left=SECONDS,saved=0,place='salina',lv=0,vis
 let lang=(navigator.language||'en').toLowerCase().startsWith('it')?'it':'en';
 const say=k=>TEXT[lang][k],tr=a=>a[lang==='it'?1:0],Cap=s=>s[0].toUpperCase()+s.slice(1);
 try{lang=TEXT[localStorage.nsyLang]?localStorage.nsyLang:lang;far=+localStorage.nsyFar||1;best=+localStorage.nsyBest||0;met=JSON.parse(localStorage.nsyMet||'[]');today=JSON.parse(localStorage.nsyDay||'null');sound=localStorage.nsySnd!=='0'}catch(e){}
-const keep=()=>{try{localStorage.nsyFar=far;localStorage.nsyBest=best;localStorage.nsySnd=sound?1:0;localStorage.nsyLang=lang;localStorage.nsyMet=JSON.stringify(met);if(today)localStorage.nsyDay=JSON.stringify(today)}catch(e){}};
+const keep=()=>{try{localStorage.nsyFar=far;localStorage.nsyBest=best;localStorage.nsySnd=sound?1:0;localStorage.nsyLang=lang;localStorage.setItem('nv-lang',lang);localStorage.nsyMet=JSON.stringify(met);if(today)localStorage.nsyDay=JSON.stringify(today)}catch(e){}};
 
 /* ---------- sound ---------- */
 let ac;

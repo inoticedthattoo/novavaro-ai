@@ -937,7 +937,8 @@ const FALLBACK=[
  "That question isn't in my cards.\nTry the game, the rules, the leaderboards or the book. For anything else, write to @novavaro.ai."
 ]
 let L='it'
-try{L=localStorage.getItem('nv-lang')||''}catch(e){L=''}
+// la lingua dell'indirizzo (?it, ?en) vince; poi l'ultima scelta fatta in una pagina qualsiasi del sito
+try{const q=new URLSearchParams(location.search);L=q.has('it')?'it':q.has('en')?'en':'';if(L){localStorage.setItem('nv-lang',L);localStorage.nsyLang=L}else L=localStorage.getItem('nv-lang')||localStorage.nsyLang||''}catch(e){L=L||''}
 if(L!=='it'&&L!=='en')L=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'
 let READY=false,RANK=null,AIC=null,SOCIAL={},VOL=[],V=null
 const $=id=>document.getElementById(id)
@@ -1246,7 +1247,7 @@ const TITOLO=document.title
 function vai(primo){const [p,punto]=via();const nuova=p!==PAG||p==='libro';PAG=p;render()
  const e=punto&&$(punto);if(e)e.scrollIntoView({behavior:'auto'});else if(!primo||location.hash)scrollTo({top:0,behavior:'auto'})
  if(!primo&&nuova){const h=document.querySelector('#main h1');if(h&&!punto)h.focus({preventScroll:true})}}
-$('lang').addEventListener('click',()=>{const y=scrollY/document.body.scrollHeight;L=L==='it'?'en':'it';try{localStorage.setItem('nv-lang',L)}catch(e){};render();scrollTo({top:y*document.body.scrollHeight,behavior:'auto'})})
+$('lang').addEventListener('click',()=>{const y=scrollY/document.body.scrollHeight;L=L==='it'?'en':'it';try{localStorage.setItem('nv-lang',L);localStorage.nsyLang=L}catch(e){};render();scrollTo({top:y*document.body.scrollHeight,behavior:'auto'})})
 $('mb').addEventListener('click',()=>$('mb').setAttribute('aria-expanded',$('menu').classList.toggle('on')))
 $('menu').addEventListener('click',closeMenu)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})

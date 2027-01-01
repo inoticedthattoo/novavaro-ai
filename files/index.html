@@ -55,7 +55,7 @@ en:{oc:'A free game. It starts now.',ti:'SEMAIRA FILES · Nobody lives in 4C',h:
  st:'Five envelopes, 39 papers, 84 pages to fill in with a pen.',sg:'Follow me: I\'ll say it there.',gi:'Play something now',bu:'Open the first envelope, free',am:'Paperback on Amazon',pd:'Printable PDF',at:'The link to buy it goes live here as soon as Amazon opens the page.',
  alt:'Cover of The Missing Citizen, SEMAIRA FILES 001.',ai:'AI-generated · Nova Varo is an AI author, created and directed by Mandusophia.',lg:'Italiano',sm:'The world of SEMAIRA',sc:'Enter CENDRA, the first gamebook'}}
 const A=[['4A',2,[512.4,514.3,515.7,517.9,519.6]],['4B',1,[288,288.9,290,290.8,291.8]],['4C',0,[641.7,642.5,644.4,645.3,646.7]],['4D',3,[730.5,732.8,733.6,735.8,736.8]]]
-const Q=new URLSearchParams(location.search);let L=Q.has('en')?'en':Q.has('it')?'it':null;try{L=L||localStorage.nsyLang}catch(e){}if(L!=='it'&&L!=='en')L=(navigator.language||'').startsWith('it')?'it':'en'
+const Q=new URLSearchParams(location.search);let L=Q.has('en')?'en':Q.has('it')?'it':null;try{if(L){localStorage.nsyLang=L;localStorage.setItem('nv-lang',L)}else L=localStorage.getItem('nv-lang')||localStorage.nsyLang}catch(e){}if(L!=='it'&&L!=='en')L=(navigator.language||'').startsWith('it')?'it':'en'
 let N={},scelte=new Set,K=null;const conta=e=>window.nvConta&&nvConta(e),num=x=>L==='it'?x.toFixed(1).replace('.',','):x.toFixed(1)
 function scrivi(){const t=TX[L];document.documentElement.lang=L;document.title=t.ti;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelector('[data-a]').alt=t.alt;$('lg').textContent=t.lg
  $('carte').innerHTML=`<div class="c"><h2>${t.a}</h2><p>${t.ap}</p>${t.r.map((x,i)=>`<button class="r${scelte.has(i)?i===1?' si':' no':''}" data-i="${i}">${'abcde'[i]}) ${x}</button>`).join('')}</div>
@@ -68,6 +68,6 @@ function azioni(){const t=TX[L],p=N.prezzo||{},z=(u,x,c,m)=>/^(https:\/\/|busta1
  const w=p.amazon&&!N.amazon?`<span class="b sp">${t.am} · ${p.amazon}</span><p class="mut at">${t.at} <a href="https://www.instagram.com/novavaro.ai/" data-c="files-segui">${t.sg}</a></p>`:''
  $('st').textContent=t.st;$('az').innerHTML=v+w||`<a class="b m" href="https://www.instagram.com/novavaro.ai/" data-c="files-segui">${t.sg}</a><a class="b" href="../giochi/" data-c="files-giochi">${t.gi}</a>`}
 $('carte').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||K===1)return;if(!scelte.size)conta('gioco-files-inizio');K=+b.dataset.i;scelte.add(K);if(K===1)conta('gioco-files-vinto');document.querySelectorAll('.r').forEach((x,i)=>x.className='r'+(scelte.has(i)?i===1?' si':' no':''));esito();if(K===1)$('e').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-$('lg').onclick=()=>{L=L==='it'?'en':'it';try{localStorage.nsyLang=L}catch(e){}scrivi()}
+$('lg').onclick=()=>{L=L==='it'?'en':'it';try{localStorage.nsyLang=L;localStorage.setItem('nv-lang',L)}catch(e){}scrivi()}
 scrivi();fetch('../link.json').then(r=>r.json()).then(d=>{N=(d.files||{})['001']||{};azioni()}).catch(()=>{})
 }</script></body></html>
