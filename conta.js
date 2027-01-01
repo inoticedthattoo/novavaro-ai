@@ -13,8 +13,10 @@
   una('pagina-'+(/^[a-z-]{1,24}$/.test(h)&&h!=='inizio'?h:'casa'))}
  const D=[['instagram','instagram'],['facebook','facebook'],['fb.','facebook'],['youtube','youtube'],['threads','threads'],['bsky','bluesky'],['pinterest','pinterest'],['wattpad','wattpad'],['reddit','reddit'],['tiktok','tiktok'],['itch','itch'],['amazon','amazon'],['google','google'],['bing','bing']]
  let r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
- const u=n.userAgent
- setTimeout(()=>{pagina();if(r!==location.hostname){const d=D.find(x=>r.includes(x[0]));una('da-'+(d?d[1]:/Instagram/.test(u)?'instagram':/FBAN|FBAV/.test(u)?'facebook':r?'altro':'diretto'))}},300)
+ const u=n.userAgent,d=D.find(x=>r.includes(x[0])),da=d?d[1]:/Instagram/.test(u)?'instagram':/FBAN|FBAV/.test(u)?'facebook':r?'altro':'diretto'
+ setTimeout(()=>{pagina();if(r!==location.hostname)una('da-'+da)},300)
+ // I social aprono da soli ogni link pubblicato, per controllarlo: «da-persona-…» scatta solo al primo gesto vero di chi arriva.
+ if(r!==location.hostname)for(const g of['pointerdown','touchstart','touchmove','wheel','keydown'])addEventListener(g,e=>{if(e.isTrusted)una('da-persona-'+da)},{passive:true,capture:true})
  addEventListener('hashchange',pagina)
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-c]'),v=c&&c.dataset.c;if(v&&/[a-z]/.test(v))conta('clic-'+v)},true)
 })()
