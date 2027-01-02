@@ -782,8 +782,8 @@ const BOT=[
    "key",
    "keys"
   ],
-  "Le Chiavi sono tre, una in ogni vita.\nLe ho nascoste io, e scommetto che non le troverai.\nCon tutte e tre si apre il vero finale.",
-  "There are three Keys, one in each life.\nI hid them myself, and I bet you won't find them.\nWith all three, the true ending opens."
+  "Le Chiavi le ho nascoste io, e scommetto che non le troverai.\nA ogni volume cambiano, e cambia il modo di trovarle.\nPer trovarle dovrai vivere più di una vita.",
+  "I hid the Keys myself, and I bet you won't find them.\nIn every volume they change, and so does the way to find them.\nTo find them you'll have to live more than one life."
  ],
  [
   [
@@ -992,6 +992,7 @@ const aiSez=()=>{const a=AIT[L],v=(AIC&&AIC.voci)||[];if(!v.length)return ''
 /* ---------- pagine: una iniziale e una per ogni bottone (indirizzo con #) ---------- */
 const ordine=()=>{const u=ultimo();return u?[u,...VOL.filter(v=>v.numero>u.numero),...VOL.filter(v=>v.numero<u.numero).reverse()]:[]} // ultimo uscito, in arrivo, precedenti
 const tempo=v=>v&&!v.annunciato&&fuori(v)&&v[L].tempo?`<blockquote class="tempo"><p>${esc(v[L].tempo)}</p><cite>Nova Varo</cite>${v.id==='cendra'?gioca('#read','gr','brace'):''}</blockquote>`:'' // scommessa sul tempo (volumi.json)
+const tvol=()=>(TC&&TD&&TD.c===TC&&VOL.find(v=>v.id===TD.volume&&!v.annunciato))||VOL.find(v=>v.id==='cendra')||ultimo() // libro giocato al Tavolo
 const pieni=()=>VOL.filter(v=>!v.annunciato)
 const sfide=()=>{const u=ultimo(),a=VOL.filter(v=>fuori(v)&&v!==u).reverse(),b=VOL.filter(v=>!fuori(v));return [...(u&&fuori(u)?[u]:[]),...a,...b]} // tutte le sfide della saga, sempre aperte: prima l'ultimo uscito (Mandusophia, 31/12/2026)
 const nome=v=>v[L].titolo.split(' – ')
@@ -1135,8 +1136,8 @@ commenti:()=>`${testa(t().cT,t().cP,'paperh')}<section class="band paper first2"
  <div><button class="btn" type="submit" id="cs" data-c="commento">${esc(t().cSend)}</button></div><p id="cm" aria-live="polite"></p><p class="small">${esc(t().cNote)} <a href="#privacy">${esc(t().privT)}</a></p></form></div>
  <div><ul class="clist" id="clist"><li class="small">${esc(t().cLoad)}</li></ul><button type="button" class="btn line" id="cmore" hidden>${esc(t().cMore)}</button></div></div></section>`,
 
-tavolo:()=>{const x=TV[L];return `${testa(TC&&TD&&TD.ok&&TD.c===TC?TD.nome:x.t,TC?'':x.p,'paperh')}<section class="band paper first2 tavolo" id="tavolo"><div class="in">${TC?`<div id="tv" aria-live="polite"><p>${esc(x.load)}</p></div>`:`${tempo(ultimo())}<div class="two"><div><h2>${esc(x.howT)}</h2>${ol(x.how)}</div><div><h2>${esc(x.openT)}</h2>${tform(true)}<div id="tmine">${tmiei()}</div></div></div>`}
- ${buy(ultimo())?`<div class="tn"><h3>${esc(x.bookT)}</h3><p>${esc(x.book)}</p>${buy(ultimo())}</div>`:''}
+tavolo:()=>{const x=TV[L];return `${testa(TC&&TD&&TD.ok&&TD.c===TC?TD.nome:x.t,TC?'':x.p,'paperh')}<section class="band paper first2 tavolo" id="tavolo"><div class="in">${TC?`<div id="tv" aria-live="polite"><p>${esc(x.load)}</p></div>`:`${tempo(tvol())}<div class="two"><div><h2>${esc(x.howT)}</h2>${ol(x.how)}</div><div><h2>${esc(x.openT)}</h2>${tform(true)}<div id="tmine">${tmiei()}</div></div></div>`}
+ ${buy(tvol())?`<div class="tn"><h3>${esc(x.bookT)}</h3><p>${esc(x.book)}</p>${buy(tvol())}</div>`:''}
  <div class="two tn"><div><h3>${esc(x.diffT)}</h3><p>${esc(x.diff)}</p>${strade()}</div><div><h3>${esc(x.noteT)}</h3>${ul(x.note,'dots')}<p class="small"><a href="#privacy">${esc(t().privT)}</a></p></div></div></div></section>`},
 
 privacy:()=>`${testa(t().privT)}<section class="band first2 rules" id="privacy"><div class="in">${ul(t().priv.concat(t().privC,TV[L].priv),'dots')}</div></section>`

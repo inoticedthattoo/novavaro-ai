@@ -131,19 +131,149 @@
   {
    "id": "lucerna",
    "numero": 2,
-   "annunciato": true,
-   "colore": "#F0B45A",
-   "segno": "M70 190V52L100 22L130 52V190M70 82H130M70 118H130M70 154H130M92 94H108V108H92Z",
+   "uscita": "2027-01-02",
+   "copertina": {
+    "it": "img/lucerna_it.webp",
+    "en": "img/lucerna_en.webp"
+   },
+   "immagine_mondo": "img/lucerna_mondo.webp",
+   "personaggi": [
+    {
+     "id": "mira",
+     "nome": "Mira",
+     "immagine": "img/mira.webp",
+     "it": "Si è tolta le lenti e vede chi la città non vede più.",
+     "en": "She has taken out her lenses and sees the people the city can't see anymore."
+    },
+    {
+     "id": "dax",
+     "nome": "Dax",
+     "immagine": "img/dax.webp",
+     "it": "Per la città non esiste, e passa dove nessuno lo vede.",
+     "en": "He doesn't exist for the city and slips in where nobody sees him."
+    },
+    {
+     "id": "ivo",
+     "nome": "Ivo",
+     "immagine": "img/ivo.webp",
+     "it": "Approva le righe del registro, una alla volta, in cima alla Torre.",
+     "en": "He approves the lines of the ledger, one at a time, at the top of the Tower."
+    }
+   ],
    "it": {
     "titolo": "LUCERNA – Ogni punto ha un nome",
-    "frase": "Una ragazza guadagna 280 punti. Accanto a lei, un uomo scompare."
+    "sottotitolo": "Saga SEMAIRA · Volume 2 · librogame a bivi",
+    "frase": "Una ragazza guadagna 280 punti. Accanto a lei, un uomo scompare.",
+    "presentazione": "LUCERNA è un librogame distopico: scegli chi essere e decidi la strada a ogni capitolo.",
+    "tempo": "Una vita a Lucerna dura circa 45 minuti. Per le mie tre Chiavi ti do una sera. Scommetto che non ti basta.",
+    "trama": [
+     "Una ragazza guadagna 280 punti. Accanto a lei, un uomo scompare.",
+     "Nella Torre Lucerna c'è un registro, e ogni punto ha il nome di chi l'ha perso. Tra sei giorni i nomi verranno cancellati. Di chi sono i punti che porti?",
+     "Ogni capitolo finisce con un bivio, e le tue scelte decidono come finisce la notte. Puoi cominciare da qui, anche senza aver letto CENDRA."
+    ],
+    "numeri": [
+     [
+      "3",
+      "personaggi"
+     ],
+     [
+      "24",
+      "bivi"
+     ],
+     [
+      "3",
+      "chiavi"
+     ],
+     [
+      "10",
+      "finali"
+     ],
+     [
+      "1",
+      "vero finale segreto"
+     ]
+    ],
+    "mondo_titolo": "La Torre Lucerna, a Cendra",
+    "mondo": [
+     "A Cendra tutti portano lenti che accendono un numero sopra ogni testa: l'Eco. Più è alto, più la città ti guarda. Chi arriva a zero sparisce dagli occhi di tutti.",
+     "Ma i punti non nascono dal nulla: da qualche parte c'è un registro, e in ogni riga c'è un nome."
+    ],
+    "mondo_immagine": "Di sera, una folla in cerchio guarda una sagoma nera ferma nella luce; davanti a lei, un cappello a terra",
+    "gioco": [
+     "All'inizio scegli chi essere: {nomi}.",
+     "Ogni capitolo finisce con tre scelte. Le strade si incrociano. Le scelte restano.",
+     "Due volte un cancello ti ferma con una domanda. Rispondi bene e Nova ti paga con una parola o con un posto.",
+     "Qualche scelta lascia un segno: una prova, la fiducia di qualcuno, un debito. Segnalo ogni volta.",
+     "Per trovare le Chiavi dovrai vivere più di una vita.",
+     "In questo libro Nova ti dirà una cosa falsa. Una sola."
+    ],
+    "bot_personaggi": "Mira si è tolta le lenti. Dax per la città non esiste. Ivo approva le righe, una alla volta.\nTu scegli chi essere, e che cosa rischiare.",
+    "bot_mondo": "Nella Torre Lucerna c'è un registro. Ogni punto ha il nome di chi l'ha perso.\nTra sei giorni i nomi verranno cancellati. Di chi sono i punti che porti?"
    },
    "en": {
     "titolo": "LUCERNA – Every Point Belongs to Someone",
-    "frase": "A girl gains 280 points. Right beside her, a man disappears."
+    "sottotitolo": "SEMAIRA saga · Book 2 · choose-your-path gamebook",
+    "frase": "A girl gains 280 points. Right beside her, a man disappears.",
+    "presentazione": "LUCERNA is a dystopian gamebook: choose who to be and pick your path in every chapter.",
+    "tempo": "One life in Lucerna takes about 45 minutes. For my three Keys, I'll give you one evening. I bet it won't be enough.",
+    "trama": [
+     "A girl gains 280 points. Right beside her, a man disappears.",
+     "In Lucerna Tower there's a ledger, and every point carries the name of whoever lost it. In six days the names will be erased. Whose points are you carrying?",
+     "Every chapter ends at a crossroads, and your choices decide how the night ends. You can start here, even if you haven't read CENDRA."
+    ],
+    "numeri": [
+     [
+      "3",
+      "characters"
+     ],
+     [
+      "24",
+      "crossroads"
+     ],
+     [
+      "3",
+      "keys"
+     ],
+     [
+      "10",
+      "endings"
+     ],
+     [
+      "1",
+      "secret true ending"
+     ]
+    ],
+    "mondo_titolo": "Lucerna Tower, in Cendra",
+    "mondo": [
+     "In Cendra everyone wears lenses that light up a number above every head: the Echo. The higher it is, the more the city looks at you. Whoever gets to zero vanishes from everyone's sight.",
+     "But points don't come from nowhere: somewhere there's a ledger, and every line has a name in it."
+    ],
+    "mondo_immagine": "At night, a crowd in a circle watches a black silhouette standing in the light; in front of it, a hat on the ground",
+    "gioco": [
+     "At the start, choose who to be: {nomi}.",
+     "Every chapter ends with three choices. The roads cross. The choices stay.",
+     "Twice a gate stops you with a question. Answer right and Nova pays you with a word or a place.",
+     "Some choices leave a mark: proof, someone's trust, a debt. Write it down every time.",
+     "To find the Keys you'll have to live more than one life.",
+     "In this book Nova will tell you one false thing. Only one."
+    ],
+    "bot_personaggi": "Mira has taken out her lenses. Dax doesn't exist for the city. Ivo approves the lines, one at a time.\nYou choose who to be, and what to risk.",
+    "bot_mondo": "In Lucerna Tower there's a ledger. Every point carries the name of whoever lost it.\nIn six days the names will be erased. Whose points are you carrying?"
    },
-   "immagine": "img/lucerna.webp",
-   "immagine_mondo": "img/lucerna_mondo.webp"
+   "bot_parole": {
+    "personaggi": [
+     "mira",
+     "dax",
+     "ivo"
+    ],
+    "mondo": [
+     "lucerna",
+     "torre",
+     "tower",
+     "registro",
+     "ledger"
+    ]
+   }
   },
   {
    "id": "orvena",
