@@ -3,6 +3,8 @@
  const n=navigator,q=()=>{}
  window.nvConta=q
  if(location.hostname!=='inoticedthattoo.github.io'||n.webdriver||n.doNotTrack==='1'||n.globalPrivacyControl)return
+ // ?prova: questo dispositivo non conta più (le nostre prove e il telefono di Mandusophia); ?conta torna a contare
+ try{if(/[?&]prova\b/.test(location.search))localStorage.setItem('nv-prova','1');if(/[?&]conta\b/.test(location.search))localStorage.removeItem('nv-prova');if(localStorage.getItem('nv-prova'))return}catch(e){}
  const U='https://iqmmjvlliziiilogjens.supabase.co/rest/v1/rpc/conta',K='sb_publishable_fs2pZwY4j_tpOFw4Qn3Dkw_eV-cttJI'
  const visti=new Set(),lingua=()=>document.documentElement.lang==='en'?'en':'it'
  const conta=window.nvConta=e=>{e=String(e).toLowerCase();if(!/^(pagina|clic|da|gioco)-[a-z0-9-]{1,40}$/.test(e))return
@@ -17,6 +19,9 @@
  setTimeout(()=>{pagina();if(r!==location.hostname)una('da-'+da)},300)
  // I social aprono da soli ogni link pubblicato, per controllarlo: «da-persona-…» scatta solo al primo gesto vero di chi arriva.
  if(r!==location.hostname)for(const g of['pointerdown','touchstart','touchmove','wheel','keydown'])addEventListener(g,e=>{if(e.isTrusted)una('da-persona-'+da)},{passive:true,capture:true})
+ // pagine aperte da persone (primo gesto vero) e inizio di CENDRA letto fino in fondo
+ for(const g of['pointerdown','touchmove','wheel','keydown'])addEventListener(g,e=>{if(e.isTrusted)una('pagina-persona-'+(dir?dir.replace(/\//g,'-'):'casa').slice(0,30))},{passive:true,capture:true})
+ if(/cendra\/read$/.test(dir)&&window.IntersectionObserver)addEventListener('load',()=>{const f=document.querySelector('.fine,footer');f&&new IntersectionObserver(v=>{if(v[0].isIntersecting)una('pagina-cendra-letta')}).observe(f)})
  addEventListener('hashchange',pagina)
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-c]'),v=c&&c.dataset.c;if(v&&/[a-z]/.test(v))conta('clic-'+v)},true)
 })()
